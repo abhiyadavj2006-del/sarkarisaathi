@@ -3,7 +3,7 @@
 **Rack It Up 2026** (48-hour online hackathon by Rack'Em × Karma Enterprises) · Theme: **AI for Everyday India** · Team: **abhiyadavj2006** (solo)
 
 ▶ **Live demo:** https://abhiyadavj2006-del.github.io/sarkarisaathi/
-🎬 **Demo video (1:25, Hindi):** https://youtu.be/Ij1rRYtQXFo
+🎬 **Demo video (1:41, Hindi, captions):** https://youtu.be/5weekE25_9A
 
 ![SarkariSaathi home screen](screenshot.png)
 
