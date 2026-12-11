@@ -1,0 +1,15 @@
+{
+  "name": "SarkariSaathi - Sarkari Scheme Eligibility Checker",
+  "short_name": "SarkariSaathi",
+  "description": "Hindi-first checker: kaunsi sarkari scheme aapko mil sakti hai, documents aur apply steps ke saath.",
+  "lang": "hi",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7f2",
+  "theme_color": "#14632f",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

@@ -2,33 +2,49 @@
 
 **Rack It Up 2026** (48-hour online hackathon by Rack'Em × Karma Enterprises) · Theme: **AI for Everyday India** · Team: **abhiyadavj2006** (solo)
 
-Crores of Indians miss government welfare schemes simply because they don't know the schemes exist, or can't understand eligibility rules written in complex English. SarkariSaathi fixes that in Hindi, in two minutes.
+▶ **Live demo:** https://abhiyadavj2006-del.github.io/sarkarisaathi/
+🎬 **Demo video (1:25, Hindi):** https://youtu.be/Ij1rRYtQXFo
+
+![SarkariSaathi home screen](screenshot.png)
+
+Crores of Indians miss government welfare schemes simply because they don't know the schemes exist, or can't understand eligibility rules written in complex English. Even for Ayushman Bharat, only 62% of eligible families had heard of it (11,618-household study, *Health Policy and Planning*, 2019–20 data). myScheme lists 5,270+ schemes but asks 9+ profile fields and gives no match reasons. SarkariSaathi fixes that in Hindi, in two minutes.
 
 ## What it does
 
-Answer simple questions — age, gender, state, occupation, income, family — in a friendly step-by-step wizard, and SarkariSaathi matches you against **49 real government schemes** (central + state) using a rule-based eligibility engine. For every matched scheme you get:
+Answer simple questions — age, gender, state, occupation, income, family — in a friendly step-by-step wizard (type, tap, or **speak in Hindi**), and SarkariSaathi matches you against **74 real government schemes** (central + state) using a rule-based eligibility engine. For every matched scheme you get:
 
-- The benefit in clear, big text (e.g. PM-KISAN ₹6,000/year, Ladli Behna ₹1,500/month)
-- **"Aap kyun eligible hain"** — the exact answers that matched you
-- A tickable **documents checklist** + a combined "Documents ki taiyaari" list across all your schemes
-- 3–4 simple **apply steps** (CSC centre, portal, bank, anganwadi) with the official website link
-- **WhatsApp share** of your results, and a print/PDF-friendly view
+- The benefit in clear, big text (e.g. PM-KISAN ₹6,000/year, Ladli Behna ₹1,500/month, Ayushman ₹5 lakh cover)
+- **"Aap kyun eligible hain"** — the exact answers that matched you, with honest **Pakka milega / Shayad milega** verdicts
+- A tickable **documents checklist**, readiness %, and **"Pehle ye kagaz banwao"** — which single document unlocks the most schemes
+- **Apply-route label** (Online / Camp / College / Bank / CSC), 3–4 simple steps, helpline, official link, and **common mistakes** to avoid
+- Benefit summary split by type (cash/year, insurance cover, loan, subsidy), a **"kab paisa aayega" calendar**, near-miss guidance, and overlap warnings
+- **WhatsApp share** of results or documents list, printable one-page **CSC kagaz** with QR, and a poster view for panchayat/CSC walls
 
-## Features
+## Built for real users
 
-- **Hindi-first UI** with Hindi/English toggle, big tap targets, mobile-first
-- **Adaptive wizard** — irrelevant questions are skipped (land question only for farmers, etc.)
-- **Browse mode** — search/filter all 49 schemes by category (Kisan, Mahila, Student, Swasthya, Awas, Pension, Rozgar)
-- **3 one-tap demo personas** (UP kisan, MP grihini, student ladki) for instant demos
-- Honest totals — the yearly benefit total is computed only from verified cash schemes
-- Clear Hindi disclaimer: guidance only, confirm on the official website/CSC before applying
+- **Hindi-first** with English toggle; **"Suno" read-aloud** on every question and card; **voice answers** with read-back confirmation
+- **Family mode** — check spouse, parents and children in one flow, combined family documents
+- **Scam checker** — paste an SMS/WhatsApp message; flags OTP/fee asks, .apk links and fake domains; fraud helpline 1930
+- **Offline PWA** — installable, works without internet after first load; no login, answers never leave the phone
+- Font-size toggle (A−/A/A+/A++), Hinglish search ("vidhwa", "budhapa", "beti"), big tap targets, mobile-first
+- **Honesty by design:** amounts verified against official sources (230+ pages researched: scheme portals, PIB, myScheme, competitor audit); unverified figures are softened with "official portal par confirm karein"; every card shows last-checked date; clear Hindi disclaimer. This is not a government website.
 
-## Tech
+## How it works
 
-Single self-contained HTML file, vanilla JavaScript rule engine (eligibility rules as data, matched with human-readable reasons), zero backend, zero login, works offline after load. Deployed on GitHub Pages.
+```mermaid
+flowchart LR
+    A[Hindi wizard<br/>tap / type / voice] --> B[Rule engine<br/>74 schemes, rules as data]
+    B --> C[Matched schemes<br/>why-you-match reasons]
+    B --> D[Near-miss<br/>one condition to fix]
+    C --> E[Documents readiness<br/>+ unlock ranking]
+    C --> F[Apply steps, helpline<br/>official link]
+    E --> G[WhatsApp share /<br/>print CSC kagaz]
+```
 
-## Live demo
+Single self-contained HTML file, vanilla JavaScript, zero backend, zero login, no CDN libraries. Deployed on GitHub Pages with a network-first service worker so scheme data never goes stale.
 
-https://abhiyadavj2006-del.github.io/sarkarisaathi/
+## Data & verification
 
-*Benefit amounts and eligibility verified from official sources (myscheme.gov.in and scheme portals) at build time. Always confirm on the official website before applying.*
+Scheme amounts, eligibility, documents and helplines were verified scheme-by-scheme against official sources (myscheme.gov.in, ministry/state portals, PIB) in Dec 2026 — including corrections like PMJJBY ₹436 / PMSBY ₹20 premiums, Mudra Tarun Plus ₹20 lakh, SVANidhi ₹15k/25k/50k tiers, Ayushman for all 70+ (helpline 14555), and VB-G RAM G replacing MGNREGA. Engine boundary tests (age 59 vs 60, income at cap, state-only triggers, double-count guards) pass in CI-style Node tests during development.
+
+*Guidance only — always confirm on the official .gov.in website or at a CSC centre before applying. Never share OTP, PIN or money with anyone claiming to help with a scheme.*

@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
+<meta name="theme-color" content="#14632f" />
+<link rel="manifest" href="manifest.json" />
 <title>SarkariSaathi — सरकारी योजनाएँ, आसान भाषा में</title>
 <meta name="description" content="Apni sarkari schemes check karo — Hindi-first government scheme eligibility checker for everyday India." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -40,7 +42,7 @@ a{color:var(--green)}
 @media (prefers-color-scheme:dark){.logo{color:var(--ink)}}
 .logo-mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(180deg,#f59a3c 0 33%,#fff 33% 66%,#1e7a3c 66% 100%);border:1px solid var(--line);display:grid;place-items:center;flex:none}
 .logo-mark span{width:14px;height:14px;border:2.5px solid #1b3a8f;border-radius:50%;background:transparent}
-.topbar nav{margin-left:auto;display:flex;gap:8px;align-items:center}
+.topbar nav{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .navbtn{background:none;border:1px solid transparent;color:var(--ink);font-weight:600;padding:10px 14px;border-radius:999px;min-height:44px}
 .navbtn[aria-current="page"]{background:var(--green-soft);color:var(--green2)}
 @media (prefers-color-scheme:dark){.navbtn[aria-current="page"]{color:var(--ink)}}
@@ -224,6 +226,101 @@ body.printing .topbar,body.printing .result-actions,body.printing .scheme-action
 body.printing{background:#fff}
 #printExit{display:none;position:fixed;top:14px;right:14px;z-index:90}
 body.printing #printExit{display:inline-flex}
+
+/* ---- upgrade round ---- */
+:root{--fs:1}
+body{font-size:calc(17px * var(--fs))}
+@media (max-width:560px){ body{font-size:calc(16.5px * var(--fs))} }
+.fonttoggle{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.fonttoggle button{background:none;border:0;padding:10px 11px;font-weight:800;color:var(--ink);min-height:48px;min-width:44px}
+.fonttoggle button[aria-pressed="true"]{background:var(--green-soft);color:var(--green2)}
+.btn{min-height:52px}
+.btn.small{min-height:48px;padding:8px 14px;font-size:15px}
+.btn.suno{background:var(--saffron-soft);border-color:var(--saffron);color:var(--ink)}
+.q-tools{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+.micbox{margin-top:14px}
+.mic-status{background:var(--green-soft);border-radius:12px;padding:12px 15px;font-weight:600}
+.mic-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.mic-note{color:var(--muted);font-size:14.5px;margin:8px 0 0}
+.verdict{display:inline-block;border-radius:999px;padding:5px 14px;font-weight:800;font-size:14.5px;margin:10px 0 2px}
+.verdict.pakka{background:var(--green);color:#fff}
+.verdict.shayad{background:var(--amber-soft);color:var(--amber);border:1.5px solid var(--amber)}
+.selfcheck{background:var(--amber-soft);border-radius:14px;padding:12px 16px;margin:12px 0}
+.selfcheck b{display:block;margin-bottom:4px}
+.selfcheck ul{margin:0;padding-left:20px}
+.docready{font-weight:700;color:var(--green2);margin-top:8px}
+@media (prefers-color-scheme:dark){.docready{color:#7fd79b}}
+.summarygrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+.sumcard{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:14px 16px}
+.sumcard b{font-size:clamp(19px,3.6vw,25px);display:block;line-height:1.25;color:#ffd9a8}
+.sumcard span{color:#e3f2e3;font-size:15px}
+.sumcard ul{margin:6px 0 0;padding-left:18px;color:#e3f2e3;font-size:15px}
+@media (max-width:560px){.summarygrid{grid-template-columns:1fr}}
+.calendar{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-top:20px;box-shadow:var(--shadow)}
+.calendar h3{font-size:21px;margin-bottom:4px}
+.calendar .sub{color:var(--muted);margin:0 0 12px}
+.cal-row{margin-top:14px}
+.cal-row b{display:block;margin-bottom:6px}
+.cal-months{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
+.cal-months span{text-align:center;font-size:12.5px;font-weight:700;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 0}
+.cal-months span.on{background:var(--green);color:#fff;border-color:var(--green)}
+.cal-note{color:var(--muted);font-size:15px;margin-top:5px}
+.conflict{background:var(--amber-soft);border:1.5px solid var(--amber);border-radius:14px;padding:13px 16px;margin-top:14px;font-weight:600}
+.docunlock{background:var(--saffron-soft);border-radius:14px;padding:13px 16px;margin:14px 0;font-weight:600}
+.scam{background:var(--card);border:2px solid var(--amber);border-radius:var(--radius);padding:22px;margin-top:20px;box-shadow:var(--shadow)}
+.scam h3{font-size:22px}
+.scam .sub{color:var(--muted);margin:4px 0 12px}
+.scam textarea{width:100%;font:inherit;font-size:16.5px;padding:14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);min-height:110px}
+.scam-note{color:var(--muted);font-size:14.5px;margin:10px 0 0}
+.scam-verdict{border-radius:14px;padding:15px 18px;margin-top:14px;font-weight:600}
+.scam-verdict.high{background:#fdecea;border:2px solid var(--red);color:#7a1610}
+.scam-verdict.warn{background:var(--amber-soft);border:2px solid var(--amber);color:var(--ink)}
+.scam-verdict.low{background:var(--green-soft);border:2px solid var(--green);color:var(--ink)}
+@media (prefers-color-scheme:dark){.scam-verdict.high{background:#3a1714;color:#ffb4ab}}
+.scam-verdict ul{margin:8px 0;padding-left:20px}
+.family{background:var(--card);border:2px dashed var(--green);border-radius:var(--radius);padding:22px;margin-top:22px}
+.family h3{font-size:22px}
+.family .sub{color:var(--muted);margin:4px 0 14px}
+.family-form{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.family-form label{font-weight:700;font-size:15.5px;display:flex;flex-direction:column;gap:6px}
+.family-form select{font:inherit;font-size:16.5px;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:52px;width:100%}
+.family-form label.fam-check{flex-direction:row;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:52px}
+.family-form input[type="checkbox"]{width:24px;height:24px;accent-color:var(--green)}
+@media (max-width:820px){.family-form{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.family-form{grid-template-columns:1fr}}
+.family-member{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:15px 18px;margin-top:14px}
+.family-member ul{margin:8px 0 0;padding-left:20px}
+.family-total{background:var(--green-soft);border-radius:14px;padding:15px 18px;margin-top:14px}
+.emi{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:16px}
+.emi label{display:block;font-weight:700;margin-top:12px}
+.emi input[type="range"]{width:100%;min-height:48px;accent-color:var(--green)}
+.emi-out{font-size:21px;font-weight:800;color:var(--green2);margin:8px 0 0}
+@media (prefers-color-scheme:dark){.emi-out{color:#7fd79b}}
+#printSheet{display:none}
+body.printing-sheet .wrap,body.printing-sheet .disclaimer{display:none!important}
+body.printing-sheet #printSheet{display:block;max-width:900px;margin:0 auto;padding:24px 16px 60px}
+.csc-sheet{background:#fff;color:#111;border:2px solid #14632f;border-radius:16px;padding:26px}
+.csc-sheet h2{color:#0d4a22}
+.csc-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+.csc-table th,.csc-table td{border:1px solid #bbb;padding:9px 10px;text-align:left;vertical-align:top}
+.csc-table th{background:#e4f0e2}
+.csc-docs{columns:2;padding-left:20px}
+@media (max-width:640px){.csc-docs{columns:1}.csc-table{font-size:13.5px}}
+.csc-foot{display:flex;gap:22px;flex-wrap:wrap;margin-top:20px;border-top:1px solid #ccc;padding-top:18px}
+.poster{background:#fff;color:#111;border:4px solid #14632f;border-radius:20px;padding:36px 26px;text-align:center}
+.poster h2{font-size:clamp(28px,6vw,44px);color:#0d4a22}
+.poster-sub{font-size:clamp(18px,3.6vw,24px);font-weight:700}
+.poster-qr{display:flex;justify-content:center;margin:20px 0}
+.poster-qr svg{max-width:82vw;height:auto}
+.poster-url{font-size:clamp(15px,3.4vw,20px);font-weight:800;word-break:break-all}
+.poster-points{font-size:clamp(17px,3.6vw,22px);font-weight:700}
+.poster-warn{background:#fdf3dd;border:2px solid #9a6206;border-radius:14px;padding:14px;font-weight:800}
+.home-tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+@media print{
+  body.printing-sheet .wrap{display:none!important}
+  body.printing-sheet #printSheet{display:block;padding:0}
+  .csc-sheet,.poster{border-width:2px}
+}
 @media (prefers-reduced-motion:reduce){ *{transition:none!important;scroll-behavior:auto!important} }
 @media print{
   .topbar,.result-actions,.scheme-actions,.overlay,.toast,footer .noprint{display:none!important}
@@ -242,6 +339,12 @@ body.printing #printExit{display:inline-flex}
     <nav aria-label="Main">
       <button class="navbtn" id="navHome" aria-current="page"></button>
       <button class="navbtn" id="navBrowse"></button>
+      <div class="fonttoggle" role="group" aria-label="Font size">
+        <button data-font="0.9" aria-pressed="false" aria-label="Chhota font">A-</button>
+        <button data-font="1" aria-pressed="true" aria-label="Normal font">A</button>
+        <button data-font="1.15" aria-pressed="false" aria-label="Bada font">A+</button>
+        <button data-font="1.3" aria-pressed="false" aria-label="Bahut bada font">A++</button>
+      </div>
       <div class="langtoggle" role="group" aria-label="Language / भाषा">
         <button id="langHi" aria-pressed="true">हिंदी</button>
         <button id="langEn" aria-pressed="false">English</button>
@@ -261,6 +364,11 @@ body.printing #printExit{display:inline-flex}
     </div>
 
     <div class="trust" id="trustStrip"></div>
+    <div class="home-tools">
+      <button class="btn saffron hidden" id="installBtn"></button>
+      <button class="btn" id="posterBtn"></button>
+    </div>
+    <div id="scamHome"></div>
     <div class="whystrip" id="whyStrip"></div>
 
     <section class="block">
@@ -320,6 +428,7 @@ body.printing #printExit{display:inline-flex}
   </footer>
 </main>
 
+<div id="printSheet" aria-hidden="false"></div>
 <div class="overlay" id="overlay" role="dialog" aria-modal="true">
   <div class="sheet">
     <div class="sheet-close"><button id="sheetClose" aria-label="Close">✕</button></div>
@@ -392,8 +501,8 @@ var UI = {
   footerLine:{hi:"हर भारतीय तक योजना की जानकारी, आसान भाषा में।",en:"Scheme information for every Indian, in simple language."},
   shareIntro:{hi:"नमस्ते! SarkariSaathi पर मेरी schemes check कीं। मुझे ये योजनाएँ मिल सकती हैं:",en:"Hello! I checked my schemes on SarkariSaathi. I may be eligible for:"},
   shareOne:{hi:"ये योजना आपके काम की हो सकती है:",en:"This scheme may be useful for you:"},
-  trust:{hi:"<b>नकली website से सावधान:</b> सिर्फ़ .gov.in वाली official website ही असली है। OTP या पैसा कभी मत दो। WhatsApp पर आया eKYC link नकली हो सकता है।",
-         en:"<b>Beware of fake websites:</b> Only official .gov.in websites are real. Never give OTP or money. An eKYC link received on WhatsApp may be fake."},
+  trust:{hi:"<b>यह सरकारी website नहीं है।</b> हम OTP, PIN या पैसा कभी नहीं माँगते। Fraud हो तो <b>1930</b> पर call करें। सिर्फ़ .gov.in वाली official website ही असली है — WhatsApp पर आया eKYC link नकली हो सकता है।",
+         en:"<b>This is not a government website.</b> We never ask for OTP, PIN or money. If fraud happens, call <b>1930</b>. Only official .gov.in websites are real — an eKYC link on WhatsApp may be fake."},
   whyStats:[
     {n:{hi:"50 करोड़",en:"50 crore"},d:{hi:"Ayushman card बन चुके हैं; 70 साल से ऊपर के 1.42 करोड़ बुज़ुर्गों को भी card मिला है।",en:"Ayushman cards made; 1.42 crore elders above 70 also got cards."},src:{hi:"स्रोत: PIB, Dec 2026",en:"Source: PIB, Dec 2026"}},
     {n:{hi:"80.67 करोड़",en:"80.67 crore"},d:{hi:"लोगों को ration card पर मुफ़्त अनाज मिल रहा है — फिर भी कई पात्र परिवार list से बाहर हैं।",en:"people get free grain on ration card — yet many eligible families are still outside the list."},src:{hi:"स्रोत: PIB, Dec 2024",en:"Source: PIB, Dec 2024"}},
@@ -432,7 +541,93 @@ var UI = {
   shareDocsIntro:{hi:"SarkariSaathi — मेरी योजनाओं के लिए ये documents तैयार रखने हैं:",en:"SarkariSaathi — documents to keep ready for my schemes:"},
   personaMatch:function(n){ return LANG==="hi" ? (n+" योजनाएँ match हुईं — result देखो →") : (n+" schemes matched — see result →"); },
   footerCount:function(n){ return LANG==="hi" ? ("कुल "+n+" योजनाएँ • जानकारी Dec 2026 तक checked") : ("Total "+n+" schemes • information checked till Dec 2026"); },
-  copied:{hi:"Copy हो गया",en:"Copied"}
+  copied:{hi:"Copy हो गया",en:"Copied"},
+  trustPlain:{hi:"यह सरकारी website नहीं है। हम OTP, PIN या पैसा कभी नहीं माँगते। Fraud हो तो 1930 पर call करें। सिर्फ़ .gov.in वाली official website ही असली है।",
+              en:"This is not a government website. We never ask for OTP, PIN or money. If fraud happens, call 1930. Only official .gov.in websites are real."},
+  suno:{hi:"सुनो",en:"Listen"}, sunoStop:{hi:"रोको",en:"Stop"},
+  sunoNoVoice:{hi:"इस phone में Hindi आवाज़ उपलब्ध नहीं है — कृपया पढ़कर देखें या phone की भाषा settings में Hindi voice जोड़ें।",
+               en:"Hindi voice is not available on this phone — please read, or add Hindi voice in phone language settings."},
+  micBtn:{hi:"बोलकर जवाब दो",en:"Answer by speaking"},
+  micNote:{hi:"आवाज़ आपके browser के through जाती है — SarkariSaathi आपकी आवाज़ store नहीं करता।",
+           en:"Voice goes through your browser — SarkariSaathi does not store your voice."},
+  micListening:{hi:"सुन रहे हैं… बोलिए",en:"Listening… please speak"},
+  micHeard:function(x){ return LANG==="hi" ? ("आपने कहा: \u201C"+x+"\u201D") : ("You said: \u201C"+x+"\u201D"); },
+  micMatched:{hi:"समझा गया जवाब:",en:"Understood answer:"},
+  micYes:{hi:"सही है ✓",en:"Correct ✓"}, micRetry:{hi:"दोबारा बोलो",en:"Speak again"},
+  micNoMatch:{hi:"समझ नहीं आया — नीचे option पर tap करके चुन लें, या दोबारा बोलें।",
+              en:"Could not understand — tap an option below, or speak again."},
+  micError:{hi:"Mic काम नहीं किया — नीचे option पर tap करके चुन लें।",
+            en:"Mic did not work — tap an option below to choose."},
+  verdictPakka:{hi:"✓ पक्का मिलेगा (जवाबों के हिसाब से)",en:"✓ Likely eligible (as per your answers)"},
+  verdictShayad:{hi:"? शायद मिलेगा — ये check कर लो",en:"? Maybe eligible — check these"},
+  selfCheckTitle:{hi:"ये बातें पहले check कर लो",en:"Check these things first"},
+  cashPakka:function(a){ return LANG==="hi" ? ("हर साल लगभग ₹"+a+" सीधी सहायता") : ("Direct support of about ₹"+a+" per year"); },
+  cashPakkaLabel:{hi:"पक्की योजनाओं से नकद सहायता / साल",en:"Cash support per year from likely schemes"},
+  cashShayad:function(a){ return LANG==="hi" ? ("+ ₹"+a+" तक और, अगर शायद वाली योजनाएँ भी मिल जाएँ") : ("+ up to ₹"+a+" more, if the maybe schemes also come through"); },
+  coverLabel:function(a){ return LANG==="hi" ? ("₹"+a+" तक इलाज/बीमा cover") : ("Treatment/insurance cover up to ₹"+a); },
+  coverSub:{hi:"बीमा और इलाज वाली योजनाओं से (नकद नहीं, सुरक्षा है)",en:"From insurance and treatment schemes (protection, not cash)"},
+  loanLabel:{hi:"Loan की पात्रता",en:"Loan eligibility"},
+  subsidyLabel:{hi:"Subsidy वाली योजनाएँ",en:"Subsidy schemes"},
+  sevaLabel:function(n){ return LANG==="hi" ? (n+" मुफ़्त सेवा/सुविधा योजनाएँ") : (n+" free service/facility schemes"); },
+  calendarTitle:{hi:"कब पैसा आएगा? — साल का calendar",en:"When will money come? — yearly calendar"},
+  calendarSub:{hi:"ये सिर्फ़ अवधि (period) है, पक्की तारीख़ नहीं — किस्त सरकारी प्रक्रिया से आती है।",
+               en:"These are only periods, not promised dates — instalments come through government process."},
+  conflictTitle:{hi:"ध्यान दो — ये योजनाएँ साथ में check करो",en:"Attention — check these schemes together"},
+  docReady:function(p){ return LANG==="hi" ? ("Documents तैयारी: "+p+"%") : ("Documents readiness: "+p+"%"); },
+  docOverall:function(p,h,n){ return LANG==="hi" ? ("कुल तैयारी: "+p+"% ("+h+"/"+n+" documents तैयार)") : ("Overall readiness: "+p+"% ("+h+"/"+n+" documents ready)"); },
+  docUnlockTitle:{hi:"पहले ये कागज़ बनवाओ:",en:"Get this document made first:"},
+  docUnlockText:function(n){ return LANG==="hi" ? ("इससे "+n+" योजनाओं के documents पूरे होने में मदद मिलेगी।") : ("This will help complete documents for "+n+" schemes."); },
+  docUnlockNext:{hi:"उसके बाद:",en:"After that:"},
+  docAllReady:{hi:"सारे documents तैयार हैं — अब apply करो!",en:"All documents are ready — now apply!"},
+  scamTitle:{hi:"Message check करो — नकली तो नहीं?",en:"Check a message — is it fake?"},
+  scamSub:{hi:"SMS/WhatsApp पर आया message या link यहाँ paste करो। हम बताएंगे कि इसमें धोखाधड़ी के संकेत हैं या नहीं।",
+           en:"Paste an SMS/WhatsApp message or link here. We will tell you if it has fraud signs."},
+  scamPh:{hi:"Message यहाँ paste करो…",en:"Paste the message here…"},
+  scamCheck:{hi:"Check करो",en:"Check"}, scamExample:{hi:"Example भरकर देखो",en:"Fill an example"},
+  scamEmpty:{hi:"पहले message paste करो।",en:"Paste a message first."},
+  scamHigh:{hi:"🚨 ख़तरा! यह message नकली/धोखाधड़ी वाला लगता है — link पर click न करें, OTP/पैसा बिल्कुल न दें।",
+            en:"🚨 Danger! This message looks fake/fraud — do not click the link, never give OTP/money."},
+  scamWarn:{hi:"⚠ सावधान! इसमें धोखाधड़ी के कुछ संकेत हैं — official .gov.in website या CSC से confirm किए बिना आगे न बढ़ें।",
+            en:"⚠ Careful! This has some fraud signs — do not proceed without confirming on official .gov.in website or CSC."},
+  scamLow:{hi:"कोई बड़ा धोखाधड़ी संकेत नहीं मिला — फिर भी पैसे/OTP माँगे तो तुरंत रुक जाएँ और official website पर confirm करें।",
+           en:"No big fraud sign found — still, if money/OTP is asked, stop immediately and confirm on official website."},
+  scamAdvice:{hi:"Fraud हो गया हो तो तुरंत 1930 पर call करें और cybercrime.gov.in पर report करें।",
+              en:"If fraud has happened, immediately call 1930 and report on cybercrime.gov.in."},
+  scamPrivacy:{hi:"आपका message इस phone से बाहर नहीं जाता — check यहीं, आपके phone पर होता है।",
+               en:"Your message does not leave this phone — checking happens here, on your phone."},
+  familyTitle:{hi:"परिवार के लिए भी check करो",en:"Check for your family too"},
+  familySub:{hi:"राज्य, आय, ration card जैसी जानकारी एक ही बार पूछी गई है। परिवार के सदस्य जोड़ो — उनकी योजनाएँ और पूरे परिवार का कुल फायदा दिखेगा। घर की योजनाएँ एक ही बार गिनी जाएंगी।",
+             en:"State, income, ration card were asked once. Add family members — see their schemes and total family benefit. Household schemes are counted only once."},
+  familyRelation:{hi:"रिश्ता",en:"Relation"}, familyAge:{hi:"उम्र",en:"Age"},
+  familyGender:{hi:"महिला/पुरुष",en:"Woman/Man"}, familyOcc:{hi:"काम",en:"Work"},
+  familyCat:{hi:"Category",en:"Category"},
+  familyMarried:{hi:"शादीशुदा",en:"Married"}, familyWidow:{hi:"विधवा",en:"Widow"},
+  familyDisability:{hi:"दिव्यांगता है",en:"Has disability"},
+  relSpouse:{hi:"पति/पत्नी",en:"Spouse"}, relParent:{hi:"माता/पिता",en:"Parent"},
+  relChild:{hi:"बेटा/बेटी",en:"Child"}, relOther:{hi:"परिवार का सदस्य",en:"Family member"},
+  familyAdd:{hi:"+ सदस्य जोड़ो और check करो",en:"+ Add member and check"},
+  familyRemove:{hi:"हटाओ",en:"Remove"},
+  familyMatched:function(n){ return LANG==="hi" ? (n+" योजनाएँ match हुईं") : (n+" schemes matched"); },
+  familyCash:function(a){ return LANG==="hi" ? ("हर साल लगभग ₹"+a+" अतिरिक्त") : ("about ₹"+a+" extra per year"); },
+  familyTotal:function(a){ return LANG==="hi" ? ("पूरे परिवार को हर साल लगभग ₹"+a+" तक सीधी सहायता (घर की योजनाएँ एक बार गिनी गई हैं)") : ("Whole family direct support of about ₹"+a+" per year (household schemes counted once)"); },
+  familyDocsTitle:{hi:"पूरे परिवार के documents एक साथ",en:"Whole family documents together"},
+  emiTitle:{hi:"EMI कितनी बनेगी? (अंदाज़ा)",en:"What will the EMI be? (estimate)"},
+  emiAmount:{hi:"Loan की राशि",en:"Loan amount"}, emiMonths:{hi:"कितने महीने में चुकाएंगे",en:"Repay in how many months"},
+  emiResult:function(a){ return LANG==="hi" ? ("हर महीने लगभग ₹"+a+" EMI") : ("About ₹"+a+" EMI every month"); },
+  emiNote:function(r){ return LANG==="hi" ? ("यह सिर्फ़ अंदाज़ा है — लगभग "+r+"% सालाना ब्याज मानकर। असली ब्याज bank तय करेगा।") : ("This is only an estimate — assuming about "+r+"% yearly interest. Actual interest is decided by the bank."); },
+  cscPrintBtn:{hi:"CSC कागज़ print करो",en:"Print CSC paper"},
+  posterBtn:{hi:"पंचायत/CSC के लिए poster print करो",en:"Print poster for Panchayat/CSC"},
+  installBtn:{hi:"App जैसा install करो — बिना internet चलेगा",en:"Install like an app — works without internet"},
+  cscSheetTitle:{hi:"CSC कागज़ (साथ ले जाएँ)",en:"CSC paper (carry with you)"},
+  cscColScheme:{hi:"योजना",en:"Scheme"}, cscColBenefit:{hi:"फायदा",en:"Benefit"}, cscColWhere:{hi:"कहाँ apply करें",en:"Where to apply"},
+  cscDocsCarry:{hi:"ये documents साथ ले जाएँ",en:"Carry these documents"},
+  cscHelplines:{hi:"ज़रूरी helpline",en:"Important helplines"},
+  fraudLine:{hi:"Fraud हो तो 1930",en:"Fraud: call 1930"},
+  qrCaption:{hi:"Phone camera से scan करके अपनी schemes check करो",en:"Scan with phone camera to check your schemes"},
+  posterTitle:{hi:"आपके लिए कौन-सी सरकारी योजना है?",en:"Which government scheme is for you?"},
+  posterSub:function(n){ return LANG==="hi" ? (n+" योजनाएँ • Hindi में आसान सवाल • बिल्कुल मुफ़्त, कोई login नहीं") : (n+" schemes • simple questions in Hindi • completely free, no login"); },
+  posterPoints:{hi:"किसान • महिला • student • pension • इलाज • घर — 2 मिनट में check करो",en:"Farmer • Women • Student • Pension • Treatment • Housing — check in 2 minutes"}
+
 };
 
 var CATS = {
@@ -485,11 +680,15 @@ var DOCS = {
   vendor:{hi:"फेरी/दुकान का प्रमाण (vendor certificate)",en:"Street vendor certificate / proof"},
   business:{hi:"Business का plan / दुकान का प्रमाण",en:"Business plan / shop proof"},
   house:{hi:"घर/प्लॉट के कागज़",en:"House/plot papers"},
-  electricity:{hi:"बिजली का bill",en:"Electricity bill"}
+  electricity:{hi:"बिजली का bill",en:"Electricity bill"},
+  voter:{hi:"Voter ID card",en:"Voter ID card"},
+  janaadhaar:{hi:"Jan Aadhaar card",en:"Jan Aadhaar card"},
+  birthcert:{hi:"जन्म प्रमाण पत्र",en:"Birth certificate"},
+  declaration:{hi:"स्व-घोषणा पत्र (self-declaration)",en:"Self-declaration"}
 };
 
 var STATES = ["Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh","Goa","Gujarat","Haryana","Himachal Pradesh","Jharkhand","Karnataka","Kerala","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal","Andaman and Nicobar Islands","Chandigarh","Dadra and Nagar Haveli and Daman and Diu","Delhi","Jammu and Kashmir","Ladakh","Lakshadweep","Puducherry"];
-var STATE_CODE = {"Uttar Pradesh":"UP","Madhya Pradesh":"MP","Bihar":"BR","Rajasthan":"RJ","Maharashtra":"MH","West Bengal":"WB","Gujarat":"GJ","Karnataka":"KA","Tamil Nadu":"TN","Delhi":"DL","Jharkhand":"JH","Chhattisgarh":"CG","Haryana":"HR","Punjab":"PB","Uttarakhand":"UK","Odisha":"OD","Assam":"AS","Kerala":"KL","Andhra Pradesh":"AP","Telangana":"TS","Himachal Pradesh":"HP","Jammu and Kashmir":"JK"};
+var STATE_CODE = {"Uttar Pradesh":"UP","Madhya Pradesh":"MP","Bihar":"BR","Rajasthan":"RJ","Maharashtra":"MH","West Bengal":"WB","Gujarat":"GJ","Karnataka":"KA","Tamil Nadu":"TN","Delhi":"DL","Jharkhand":"JH","Chhattisgarh":"CG","Haryana":"HR","Punjab":"PB","Uttarakhand":"UK","Odisha":"OD","Assam":"AS","Kerala":"KL","Andhra Pradesh":"AP","Telangana":"TS","Himachal Pradesh":"HP","Jammu and Kashmir":"JK","Arunachal Pradesh":"AR","Manipur":"MN","Meghalaya":"ML","Mizoram":"MZ","Nagaland":"NL","Sikkim":"SK","Tripura":"TR","Goa":"GA","Chhattisgarh":"CG"};
 function stateCode(name){ return STATE_CODE[name] || name; }
 </script>
 
@@ -907,6 +1106,272 @@ SCHEMES.push(
  url:"https://mahilakalyan.up.nic.in"}
 );
 
+
+/* ---- 25 aur schemes (Dec 2026 research): rajya mahila yojanaen, kisan, student, seva.
+   Tier A = official page par verified rakam; Tier B = rakam "lagbhag" + status note me
+   official portal par confirm karne ko kaha gaya hai. ---- */
+SCHEMES.push(
+{id:"annapurna-wb",cat:"mahila",annual:36000,route:"daftar",type:"cash",
+ name:{hi:"अन्नपूर्णा योजना (पश्चिम बंगाल)",en:"Annapurna Yojana (West Bengal)"},
+ benefit:{hi:"हर महीने ₹3,000 सीधे महिला के Aadhaar-linked bank account में (1 जून 2026 से, Lakshmir Bhandar की जगह)",en:"₹3,000 every month directly in the woman's Aadhaar-linked bank account (from 1 June 2026, replacing Lakshmir Bhandar)"},
+ rules:{states:["WB"],gender:"f",age:[25,60],noTaxGovt:true},
+ docs:["aadhaar","bank","voter","residence","photo"],
+ where:{hi:"BDO/SDO कार्यालय या राज्य का official portal (socialsecurity.wb.gov.in पर confirm करें)",en:"BDO/SDO office or state official portal (confirm on socialsecurity.wb.gov.in)"},
+ steps:{hi:["पुरानी Lakshmir Bhandar लाभार्थी हैं तो अपने-आप इस योजना में आ जाएंगी","नई आवेदक हैं तो BDO/SDO कार्यालय या official portal पर आवेदन करें","Bank account Aadhaar से जुड़ा (DBT) रखें"],en:["Existing Lakshmir Bhandar beneficiaries are auto-migrated","New applicants apply at BDO/SDO office or official portal","Keep bank account Aadhaar-linked (DBT)"]},
+ mistake:{hi:"Income-tax देने वाली और सरकारी नौकरी/पेंशन वाली महिलाएँ पात्र नहीं हैं।",en:"Women who pay income-tax or have government job/pension are not eligible."},
+ status:{hi:"1 जून 2026 से लागू। नया आवेदन portal राज्य की official website पर confirm करें (Dec 2026)।",en:"Effective 1 June 2026. Confirm new-application portal on state official website (Dec 2026)."},
+ url:"https://www.myscheme.gov.in"},
+{id:"gruha-lakshmi-ka",cat:"mahila",annual:24000,route:"online",type:"cash",
+ name:{hi:"गृह लक्ष्मी योजना (कर्नाटक)",en:"Gruha Lakshmi Yojana (Karnataka)"},
+ benefit:{hi:"Ration card पर घर की मुखिया महिला को हर महीने ₹2,000",en:"₹2,000 every month to the woman head of family on the ration card"},
+ rules:{states:["KA"],gender:"f",ration:["aay","phh"],rationHead:true,noTaxGovt:true},
+ docs:["ration","aadhaar","bank","residence","declaration"],
+ where:{hi:"Grama One / Bangalore One / Karnataka One centre या Seva Sindhu portal",en:"Grama One / Bangalore One / Karnataka One centre or Seva Sindhu portal"},
+ steps:{hi:["Ration card में आपका नाम घर की मुखिया के रूप में होना चाहिए","नज़दीकी Grama One/Bangalore One centre पर आवेदन करें","पैसा Aadhaar-linked account में आता है"],en:["Your name must be the head of family on the ration card","Apply at nearest Grama One/Bangalore One centre","Money comes to Aadhaar-linked account"]},
+ mistake:{hi:"आप या पति income-tax/GST भरते हैं तो पात्र नहीं हैं। Ration card में मुखिया का नाम सही कराना सबसे ज़रूरी है।",en:"If you or husband pay income-tax/GST, not eligible. Correcting head name on ration card is most important."},
+ url:"https://web.umang.gov.in/landing/scheme/detail/gls.html"},
+{id:"mawan-dhian-pb",cat:"mahila",annual:12000,route:"online",type:"cash",
+ name:{hi:"माँवाँ-धियाँ सतकार योजना (पंजाब)",en:"Mawan Dhian Satkar Yojana (Punjab)"},
+ benefit:{hi:"लगभग हर महीने ₹1,000 (SC महिलाओं को लगभग ₹1,500) — official portal पर confirm करें",en:"About ₹1,000 every month (about ₹1,500 for SC women) — confirm on official portal"},
+ rules:{states:["PB"],gender:"f",age:[18,100],noTaxGovt:true},
+ selfCheck:{hi:["क्या आप पंजाब की पंजीकृत voter हैं? Voter ID और Aadhaar में पंजाब का पता होना चाहिए"],en:["Are you a registered voter of Punjab? Voter ID and Aadhaar should have Punjab address"]},
+ docs:["aadhaar","voter","bank","photo"],
+ where:{hi:"राज्य का official portal / CSC centre (portal का सही पता पंजाब सरकार की website पर देखें)",en:"State official portal / CSC centre (see correct portal address on Punjab government website)"},
+ steps:{hi:["Aadhaar, voter ID और bank account तैयार रखें","Official portal या CSC centre से पंजीकरण करें","किसी अनजान link पर आवेदन न करें — सिर्फ़ .gov.in portal"],en:["Keep Aadhaar, voter ID and bank account ready","Register on official portal or CSC centre","Do not apply on unknown links — only .gov.in portal"]},
+ mistake:{hi:"Income-tax देने वाली, सरकारी कर्मचारी (वर्तमान/पूर्व) और MP/MLA पात्र नहीं हैं।",en:"Income-tax payers, government employees (present/former) and MP/MLA are not eligible."},
+ status:{hi:"2026 में शुरू हुई नई योजना — राशि और portal official website पर confirm करें (Dec 2026)।",en:"New scheme started in 2026 — confirm amount and portal on official website (Dec 2026)."},
+ url:"https://www.myscheme.gov.in"},
+{id:"subhadra-od",cat:"mahila",annual:10000,route:"anganwadi",type:"cash",helpline:"14678",
+ name:{hi:"सुभद्रा योजना (ओडिशा)",en:"Subhadra Yojana (Odisha)"},
+ benefit:{hi:"5 साल में कुल ₹50,000 — हर साल ₹10,000, ₹5,000 की 2 किस्तों में (महिला दिवस और राखी पूर्णिमा पर)",en:"Total ₹50,000 in 5 years — ₹10,000 every year in 2 instalments of ₹5,000 (Women's Day and Rakhi Purnima)"},
+ rules:{states:["OD"],gender:"f",age:[21,60],rationOrIncome:2.5,noTaxGovt:true},
+ docs:["aadhaar","bank","mobile","ration"],
+ where:{hi:"subhadra.odisha.gov.in या आँगनवाड़ी / ब्लॉक / Mo Seva / CSC centre",en:"subhadra.odisha.gov.in or Anganwadi / block / Mo Seva / CSC centre"},
+ steps:{hi:["Bank account सिर्फ़ आपके अपने नाम का और Aadhaar से जुड़ा होना चाहिए","e-KYC और घोषणा (declaration) ज़रूर पूरा करें","आवेदन online या आँगनवाड़ी/ब्लॉक कार्यालय में करें"],en:["Bank account must be single-holder in your name and Aadhaar-linked","Complete e-KYC and declaration","Apply online or at Anganwadi/block office"]},
+ mistake:{hi:"₹1,500/माह या ज़्यादा पेंशन/छात्रवृत्ति, सरकारी नौकरी/पेंशन, income-tax, बड़ी ज़मीन या चार-पहिया वाहन होने पर पात्र नहीं हैं।",en:"Not eligible if pension/scholarship ₹1,500/month or more, government job/pension, income-tax, large land or four-wheeler."},
+ url:"https://subhadra.odisha.gov.in"},
+{id:"magalir-tn",cat:"mahila",annual:12000,route:"online",type:"cash",
+ name:{hi:"मगलिर उरिमै थोगै (तमिलनाडु)",en:"Magalir Urimai Thogai (Tamil Nadu)"},
+ benefit:{hi:"लगभग हर महीने ₹1,000 — ration card पर घर की मुखिया एक महिला को (official portal पर confirm करें)",en:"About ₹1,000 every month — to one woman head per ration card (confirm on official portal)"},
+ rules:{states:["TN"],gender:"f",age:[21,100],ration:["aay","phh"],rationHead:true,incomeMax:2.5,noTaxGovt:true},
+ docs:["ration","aadhaar","bank","income","residence"],
+ where:{hi:"kmut.tn.gov.in पर status देखें; आवेदन की ताज़ा जानकारी ration दुकान/तालुक कार्यालय से लें",en:"Check status on kmut.tn.gov.in; take latest application information from ration shop/taluk office"},
+ steps:{hi:["Ration card में आपका नाम मुखिया के रूप में होना चाहिए","kmut.tn.gov.in पर Aadhaar से status check करें","नए आवेदन की घोषणा हो तो ration दुकान से जानकारी लें"],en:["Your name must be head on ration card","Check status with Aadhaar on kmut.tn.gov.in","If new applications are announced, ask at ration shop"]},
+ mistake:{hi:"परिवार की आय, ज़मीन और बिजली खपत की सीमा है; income-tax/सरकारी नौकरी/चार-पहिया वाहन होने पर पात्र नहीं हैं।",en:"Family income, land and electricity limits apply; not eligible with income-tax/government job/four-wheeler."},
+ status:{hi:"₹2,500 की बात घोषणा है — अभी लगभग ₹1,000 ही मिल रहा है, portal पर confirm करें (Dec 2026)।",en:"₹2,500 is an announcement — currently about ₹1,000 is given, confirm on portal (Dec 2026)."},
+ url:"https://kmut.tn.gov.in"},
+{id:"mahtari-cg",cat:"mahila",annual:12000,route:"online",type:"cash",
+ name:{hi:"महतारी वंदन योजना (छत्तीसगढ़)",en:"Mahtari Vandan Yojana (Chhattisgarh)"},
+ benefit:{hi:"हर महीने ₹1,000 — अगर पहले से पेंशन ₹1,000 से कम मिलती है तो अंतर की राशि मिलकर कुल ₹1,000 होता है",en:"₹1,000 every month — if existing pension is below ₹1,000, balance is paid to reach ₹1,000"},
+ rules:{states:["CG"],gender:"f",age:[21,100],marriedOrWidow:true},
+ selfCheck:{hi:["विधवा/तलाकशुदा/परित्यक्ता महिलाएँ भी पात्र हैं — अपनी स्थिति के कागज़ तैयार रखें","परिवार में income-tax/सरकारी नौकरी की शर्त portal पर confirm करें"],en:["Widowed/divorced/abandoned women are also eligible — keep papers of your status ready","Confirm income-tax/government job condition on portal"]},
+ docs:["aadhaar","bank","ration","photo","residence"],
+ where:{hi:"mahtarivandan.cgstate.gov.in या आँगनवाड़ी/पंचायत",en:"mahtarivandan.cgstate.gov.in or Anganwadi/Panchayat"},
+ steps:{hi:["Portal पर पंजीकरण और e-KYC पूरा करें","Bank account Aadhaar से जुड़ा रखें","किस्त न आए तो portal पर status देखें"],en:["Complete registration and e-KYC on portal","Keep bank account Aadhaar-linked","If instalment does not come, check status on portal"]},
+ mistake:{hi:"e-KYC अधूरा रहने से किस्त रुक जाती है।",en:"Instalment stops if e-KYC is incomplete."},
+ url:"https://mahtarivandan.cgstate.gov.in"},
+{id:"shakti-ka",cat:"mahila",annual:0,route:"camp",type:"seva",
+ name:{hi:"शक्ति मुफ़्त बस यात्रा (कर्नाटक)",en:"Shakti Free Bus Travel (Karnataka)"},
+ benefit:{hi:"कर्नाटक के अंदर सरकारी साधारण/city/express (non-AC) बसों में मुफ़्त यात्रा",en:"Free travel in government ordinary/city/express (non-AC) buses within Karnataka"},
+ rules:{states:["KA"],genderIn:["f","o"]},
+ docs:["aadhaar"],
+ where:{hi:"बस में ही — कोई आवेदन नहीं, कर्नाटक के पते वाला photo ID दिखाएँ",en:"In the bus itself — no application, show photo ID with Karnataka address"},
+ steps:{hi:["बस में चढ़कर कर्नाटक के पते वाला सरकारी photo ID दिखाएँ","Conductor से zero-value (₹0) ticket लें","AC/luxury बस और राज्य के बाहर की यात्रा इसमें शामिल नहीं है"],en:["Board the bus and show government photo ID with Karnataka address","Take zero-value (₹0) ticket from conductor","AC/luxury buses and travel outside state are not included"]},
+ mistake:{hi:"बिना ID के मुफ़्त ticket नहीं मिलेगा — Aadhaar/voter ID साथ रखें।",en:"Free ticket will not be given without ID — carry Aadhaar/voter ID."},
+ status:{hi:"योजना चल रही है; smart card की ताज़ा जानकारी KSRTC/BMTC से लें (Dec 2026)।",en:"Scheme is running; take latest smart card information from KSRTC/BMTC (Dec 2026)."},
+ url:"https://www.myscheme.gov.in"},
+{id:"orunodoi-as",cat:"mahila",annual:15000,route:"daftar",type:"cash",
+ name:{hi:"ओरुणोदय योजना (असम)",en:"Orunodoi Yojana (Assam)"},
+ benefit:{hi:"परिवार की नामित महिला को हर महीने ₹1,250",en:"₹1,250 every month to the nominated woman of the family"},
+ rules:{states:["AS"],gender:"f",ration:["aay","phh"]},
+ selfCheck:{hi:["चयन ज़िला स्तर पर प्राथमिकता श्रेणियों से होता है — विधवा, दिव्यांग, 45+ अविवाहित बेटी, तलाकशुदा आदि को प्राथमिकता","NFSA ration card परिवार में होना ज़रूरी है — ग्राम पंचायत/ज़िला कार्यालय से सूची confirm करें"],en:["Selection is district-level from priority categories — widows, disabled, unmarried daughters 45+, divorced etc. get priority","Family must have NFSA ration card — confirm list from Panchayat/district office"]},
+ docs:["ration","aadhaar","bank","photo"],
+ where:{hi:"ग्राम पंचायत / ज़िला कार्यालय (Orunodoi 3.0 के लिए नया आवेदन)",en:"Gram Panchayat / district office (fresh application for Orunodoi 3.0)"},
+ steps:{hi:["पंचायत/ज़िला कार्यालय में प्राथमिकता सूची में नाम check करें","नामित महिला के नाम bank account Aadhaar से जुड़ा रखें","चयन के बाद पैसा हर महीने आता है"],en:["Check name in priority list at Panchayat/district office","Keep nominated woman's bank account Aadhaar-linked","After selection money comes every month"]},
+ mistake:{hi:"यह सबको मिलने वाली योजना नहीं है — चयन सूची में नाम होना ज़रूरी है।",en:"This is not for everyone — name must be in selection list."},
+ url:"https://it.assam.gov.in/scheme-page/assam-orunodoi-scheme"},
+{id:"maa-rj",cat:"swasthya",annual:0,route:"online",type:"insurance",cover:2500000,household:true,
+ name:{hi:"मुख्यमंत्री आयुष्मान आरोग्य योजना — MAA (राजस्थान)",en:"Mukhyamantri Ayushman Arogya — MAA (Rajasthan)"},
+ benefit:{hi:"लगभग ₹25 लाख/परिवार/साल तक cashless इलाज + लगभग ₹10 लाख दुर्घटना cover (official portal पर confirm करें)",en:"About ₹25 lakh/family/year cashless treatment + about ₹10 lakh accident cover (confirm on official portal)"},
+ rules:{states:["RJ"]},
+ selfCheck:{hi:["NFSA/SECC/छोटे किसान परिवारों के लिए मुफ़्त; बाकी परिवारों के लिए लगभग ₹850/साल — अपनी श्रेणी portal पर check करें","सरकारी कर्मचारी/पेंशनर इसके लिए पात्र नहीं हैं (उनकी अलग योजना है)"],en:["Free for NFSA/SECC/small farmer families; about ₹850/year for others — check your category on portal","Government employees/pensioners are not eligible (separate scheme for them)"]},
+ docs:["janaadhaar","aadhaar","ration","mobile"],
+ where:{hi:"maayojana.rajasthan.gov.in, e-Mitra या सूचीबद्ध अस्पताल",en:"maayojana.rajasthan.gov.in, e-Mitra or listed hospital"},
+ steps:{hi:["Jan Aadhaar से portal/e-Mitra पर पंजीकरण check करें","इलाज सिर्फ़ सूचीबद्ध अस्पतालों में cashless है — पहले अस्पताल से पूछें","Ayushman card साथ रखें"],en:["Check registration on portal/e-Mitra with Jan Aadhaar","Cashless treatment only in listed hospitals — ask hospital first","Carry Ayushman card"]},
+ mistake:{hi:"Jan Aadhaar में परिवार के सभी सदस्यों के नाम सही होने चाहिए, वरना इलाज के समय दिक्कत होती है।",en:"All family members' names must be correct in Jan Aadhaar, else problems at treatment time."},
+ status:{hi:"Cover और शुल्क की ताज़ा जानकारी official portal पर confirm करें (Dec 2026)।",en:"Confirm latest cover and fee on official portal (Dec 2026)."},
+ url:"https://maayojana.rajasthan.gov.in"},
+{id:"annadata-ap",cat:"kisan",annual:20000,route:"online",type:"cash",bundles:"pmkisan",
+ name:{hi:"अन्नदाता सुखीभव — PM किसान (आंध्र प्रदेश)",en:"Annadata Sukhibhava — PM Kisan (Andhra Pradesh)"},
+ benefit:{hi:"लगभग ₹20,000/किसान परिवार/साल (लगभग ₹14,000 राज्य + ₹6,000 PM-KISAN मिलाकर) — official portal पर confirm करें",en:"About ₹20,000/farmer family/year (about ₹14,000 state + ₹6,000 PM-KISAN together) — confirm on official portal"},
+ rules:{states:["AP"],occ:["kisan"],land:"own"},
+ docs:["aadhaar","bank","land","mobile"],
+ where:{hi:"annadathasukhibhava.ap.gov.in या कृषि कार्यालय/Rythu Seva Kendra",en:"annadathasukhibhava.ap.gov.in or agriculture office/Rythu Seva Kendra"},
+ steps:{hi:["Portal पर Aadhaar से status check करें","e-KYC और bank seeding पूरा रखें","ज़मीन के record (pattadar passbook) में नाम सही कराएँ"],en:["Check status with Aadhaar on portal","Keep e-KYC and bank seeding complete","Correct name in land record (pattadar passbook)"]},
+ mistake:{hi:"पुरानी YSR Rythu Bharosa की राशि अब नहीं है। PM-KISAN के ₹6,000 इसी ₹20,000 में शामिल हैं। बटाईदार किसान CCRC card से शामिल हो सकते हैं — कृषि कार्यालय से confirm करें।",en:"Old YSR Rythu Bharosa amount is no longer there. PM-KISAN ₹6,000 is included in this ₹20,000. Tenant farmers may be included with CCRC card — confirm from agriculture office."},
+ status:{hi:"किस्तों की ताज़ा जानकारी official portal पर confirm करें (Dec 2026)।",en:"Confirm latest instalment information on official portal (Dec 2026)."},
+ url:"https://annadathasukhibhava.ap.gov.in"},
+{id:"rythu-bharosa-ts",cat:"kisan",annual:0,route:"daftar",type:"cash",
+ name:{hi:"रैयतु भरोसा (तेलंगाना)",en:"Rythu Bharosa (Telangana)"},
+ benefit:{hi:"लगभग ₹12,000/एकड़/साल (लगभग ₹6,000 प्रति season) — official portal पर confirm करें",en:"About ₹12,000/acre/year (about ₹6,000 per season) — confirm on official portal"},
+ rules:{states:["TS"],occ:["kisan"],land:"own"},
+ selfCheck:{hi:["ज़मीन Bhu Bharati record में खेती योग्य दर्ज होनी चाहिए","बटाईदार की पात्रता confirm नहीं है — कृषि अधिकारी से पूछें"],en:["Land must be recorded as cultivable in Bhu Bharati records","Tenant eligibility is not confirmed — ask agriculture officer"]},
+ docs:["aadhaar","bank","land"],
+ where:{hi:"rythubharosa.telangana.gov.in या कृषि अधिकारी/Rythu Vedika",en:"rythubharosa.telangana.gov.in or agriculture officer/Rythu Vedika"},
+ steps:{hi:["ज़मीन का record सही है तो नया आवेदन नहीं चाहिए","Record में गलती हो तो कृषि अधिकारी से सुधार कराएँ","Portal पर भुगतान status देखें"],en:["If land record is correct, no fresh application needed","If record has mistake, get it corrected by agriculture officer","Check payment status on portal"]},
+ mistake:{hi:"गैर-खेती/real-estate/industrial ज़मीन पर सहायता नहीं मिलती।",en:"Assistance is not given on non-cultivable/real-estate/industrial land."},
+ status:{hi:"Season की किस्त की ताज़ा जानकारी official portal पर confirm करें (Dec 2026)।",en:"Confirm latest season instalment on official portal (Dec 2026)."},
+ url:"https://rythubharosa.telangana.gov.in"},
+{id:"kanyashree-wb",cat:"bal",annual:1000,route:"college",type:"cash",household:true,
+ name:{hi:"कन्याश्री प्रकल्प (पश्चिम बंगाल)",en:"Kanyashree Prakalpa (West Bengal)"},
+ benefit:{hi:"पढ़ने वाली बेटी को ₹1,000/साल (K1) और 18 साल के बाद ₹25,000 एकमुश्त (K2)",en:"Studying daughter gets ₹1,000/year (K1) and ₹25,000 one-time after 18 (K2)"},
+ rules:{states:["WB"],kanyashree:true},
+ selfCheck:{hi:["बेटी अविवाहित हो और Class 8–12 / मान्यता प्राप्त course में पढ़ रही हो","परिवार की आय सीमा की ताज़ा जानकारी school/college से confirm करें"],en:["Daughter must be unmarried and studying in Class 8–12 / recognised course","Confirm latest family income limit from school/college"]},
+ docs:["aadhaar","bank","school","photo","birthcert"],
+ where:{hi:"बेटी का school/college (संस्थान प्रमुख से form लें)",en:"Daughter's school/college (take form from institution head)"},
+ steps:{hi:["School/college से Kanyashree form लें","बेटी के नाम bank account खुलवाएँ","हर साल school से renewal कराएँ"],en:["Take Kanyashree form from school/college","Open bank account in daughter's name","Renew every year through school"]},
+ mistake:{hi:"पढ़ाई छोड़ने या शादी होने पर सहायता बंद हो जाती है।",en:"Assistance stops if studies are dropped or marriage happens."},
+ url:"https://darjeeling.gov.in/kanyashree/"},
+{id:"ladli-hr",cat:"pension",annual:38400,route:"online",type:"cash",
+ name:{hi:"लाडली सामाजिक सुरक्षा भत्ता (हरियाणा)",en:"Ladli Social Security Allowance (Haryana)"},
+ benefit:{hi:"सिर्फ़ बेटियों वाले माता-पिता को हर महीने ₹3,200 (45 साल की उम्र से 15 साल तक, फिर वृद्धावस्था पेंशन)",en:"Parents with only daughters get ₹3,200 every month (from age 45 for 15 years, then old-age pension)"},
+ rules:{states:["HR"],onlyDaughters:true,age:[45,60],incomeMax:2},
+ docs:["aadhaar","bank","income","residence","birthcert","photo"],
+ where:{hi:"saralharyana.gov.in या Antyodaya-Saral Kendra / CSC",en:"saralharyana.gov.in or Antyodaya-Saral Kendra / CSC"},
+ steps:{hi:["Family ID (PPP) में परिवार की जानकारी सही कराएँ","Saral portal या Saral Kendra पर आवेदन करें","पैसा माँ के account में आता है (माँ न हों तो पिता के)"],en:["Correct family details in Family ID (PPP)","Apply on Saral portal or Saral Kendra","Money comes to mother's account (father's if mother is not alive)"]},
+ mistake:{hi:"बेटा (जैविक या गोद लिया) होने पर यह भत्ता नहीं मिलता। आय ₹2 लाख/साल से ज़्यादा न हो।",en:"This allowance is not given if there is a son (biological or adopted). Income must not exceed ₹2 lakh/year."},
+ url:"https://saralharyana.gov.in"},
+{id:"digishakti-up",cat:"student",annual:0,route:"college",type:"seva",
+ name:{hi:"DigiShakti मुफ़्त Tablet (UP)",en:"DigiShakti Free Tablet (UP)"},
+ benefit:{hi:"UP के graduation/PG/diploma/technical/medical/ITI students को मुफ़्त tablet (लगभग, चरण के हिसाब से)",en:"Free tablet for UP graduation/PG/diploma/technical/medical/ITI students (phase-wise)"},
+ rules:{states:["UP"],occ:["student"],levelIn:["college","technical"]},
+ selfCheck:{hi:["आपका संस्थान UP में मान्यता प्राप्त हो और संस्थान ने आपका data upload किया हो"],en:["Your institution must be recognised in UP and must have uploaded your data"]},
+ docs:["aadhaar","school","mobile"],
+ where:{hi:"अपना college/institute; status digishakti.up.gov.in पर",en:"Your college/institute; status on digishakti.up.gov.in"},
+ steps:{hi:["सीधा आवेदन नहीं होता — संस्थान data upload करता है","Aadhaar e-KYC संस्थान में पूरा कराएँ","वितरण की तारीख़ संस्थान से पूछते रहें"],en:["No direct application — institution uploads data","Complete Aadhaar e-KYC at institution","Keep asking institution for distribution date"]},
+ mistake:{hi:"किसी website पर tablet के लिए पैसे न दें — वितरण सिर्फ़ संस्थान से होता है।",en:"Do not pay money on any website for tablet — distribution is only through institution."},
+ status:{hi:"वितरण चरणों में चल रहा है — अपने संस्थान से ताज़ा जानकारी लें (Dec 2026)।",en:"Distribution is going on in phases — take latest information from your institution (Dec 2026)."},
+ url:"https://digishakti.up.gov.in"},
+{id:"kalyana-ts",cat:"mahila",annual:0,route:"online",type:"cash",
+ name:{hi:"कल्याण लक्ष्मी / शादी मुबारक (तेलंगाना)",en:"Kalyana Lakshmi / Shaadi Mubarak (Telangana)"},
+ benefit:{hi:"बेटी की शादी पर लगभग ₹1,00,116 एकमुश्त सहायता (दिव्यांग दुल्हन को लगभग ₹1,25,145) — official portal पर confirm करें",en:"About ₹1,00,116 one-time assistance on daughter's marriage (about ₹1,25,145 for bride with disability) — confirm on official portal"},
+ rules:{states:["TS"],gender:"f",age:[18,40],incomeMax:2},
+ selfCheck:{hi:["दुल्हन 18+ और दूल्हा 21+ हो; category (SC/ST/BC/EBC या मुस्लिम — Shaadi Mubarak) और माता-पिता की आय सीमा portal पर check करें","शादी होने वाली हो या हाल में हुई हो — समय-सीमा portal पर देखें"],en:["Bride 18+ and groom 21+; check category (SC/ST/BC/EBC or Muslim — Shaadi Mubarak) and parents' income limit on portal","Marriage upcoming or recent — see time limit on portal"]},
+ docs:["aadhaar","bank","income","caste","marriage","photo"],
+ where:{hi:"Telangana ePASS portal या तहसील कार्यालय",en:"Telangana ePASS portal or tehsil office"},
+ steps:{hi:["ePASS portal पर online आवेदन करें","आय/जाति प्रमाण पत्र और शादी का प्रमाण upload करें","मंज़ूरी के बाद राशि account में आती है"],en:["Apply online on ePASS portal","Upload income/caste certificate and marriage proof","After approval amount comes to account"]},
+ mistake:{hi:"दुल्हन की उम्र 18 से कम होने पर सहायता नहीं मिलती।",en:"Assistance is not given if bride is below 18."},
+ status:{hi:"राशि और नियम official portal पर confirm करें (Dec 2026)।",en:"Confirm amount and rules on official portal (Dec 2026)."},
+ url:"https://telanganaepass.cgg.gov.in"},
+{id:"palanhar-rj",cat:"bal",annual:0,route:"online",type:"cash",
+ name:{hi:"पालनहार योजना (राजस्थान)",en:"Palanhar Yojana (Rajasthan)"},
+ benefit:{hi:"अनाथ/विशेष परिस्थिति के बच्चे को लगभग ₹750–₹2,500/माह + किताब-कपड़ों के लिए लगभग ₹2,000/साल (official portal पर confirm करें)",en:"Child in orphan/special circumstances gets about ₹750–₹2,500/month + about ₹2,000/year for books-clothes (confirm on official portal)"},
+ rules:{states:["RJ"],orphan:true,incomeMax:1.2},
+ selfCheck:{hi:["बच्चा 18 से छोटा हो और योजना की 10 श्रेणियों में से किसी में आता हो (अनाथ, विधवा माँ की पेंशन आदि)","बच्चा आँगनवाड़ी (0–6) या school (6–18) में पंजीकृत हो"],en:["Child must be below 18 and in one of 10 categories (orphan, widowed mother on pension etc.)","Child must be registered in Anganwadi (0–6) or school (6–18)"]},
+ docs:["janaadhaar","aadhaar","bank","income","school","photo"],
+ where:{hi:"e-Mitra / SSO portal या सामाजिक न्याय विभाग कार्यालय",en:"e-Mitra / SSO portal or Social Justice department office"},
+ steps:{hi:["बच्चे का नाम Jan Aadhaar में जुड़वाएँ","e-Mitra/SSO से online आवेदन करें","हर साल school/आँगनवाड़ी प्रमाण से renewal करें"],en:["Add child's name in Jan Aadhaar","Apply online through e-Mitra/SSO","Renew every year with school/Anganwadi proof"]},
+ mistake:{hi:"आय ₹1.20 लाख/साल से ज़्यादा होने पर पात्र नहीं हैं।",en:"Not eligible if income exceeds ₹1.20 lakh/year."},
+ status:{hi:"राशि श्रेणी के हिसाब से है — official portal पर confirm करें (Dec 2026)।",en:"Amount is by category — confirm on official portal (Dec 2026)."},
+ url:"https://sjmsnew.rajasthan.gov.in/palanhaar/"},
+{id:"lado-rj",cat:"bal",annual:0,route:"anganwadi",type:"cash",household:true,
+ name:{hi:"लाडो प्रोत्साहन योजना (राजस्थान)",en:"Lado Protsahan Yojana (Rajasthan)"},
+ benefit:{hi:"बेटी के जन्म से पढ़ाई तक कुल लगभग ₹1.50 लाख किस्तों में (official portal पर confirm करें)",en:"Total about ₹1.50 lakh in instalments from daughter's birth to studies (confirm on official portal)"},
+ rules:{states:["RJ"],girl:"any",girlBand:["0-1"]},
+ selfCheck:{hi:["बेटी का जन्म 1 अगस्त 2024 या उसके बाद हुआ हो और delivery सरकारी/मान्यता प्राप्त अस्पताल में हुई हो","टीकाकरण और school की शर्तें पूरी करनी होती हैं"],en:["Daughter born on/after 1 August 2024 and delivery in government/recognised hospital","Immunisation and school conditions must be completed"]},
+ docs:["janaadhaar","birthcert","aadhaar","bank","mcp"],
+ where:{hi:"आँगनवाड़ी / महिला एवं बाल विकास कार्यालय",en:"Anganwadi / Women and Child Development office"},
+ steps:{hi:["जन्म का पंजीकरण और Jan Aadhaar में बेटी का नाम जुड़वाएँ","आँगनवाड़ी से आवेदन की जानकारी लें","किस्तें उम्र/पढ़ाई के चरणों पर आती हैं"],en:["Register birth and add daughter's name in Jan Aadhaar","Take application information from Anganwadi","Instalments come at age/study stages"]},
+ mistake:{hi:"घर पर delivery होने पर योजना का लाभ नहीं मिलता।",en:"Benefit is not given if delivery is at home."},
+ status:{hi:"किस्तों की सही राशि official portal/आँगनवाड़ी से confirm करें (Dec 2026)।",en:"Confirm correct instalment amounts from official portal/Anganwadi (Dec 2026)."},
+ url:"https://www.myscheme.gov.in"},
+{id:"vahli-dikri-gj",cat:"bal",annual:0,route:"anganwadi",type:"cash",household:true,
+ name:{hi:"वहाली दीकरी योजना (गुजरात)",en:"Vahli Dikri Yojana (Gujarat)"},
+ benefit:{hi:"बेटी को कुल लगभग ₹1,10,000 — Class 1 में ₹4,000, Class 9 में ₹6,000, 18 साल पर ₹1,00,000 (official portal पर confirm करें)",en:"Daughter gets total about ₹1,10,000 — ₹4,000 in Class 1, ₹6,000 in Class 9, ₹1,00,000 at 18 (confirm on official portal)"},
+ rules:{states:["GJ"],girl:"any",girlBand:["0-1"],incomeMax:2},
+ selfCheck:{hi:["बेटी का जन्म 2 अगस्त 2019 या उसके बाद हुआ हो; जन्म के 1 साल के अंदर आवेदन करना होता है","माता-पिता की शादी वयस्क उम्र में हुई हो"],en:["Daughter born on/after 2 August 2019; application within 1 year of birth","Parents must have married at adult age"]},
+ docs:["birthcert","aadhaar","income","residence","bank","marriage"],
+ where:{hi:"आँगनवाड़ी / ग्राम पंचायत / महिला एवं बाल विकास कार्यालय",en:"Anganwadi / Gram Panchayat / Women and Child Development office"},
+ steps:{hi:["जन्म प्रमाण पत्र बनवाकर आँगनवाड़ी में आवेदन करें","आय और निवास प्रमाण साथ रखें","किस्तें Class 1, Class 9 और 18 साल पर मिलती हैं"],en:["Get birth certificate and apply at Anganwadi","Keep income and residence proof ready","Instalments at Class 1, Class 9 and age 18"]},
+ mistake:{hi:"18 साल से पहले शादी होने पर आखिरी किस्त नहीं मिलती।",en:"Last instalment is not given if marriage happens before 18."},
+ status:{hi:"नियम official portal पर confirm करें (Dec 2026)।",en:"Confirm rules on official portal (Dec 2026)."},
+ url:"https://emahilakalyan.gujarat.gov.in"},
+{id:"krishak-durghatna-up",cat:"kisan",annual:0,route:"daftar",type:"insurance",cover:500000,
+ name:{hi:"मुख्यमंत्री कृषक दुर्घटना कल्याण योजना (UP)",en:"Mukhyamantri Krishak Durghatna Kalyan Yojana (UP)"},
+ benefit:{hi:"किसान/बटाईदार की दुर्घटना में मृत्यु/पूर्ण दिव्यांगता पर लगभग ₹5 लाख तक मुफ़्त सहायता — कोई premium नहीं (official जानकारी confirm करें)",en:"About up to ₹5 lakh free assistance on farmer/sharecropper's accidental death/total disability — no premium (confirm official details)"},
+ rules:{states:["UP"],occ:["kisan"],landAny:true,age:[18,70]},
+ selfCheck:{hi:["खातेदार, बटाईदार या खेती पर निर्भर कमाने वाले सदस्य — तहसील से पात्रता confirm करें"],en:["Khatedar, sharecropper or earning member dependent on farming — confirm eligibility from tehsil"]},
+ docs:["aadhaar","land","bank","photo"],
+ where:{hi:"तहसील कार्यालय (दुर्घटना के बाद claim)",en:"Tehsil office (claim after accident)"},
+ steps:{hi:["दुर्घटना हो तो तुरंत FIR/पंचनामा और मृत्यु/दिव्यांग प्रमाण बनवाएँ","आम तौर पर 45 दिन के अंदर तहसील में claim करें — देर न करें","खतौनी/बटाई प्रमाण और वारिस के कागज़ साथ रखें"],en:["After accident, immediately get FIR/panchnama and death/disability certificate","Claim at tehsil generally within 45 days — do not delay","Keep khatauni/tenancy proof and heir papers ready"]},
+ mistake:{hi:"Claim में देरी सबसे बड़ी गलती है — समय-सीमा तहसील से confirm करके तुरंत आवेदन करें।",en:"Delay in claim is the biggest mistake — confirm time limit from tehsil and apply immediately."},
+ status:{hi:"राशि और claim समय-सीमा तहसील/राजस्व विभाग से confirm करें (Dec 2026)।",en:"Confirm amount and claim time limit from tehsil/Revenue department (Dec 2026)."},
+ url:"https://www.myscheme.gov.in"},
+{id:"abhyudaya-up",cat:"student",annual:0,route:"online",type:"seva",
+ name:{hi:"मुख्यमंत्री अभ्युदय मुफ़्त Coaching (UP)",en:"Mukhyamantri Abhyudaya Free Coaching (UP)"},
+ benefit:{hi:"UPSC/UPPSC/JEE/NEET/SSC/Banking आदि की मुफ़्त coaching (चयन परीक्षा/merit से)",en:"Free coaching for UPSC/UPPSC/JEE/NEET/SSC/Banking etc. (selection by test/merit)"},
+ rules:{states:["UP"],occ:["student"],levelIn:["school912","college","technical"]},
+ selfCheck:{hi:["आपकी class/degree चुनी परीक्षा के हिसाब से हो — आवेदन की तारीख़ हर साल बदलती है"],en:["Your class/degree must match chosen exam — application dates change every year"]},
+ docs:["aadhaar","residence","school","ration","photo"],
+ where:{hi:"समाज कल्याण विभाग / ज़िला कार्यालय से ताज़ा जानकारी लें",en:"Take latest information from Social Welfare department / district office"},
+ steps:{hi:["आवेदन खुलने पर online form भरें","चयन परीक्षा की तैयारी करें","चयन होने पर नज़दीकी centre में मुफ़्त coaching मिलेगी"],en:["Fill online form when applications open","Prepare for selection test","On selection, free coaching at nearest centre"]},
+ mistake:{hi:"Coaching के नाम पर पैसे माँगने वालों से बचें — यह सरकारी मुफ़्त योजना है।",en:"Beware of people asking money in name of coaching — this is a free government scheme."},
+ status:{hi:"इस साल के आवेदन की तारीख़ ज़िला समाज कल्याण कार्यालय से confirm करें (Dec 2026)।",en:"Confirm this year's application date from district Social Welfare office (Dec 2026)."},
+ url:"https://www.myscheme.gov.in"},
+{id:"sevana-kl",cat:"pension",annual:24000,route:"panchayat",type:"cash",
+ name:{hi:"सेवना सामाजिक सुरक्षा पेंशन (केरल)",en:"Sevana Social Security Pension (Kerala)"},
+ benefit:{hi:"लगभग ₹2,000/माह पेंशन — बुज़ुर्ग, विधवा, दिव्यांग, 50+ अविवाहित महिला और कृषि मज़दूर श्रेणियों में (official portal पर confirm करें)",en:"About ₹2,000/month pension — for elderly, widow, disabled, unmarried women 50+ and agricultural labourer categories (confirm on official portal)"},
+ rules:{states:["KL"],sevana:true,incomeMax:1},
+ docs:["aadhaar","bank","income","residence","photo"],
+ where:{hi:"ग्राम पंचायत / नगर पालिका / नगर निगम कार्यालय",en:"Gram Panchayat / municipality / corporation office"},
+ steps:{hi:["अपनी श्रेणी के कागज़ लेकर पंचायत/नगर कार्यालय जाएँ","आय प्रमाण पत्र तैयार रखें","मंज़ूरी के बाद पेंशन हर महीने आती है"],en:["Take category papers to Panchayat/municipal office","Keep income certificate ready","After approval pension comes every month"]},
+ mistake:{hi:"₹3,000 की बात घोषणा है — अभी लगभग ₹2,000 ही है, portal पर confirm करें।",en:"₹3,000 is an announcement — currently about ₹2,000, confirm on portal."},
+ status:{hi:"राशि और श्रेणी नियम official portal पर confirm करें (Dec 2026)।",en:"Confirm amount and category rules on official portal (Dec 2026)."},
+ url:"https://welfarepension.lsgkerala.gov.in"},
+{id:"pmmsy",cat:"rozgar",annual:0,route:"daftar",type:"subsidy",
+ name:{hi:"PM मत्स्य संपदा योजना (मछली पालन)",en:"PM Matsya Sampada Yojana (Fisheries)"},
+ benefit:{hi:"मछली पालन project पर 40% subsidy (SC/ST/महिलाओं को 60% तक) — activity के हिसाब से सीमा है",en:"40% subsidy on fisheries project (up to 60% for SC/ST/women) — limits by activity"},
+ rules:{occ:["machli"],age:[18,100]},
+ selfCheck:{hi:["आप मछुआरे/मछली किसान/मछली विक्रेता या समूह (SHG/cooperative) से जुड़े हों","Project (तालाब/biofloc आदि) की लागत सीमा ज़िला मत्स्य अधिकारी से confirm करें"],en:["You must be fisher/fish farmer/fish vendor or in a group (SHG/cooperative)","Confirm project (pond/biofloc etc.) cost limit from District Fisheries Officer"]},
+ docs:["aadhaar","bank","residence","caste","business","land"],
+ where:{hi:"ज़िला मत्स्य अधिकारी / राज्य मत्स्य विभाग",en:"District Fisheries Officer / state fisheries department"},
+ steps:{hi:["ज़िला मत्स्य अधिकारी से activity और subsidy की जानकारी लें","Project report और quotation तैयार करें","मंज़ूरी के बाद काम शुरू करें — पहले खर्च न करें"],en:["Take activity and subsidy information from District Fisheries Officer","Prepare project report and quotations","Start work after approval — do not spend before"]},
+ mistake:{hi:"मंज़ूरी से पहले तालाब/उपकरण पर खर्च करने से subsidy नहीं मिलती।",en:"Spending on pond/equipment before approval does not get subsidy."},
+ status:{hi:"योजना की अवधि/नए आवेदन की स्थिति मत्स्य विभाग से confirm करें (Dec 2026)।",en:"Confirm scheme period/new application status from fisheries department (Dec 2026)."},
+ url:"https://fisheries.goa.gov.in/pmmsy-template/"},
+{id:"pdmc",cat:"kisan",annual:0,route:"daftar",type:"subsidy",
+ name:{hi:"प्रति बूंद अधिक फसल — Drip/Sprinkler Subsidy",en:"Per Drop More Crop — Drip/Sprinkler Subsidy"},
+ benefit:{hi:"Drip/sprinkler लगाने पर लगभग 55% सहायता (छोटे/सीमांत किसान) और लगभग 45% (अन्य किसान) — राज्य portal पर confirm करें",en:"About 55% assistance for drip/sprinkler (small/marginal farmers) and about 45% (other farmers) — confirm on state portal"},
+ rules:{occ:["kisan"],land:"own",drip:true},
+ docs:["aadhaar","bank","land","photo"],
+ where:{hi:"ज़िला कृषि/बागवानी अधिकारी या राज्य का micro-irrigation portal",en:"District Agriculture/Horticulture Officer or state micro-irrigation portal"},
+ steps:{hi:["आवेदन करके मंज़ूरी लें — पहले उपकरण न खरीदें","सिर्फ़ पंजीकृत/BIS मानक उपकरण लगवाएँ","जाँच के बाद subsidy DBT से आती है"],en:["Apply and take approval — do not buy equipment first","Install only registered/BIS standard equipment","Subsidy comes by DBT after verification"]},
+ mistake:{hi:"बिना मंज़ूरी drip लगवाने पर subsidy नहीं मिलती।",en:"Installing drip without approval does not get subsidy."},
+ status:{hi:"दर और आवेदन portal राज्य के हिसाब से है — ज़िला अधिकारी से confirm करें (Dec 2026)।",en:"Rate and application portal vary by state — confirm from district officer (Dec 2026)."},
+ url:"https://www.myscheme.gov.in"},
+{id:"pmcares-children",cat:"bal",annual:0,route:"daftar",type:"cash",
+ name:{hi:"PM CARES for Children",en:"PM CARES for Children"},
+ benefit:{hi:"COVID से माता-पिता खो चुके बच्चे को 18 साल पर ₹10 लाख तक corpus, 18–23 stipend, ₹5 लाख Ayushman cover और पढ़ाई में सहायता",en:"Child who lost parents to COVID gets corpus up to ₹10 lakh at 18, stipend 18–23, ₹5 lakh Ayushman cover and study assistance"},
+ rules:{covidOrphan:true},
+ selfCheck:{hi:["माता-पिता/अभिभावक की मृत्यु COVID से 11 मार्च 2020 – 5 मई 2023 के बीच हुई हो और तब बच्चा 18 से छोटा रहा हो"],en:["Parent/guardian died of COVID between 11 March 2020 – 5 May 2023 and child was below 18 then"]},
+ docs:["aadhaar","bank","school","photo","birthcert"],
+ where:{hi:"ज़िला बाल संरक्षण इकाई / Child Welfare Committee या महिला एवं बाल विकास विभाग",en:"District Child Protection Unit / Child Welfare Committee or Women and Child Development department"},
+ steps:{hi:["बच्चे के कागज़ लेकर ज़िला बाल संरक्षण इकाई जाएँ","जाँच Child Welfare Committee से होती है","मंज़ूरी के बाद सहायता बच्चे के नाम से मिलती है"],en:["Take child's papers to District Child Protection Unit","Verification is by Child Welfare Committee","After approval assistance is in child's name"]},
+ mistake:{hi:"किसी दलाल को पैसे न दें — आवेदन सरकारी कार्यालय से मुफ़्त होता है।",en:"Do not pay any middleman — application is free from government office."},
+ url:"https://wcd.gov.in/offerings/pm-cares-for-children-scheme"},
+{id:"ishan-uday",cat:"student",annual:0,route:"online",type:"cash",
+ name:{hi:"ईशान उदय Scholarship (पूर्वोत्तर)",en:"Ishan Uday Scholarship (North-East)"},
+ benefit:{hi:"लगभग ₹5,400/माह (सामान्य degree) से ₹7,800/माह (technical/medical) तक scholarship — NSP पर confirm करें",en:"Scholarship of about ₹5,400/month (general degree) to ₹7,800/month (technical/medical) — confirm on NSP"},
+ rules:{states:["AR","AS","MN","ML","MZ","NL","SK","TR"],occ:["student"],levelIn:["college","technical"],incomeMax:4.5},
+ selfCheck:{hi:["आप पूर्वोत्तर राज्य के निवासी हों, Class 12 पूर्वोत्तर से हो और UG के पहले साल में हों"],en:["You must be domicile of a North-East state, Class 12 from North-East and in first year of UG"]},
+ docs:["aadhaar","bank","income","residence","school","photo"],
+ where:{hi:"National Scholarship Portal — scholarships.gov.in",en:"National Scholarship Portal — scholarships.gov.in"},
+ steps:{hi:["NSP पर Ishan Uday के लिए आवेदन करें","College से verification कराएँ","Deadline हर साल बदलती है — NSP पर तारीख़ देखें"],en:["Apply for Ishan Uday on NSP","Get verification done by college","Deadline changes every year — see date on NSP"]},
+ mistake:{hi:"Form भरकर छोड़ देने से नहीं होता — college verification सबसे ज़रूरी है।",en:"Just filling form is not enough — college verification is most important."},
+ status:{hi:"इस साल की deadline NSP/UGC notice पर confirm करें (Dec 2026)।",en:"Confirm this year's deadline on NSP/UGC notice (Dec 2026)."},
+ url:"https://scholarships.gov.in"}
+);
+
 /* Route / helpline / status / common-mistake metadata (Dec 2026 research).
    Helpline only where verified from official source. */
 var ROUTES = {
@@ -991,7 +1456,8 @@ var OCC = {
   naukri:{hi:"नौकरी",en:"Job / service"}, berozgar:{hi:"बेरोज़गार (काम खोज रहा/रही हूँ)",en:"Unemployed (looking for work)"},
   karigar:{hi:"कारीगर (बढ़ई, लोहार, दर्ज़ी आदि)",en:"Artisan (carpenter, tailor etc.)"},
   divyang:{hi:"दिव्यांग",en:"Person with disability"}, vidhwa:{hi:"विधवा",en:"Widow"},
-  bujurg:{hi:"बुज़ुर्ग / सेवानिवृत्त",en:"Elderly / retired"}, other:{hi:"कोई और काम",en:"Other work"}
+  bujurg:{hi:"बुज़ुर्ग / सेवानिवृत्त",en:"Elderly / retired"},
+  machli:{hi:"मछुआरा / मछली पालन",en:"Fisher / fish farming"}, other:{hi:"कोई और काम",en:"Other work"}
 };
 function opt(v,hi,en,sub){ return {v:v,label:{hi:hi,en:en},sub:sub||null}; }
 var YESNO = [opt("yes","हाँ","Yes"), opt("no","नहीं","No")];
@@ -1044,8 +1510,19 @@ var QUESTIONS = [
    opt("school912","Class 9 – 12","Class 9 – 12"),
    opt("college","College (BA/BSc/BCom आदि)","College (BA/BSc/BCom etc.)"),
    opt("technical","Technical course (ITI / Polytechnic / BTech)","Technical course (ITI / Polytechnic / BTech)")]},
- {id:"orphan",showIf:function(a){return a.state==="Uttar Pradesh";},
+ {id:"rationHead",showIf:function(a){return a.gender==="f" && (a.state==="Karnataka"||a.state==="Tamil Nadu");},
+  q:{hi:"क्या ration card पर घर की मुखिया आप हैं?",en:"Are you the head of family on the ration card?"},options:[
+   opt("yes","हाँ, मुखिया मैं हूँ","Yes, I am the head"),opt("no","नहीं, कोई और है","No, someone else is"),opt("na","पता नहीं","Don't know")]},
+ {id:"taxGovt",showIf:function(a){return a.gender==="f" && ["West Bengal","Punjab","Odisha","Karnataka","Tamil Nadu"].indexOf(a.state)>=0;},
+  q:{hi:"क्या आप income-tax भरती हैं या सरकारी नौकरी/पेंशन है?",en:"Do you pay income-tax or have a government job/pension?"},options:YESNO},
+ {id:"onlyDaughters",showIf:function(a){return a.state==="Haryana" && ["41-50","51-59","60-69"].indexOf(a.age)>=0;},
+  q:{hi:"क्या आपके सिर्फ़ बेटियाँ हैं, बेटा नहीं है?",en:"Do you have only daughters, no son?"},options:YESNO},
+ {id:"drip",showIf:function(a){return a.occ==="kisan" && a.land==="own";},
+  q:{hi:"क्या आप खेत में drip/sprinkler (टपक सिंचाई) लगाना चाहते हैं?",en:"Do you want to install drip/sprinkler irrigation in your farm?"},options:YESNO},
+ {id:"orphan",
   q:{hi:"क्या परिवार में 18 साल से छोटा ऐसा बच्चा है जिसने माँ या पिता को खोया है?",en:"Is there a child below 18 in the family who has lost mother or father?"},options:YESNO},
+ {id:"covidOrphan",showIf:function(a){return a.orphan==="yes";},
+  q:{hi:"क्या बच्चे के माता-पिता/अभिभावक की मृत्यु COVID से हुई थी?",en:"Did the child's parent/guardian die of COVID?"},options:YESNO},
  {id:"existing",type:"multi",
   q:{hi:"इनमें से क्या आपको पहले से मिल रहा है?",en:"Which of these do you already receive?"},options:[
    opt("pmkisan","PM किसान की किस्त","PM-KISAN instalment"),opt("pmjay","आयुष्मान card","Ayushman card"),
@@ -1173,6 +1650,61 @@ function evaluate(s, a){
     reasons.push({hi:"आपका अपना घर है — छत पर solar लग सकता है",en:"You have your own house — solar can be installed on the roof"});
     score += 2;
   }
+  if(r.genderIn){
+    if(r.genderIn.indexOf(a.gender)<0) return fail();
+    reasons.push({hi:"यह सुविधा महिलाओं के लिए है",en:"This facility is for women"}); score += 2;
+  }
+  if(r.noTaxGovt){
+    if(a.taxGovt==="yes") return fail();
+    if(a.taxGovt==="no"){ reasons.push({hi:"आप income-tax/सरकारी नौकरी वाली श्रेणी में नहीं हैं",en:"You are not in income-tax/government job category"}); score += 1; }
+  }
+  if(r.rationHead){
+    if(a.rationHead==="no") return fail();
+    if(a.rationHead==="yes"){ reasons.push({hi:"Ration card पर घर की मुखिया आप हैं",en:"You are the head of family on the ration card"}); score += 2; }
+    else caution = true;
+  }
+  if(r.rationOrIncome){
+    var hasRation = a.ration==="aay" || a.ration==="phh";
+    var ir2 = INC_RANGE[a.income] || [0,999];
+    if(!hasRation && ir2[0] >= r.rationOrIncome) return fail();
+    if(!hasRation && ir2[1] > r.rationOrIncome) caution = true;
+    reasons.push(hasRation
+      ? {hi:"आपके पास ration card है",en:"You have a ration card"}
+      : {hi:"परिवार की आय सीमा के अंदर है",en:"Family income is within the limit"});
+    score += 1;
+  }
+  if(r.marriedOrWidow){
+    if(!(a.married==="yes" || isWidow)) return fail();
+    reasons.push({hi:"आप शादीशुदा/विधवा महिला हैं",en:"You are a married/widowed woman"}); score += 1;
+  }
+  if(r.onlyDaughters){
+    if(a.onlyDaughters!=="yes") return fail();
+    reasons.push({hi:"आपके सिर्फ़ बेटियाँ हैं — यह भत्ता ऐसे ही माता-पिता के लिए है",en:"You have only daughters — this allowance is for such parents"});
+    score += 3;
+  }
+  if(r.drip){
+    if(a.drip!=="yes") return fail();
+    reasons.push({hi:"आप drip/sprinkler लगाना चाहते हैं",en:"You want to install drip/sprinkler"}); score += 2;
+  }
+  if(r.covidOrphan){
+    if(a.covidOrphan!=="yes") return fail();
+    reasons.push({hi:"बच्चे ने COVID में माता-पिता/अभिभावक को खोया है — यह योजना ऐसे ही बच्चों के लिए है",en:"The child lost parent/guardian to COVID — this scheme is for such children"});
+    score += 3;
+  }
+  if(r.kanyashree){
+    var selfGirl = a.gender==="f" && a.age==="u18" && a.occ==="student";
+    var daughter = a.girl==="11-18";
+    if(!selfGirl && !daughter) return fail();
+    reasons.push({hi:"बेटी पढ़ाई की उम्र में है — कन्याश्री पढ़ने वाली बेटियों के लिए है",en:"Daughter is of studying age — Kanyashree is for studying daughters"});
+    score += 3;
+  }
+  if(r.sevana){
+    var arS = AGE_RANGE[a.age] || [0,100];
+    var sevOk = arS[1]>=60 || isWidow || isDivyang || (a.gender==="f" && a.married==="no" && arS[1]>=50) || a.occ==="mazdoor";
+    if(!sevOk) return fail();
+    reasons.push({hi:"आप सेवना पेंशन की श्रेणी (बुज़ुर्ग/विधवा/दिव्यांग/50+ अविवाहित महिला/कृषि मज़दूर) में आते हैं",en:"You are in a Sevana pension category (elderly/widow/disabled/unmarried woman 50+/agricultural labourer)"});
+    score += 2;
+  }
   if(caution) score -= 2;
   return {scheme:s, reasons:reasons, score:score, caution:caution};
 }
@@ -1253,6 +1785,7 @@ var PERSONAS = [
 ];
 
 function showView(v){
+  if(typeof stopSpeaking === "function") stopSpeaking();
   currentView = v;
   ["home","wizard","results","browse"].forEach(function(x){ $("view-"+x).classList.toggle("hidden", x!==v); });
   $("navHome").setAttribute("aria-current", v==="home"?"page":"false");
@@ -1298,6 +1831,10 @@ function renderHome(){
   $("howGrid").innerHTML = UI.how.map(function(s,i){
     return '<div class="stepcard"><div class="num">'+(i+1)+'</div><h3>'+esc(t(s.t))+'</h3><p>'+esc(t(s.d))+'</p></div>';
   }).join("");
+  $("installBtn").textContent = t(UI.installBtn);
+  $("posterBtn").textContent = t(UI.posterBtn);
+  $("scamHome").innerHTML = scamHTML("scamHome");
+  bindScam("scamHome");
   $("browseTeaserTitle").textContent = t(UI.browseTeaserTitle);
   $("browseTeaserSub").textContent = t(UI.browseTeaserSub);
   $("browseTeaserBtn").textContent = t(UI.browseTeaserBtn);
@@ -1330,7 +1867,11 @@ function renderQuestion(){
   var isLast = wizIndex===qs.length-1;
   $("wizNext").textContent = isLast ? t(UI.seeResult) : t(UI.next);
   var hint = q.hint ? t(q.hint) : (q.type==="multi" ? t(UI.pickMany) : t(UI.pickOne));
-  var html = '<h2>'+esc(t(q.q))+'</h2><p class="hint">'+esc(hint)+'</p>';
+  var speakQ = t(q.q) + " " + hint + (q.options ? " " + q.options.map(function(o){ return t(o.label); }).join(". ") : "");
+  var html = '<h2>'+esc(t(q.q))+'</h2><p class="hint">'+esc(hint)+'</p>'+
+    '<div class="q-tools">'+sunoBtnHTML(speakQ)+
+    (micSupported() ? '<button class="btn" id="micBtn">🎙 '+esc(t(UI.micBtn))+'</button>' : '')+
+    '</div>'+(micSupported() ? '<p class="mic-note">'+esc(t(UI.micNote))+'</p><div class="micbox" id="micBox"></div>' : '');
   if(q.type==="select"){
     html += '<label class="hidden" for="stateSel">'+esc(t(q.q))+'</label><select class="bigsel" id="stateSel">'+
       '<option value="">'+(LANG==="hi"?"— राज्य चुनो —":"— Choose state —")+'</option>'+
@@ -1344,6 +1885,9 @@ function renderQuestion(){
     }).join("")+'</div>';
   }
   $("qcard").innerHTML = html;
+  bindSuno($("qcard"));
+  var micBtn = $("micBtn");
+  if(micBtn) micBtn.addEventListener("click", function(){ startMic(q); });
   updateNextState(q);
   if(q.type==="select"){
     $("stateSel").addEventListener("change", function(e){ answers.state = e.target.value; updateNextState(q); });
@@ -1388,7 +1932,7 @@ function wizBack(){ if(wizIndex>0){ wizIndex--; renderQuestion(); } }
 function docListHTML(s, counts){
   return '<ul class="doclist">'+s.docs.map(function(d){
     var c = counts && counts[d] ? '<span class="count">'+esc(UI.docUsedIn(counts[d]))+'</span>' : '';
-    return '<li><label><input type="checkbox" class="doccheck" /><span>'+esc(t(DOCS[d]))+'</span>'+c+'</label></li>';
+    return '<li><label class="'+(haveDocs[d]?"done":"")+'"><input type="checkbox" class="doccheck" data-doc="'+d+'"'+(haveDocs[d]?" checked":"")+' /><span>'+esc(t(DOCS[d]))+'</span>'+c+'</label></li>';
   }).join("")+'</ul>';
 }
 function schemeCardHTML(m, opts){
@@ -1397,6 +1941,7 @@ function schemeCardHTML(m, opts){
   var html = '<article class="scheme"><div class="scheme-top">'+catIcon(s.cat)+
     '<div><h3>'+esc(t(s.name))+'</h3><div class="en-name">'+esc(LANG==="hi"?s.name.en:s.name.hi)+' • '+esc(t(CATS[s.cat]))+'</div></div></div>'+
     '<div class="benefit">'+esc(t(s.benefit))+'</div>'+
+    (m.reasons ? '<span class="verdict '+verdictOf(m)+'">'+esc(verdictOf(m)==="pakka" ? t(UI.verdictPakka) : t(UI.verdictShayad))+'</span>' : '')+
     '<div class="badges">'+
       (s.route ? '<span class="badge route">'+esc(t(UI.routeLabel))+': '+esc(t(ROUTES[s.route]))+'</span>' : '')+
       (s.helpline ? '<a class="badge" href="tel:'+esc(s.helpline)+'">'+esc(t(UI.helplineLabel))+': '+esc(s.helpline)+'</a>' : '')+
@@ -1408,12 +1953,17 @@ function schemeCardHTML(m, opts){
       m.reasons.map(function(r){ return '<li>'+esc(t(r))+'</li>'; }).join("")+'</ul></div>';
   }
   if(m.caution) html += '<div class="caution">'+esc(t(UI.caution))+'</div>';
+  if(s.selfCheck && m.reasons) html += '<div class="selfcheck"><b>'+esc(t(UI.selfCheckTitle))+'</b><ul>'+
+    (s.selfCheck[LANG]||s.selfCheck.hi).map(function(x){ return '<li>'+esc(x)+'</li>'; }).join("")+'</ul></div>';
   if(s.mistake) html += '<div class="mistake"><b>'+esc(t(UI.mistakeLabel))+'</b><p>'+esc(t(s.mistake))+'</p></div>';
   html += '<h4>'+esc(t(UI.docsTitle))+'</h4>'+docListHTML(s)+
+    (opts.results ? '<p class="docready" data-ready-for="'+esc(s.id)+'">'+esc(UI.docReady(docReadiness(s)))+'</p>' : '')+
     '<h4>'+esc(t(UI.stepsTitle))+'</h4><ol class="applysteps">'+
       (s.steps[LANG]||s.steps.hi).map(function(st){ return '<li>'+esc(st)+'</li>'; }).join("")+'</ol>'+
     '<p class="where"><b>'+esc(t(UI.whereLabel))+'</b> '+esc(t(s.where))+'</p>'+
+    emiHTML(s)+
     '<div class="scheme-actions">'+
+      sunoBtnHTML(t(s.name)+". "+t(s.benefit)+". "+(m.reasons ? t(UI.whyTitle)+": "+m.reasons.map(function(r){ return t(r); }).join(". ")+". " : "")+t(UI.stepsTitle)+": "+(s.steps[LANG]||s.steps.hi).join(". ")+". "+t(UI.whereLabel)+" "+t(s.where))+
       '<a class="btn primary" href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(t(UI.officialBtn))+'</a>'+
       '<button class="btn wa" data-share="'+esc(s.id)+'">'+esc(t(UI.shareBtn))+'</button>'+
     '</div></article>';
@@ -1422,7 +1972,17 @@ function schemeCardHTML(m, opts){
 function bindDocChecks(root){
   Array.prototype.forEach.call(root.querySelectorAll(".doccheck"), function(cb){
     cb.addEventListener("change", function(){
-      cb.closest("label").classList.toggle("done", cb.checked);
+      var d = cb.getAttribute("data-doc");
+      if(d){
+        if(cb.checked) haveDocs[d] = true; else delete haveDocs[d];
+        Array.prototype.forEach.call(document.querySelectorAll('.doccheck[data-doc="'+d+'"]'), function(other){
+          other.checked = cb.checked;
+          other.closest("label").classList.toggle("done", cb.checked);
+        });
+      } else {
+        cb.closest("label").classList.toggle("done", cb.checked);
+      }
+      updateReadinessUI();
     });
   });
 }
@@ -1455,20 +2015,50 @@ function showResults(){
 function renderResults(){
   if(!lastResult) return;
   var matched = lastResult.matched, already = lastResult.already;
-  var annualTotal = matched.reduce(function(sum,m){ return sum + (m.scheme.annual||0); }, 0);
+  var sum = benefitSummary(matched);
+  var annualTotal = sum.cashPakka;
   var html = '<div class="result-head"><h2>'+esc(t(UI.resultTitle))+'</h2>'+
     '<p>'+esc(UI.resultCount(matched.length))+' '+esc(t(UI.resultNote))+'</p>';
-  if(annualTotal>0) html += '<div class="total">'+esc(UI.resultTotal(fmtINR(annualTotal)))+'</div>';
-  html += '</div>';
+  html += '<div class="summarygrid">';
+  if(sum.cashPakka>0 || sum.cashShayad>0)
+    html += '<div class="sumcard"><b>'+esc(UI.cashPakka(fmtINR(sum.cashPakka)))+'</b><span>'+esc(t(UI.cashPakkaLabel))+
+      (sum.cashShayad>0 ? '<br />'+esc(UI.cashShayad(fmtINR(sum.cashShayad))) : '')+'</span></div>';
+  if(sum.cover>0)
+    html += '<div class="sumcard"><b>'+esc(UI.coverLabel(fmtINR(sum.cover)))+'</b><span>'+esc(t(UI.coverSub))+'</span></div>';
+  if(sum.loans.length)
+    html += '<div class="sumcard"><b>'+esc(t(UI.loanLabel))+'</b><ul>'+
+      sum.loans.map(function(s){ return '<li>'+esc(t(s.name))+' — '+esc(t(s.loan.label))+'</li>'; }).join("")+'</ul></div>';
+  if(sum.subsidies.length || sum.seva>0)
+    html += '<div class="sumcard"><b>'+esc(t(UI.subsidyLabel))+'</b><ul>'+
+      sum.subsidies.map(function(s){ return '<li>'+esc(t(s.name))+'</li>'; }).join("")+
+      (sum.seva>0 ? '<li>'+esc(UI.sevaLabel(sum.seva))+'</li>' : '')+'</ul></div>';
+  html += '</div></div>';
   html += '<div class="trust">'+t(UI.trust)+'</div>';
   html += '<div class="result-actions">'+
     '<button class="btn wa" id="shareAllBtn">'+esc(t(UI.shareAll))+'</button>'+
     '<button class="btn" id="printBtn">'+esc(t(UI.printBtn))+'</button>'+
+    '<button class="btn saffron" id="cscPrintBtn">'+esc(t(UI.cscPrintBtn))+'</button>'+
     '<button class="btn" id="againBtn">'+esc(t(UI.againBtn))+'</button></div>';
   if(matched.length===0){
     html += '<div class="empty"><p>'+esc(t(UI.noResult))+'</p><button class="btn primary" id="emptyBrowse">'+esc(t(UI.browseTeaserBtn))+'</button></div>';
   }
-  html += matched.map(function(m){ return schemeCardHTML(m); }).join("");
+  html += matched.map(function(m){ return schemeCardHTML(m, {results:true}); }).join("");
+  var cal = calendarData(matched);
+  if(cal.length){
+    var monthNames = LANG==="hi" ? MONTHS_HI : MONTHS_EN;
+    html += '<div class="calendar"><h3>📅 '+esc(t(UI.calendarTitle))+'</h3><p class="sub">'+esc(t(UI.calendarSub))+'</p>'+
+      cal.map(function(row){
+        return '<div class="cal-row"><b>'+esc(t(row.scheme.name))+'</b>'+
+          (row.months.length ? '<div class="cal-months">'+monthNames.map(function(mn,i){
+            return '<span class="'+(row.months.indexOf(i)>=0?"on":"")+'">'+esc(mn)+'</span>'; }).join("")+'</div>' : '')+
+          '<div class="cal-note">'+esc(t(row.note))+'</div></div>';
+      }).join("")+'</div>';
+  }
+  conflictWarnings(matched).forEach(function(c){
+    html += '<div class="conflict"><b>'+esc(t(UI.conflictTitle))+':</b> '+esc(t(c.msg))+'</div>';
+  });
+  html += scamHTML("scamRes");
+  html += familyHTML();
   var near = nearMiss(answers, matched.concat(already).map(function(m){ return m.scheme.id; }));
   if(near.length){
     html += '<div class="nearmiss"><h3>'+esc(t(UI.nearTitle))+'</h3><p class="sub">'+esc(t(UI.nearSub))+'</p>'+
@@ -1485,8 +2075,9 @@ function renderResults(){
     matched.forEach(function(m){ m.scheme.docs.forEach(function(d){ counts[d]=(counts[d]||0)+1; }); });
     var allDocs = Object.keys(counts).sort(function(a,b){ return counts[b]-counts[a]; });
     html += '<div class="docprep"><h3>'+esc(t(UI.docPrepTitle))+'</h3><p class="sub">'+esc(t(UI.docPrepSub))+'</p>'+
+      '<p class="docready" id="docOverall"></p><div class="docunlock" id="docUnlock"></div>'+
       '<ul class="doclist">'+allDocs.map(function(d){
-        return '<li><label><input type="checkbox" class="doccheck" /><span>'+esc(t(DOCS[d]))+'</span><span class="count">'+esc(UI.docUsedIn(counts[d]))+'</span></label></li>';
+        return '<li><label class="'+(haveDocs[d]?"done":"")+'"><input type="checkbox" class="doccheck" data-doc="'+d+'"'+(haveDocs[d]?" checked":"")+' /><span>'+esc(t(DOCS[d]))+'</span><span class="count">'+esc(UI.docUsedIn(counts[d]))+'</span></label></li>';
       }).join("")+'</ul>'+
       '<div class="result-actions"><button class="btn wa" id="shareDocsBtn">'+esc(t(UI.shareDocs))+'</button></div>'+
       '<div class="cscguide"><b>'+esc(t(UI.cscTitle))+'</b><ul>'+
@@ -1508,6 +2099,12 @@ function renderResults(){
   $("view-results").innerHTML = html;
   bindDocChecks($("view-results"));
   bindShareButtons($("view-results"));
+  bindCardExtras($("view-results"));
+  bindScam("scamRes");
+  bindFamily();
+  updateReadinessUI();
+  var cp = $("cscPrintBtn");
+  if(cp) cp.addEventListener("click", function(){ enterPrintMode("csc"); });
   var sa = $("shareAllBtn");
   if(sa) sa.addEventListener("click", function(){
     var lines = [t(UI.shareIntro), ""];
@@ -1551,7 +2148,7 @@ function renderBrowse(){
   var list = SCHEMES.filter(function(s){
     if(browseCat!=="sab" && s.cat!==browseCat) return false;
     if(!q) return true;
-    return (s.name.hi+" "+s.name.en+" "+s.benefit.hi+" "+s.benefit.en).toLowerCase().indexOf(q)>=0;
+    return schemeMatchesQuery(s, q);
   });
   $("browseGrid").innerHTML = list.map(function(s){
     return '<button class="mini" data-scheme="'+esc(s.id)+'"><span class="tag">'+esc(t(CATS[s.cat]))+'</span>'+
@@ -1571,10 +2168,620 @@ function openDetail(id){
   $("sheetBody").innerHTML = schemeCardHTML(s);
   bindDocChecks($("sheetBody"));
   bindShareButtons($("sheetBody"));
+  bindCardExtras($("sheetBody"));
   $("overlay").classList.add("open");
   $("sheetClose").focus();
 }
 function closeDetail(){ $("overlay").classList.remove("open"); }
+
+
+/* ================= Upgrade round: voice, scam checker, family, EMI, QR ================= */
+var SITE_URL = "https://abhiyadavj2006-del.github.io/sarkarisaathi/";
+var QR_ROWS = ["111111101101111011010101001111111","100000101011110010101101101000001","101110100011100011010000001011101","101110101101001010000011001011101","101110100010001001001000101011101","100000100011011001110010101000001","111111101010101010101010101111111","000000001011001001001011000000000","101101110010001011011101101001011","100110011000100010110101001101101","111100111101101011001001101111001","001111001101011100110000000101011","110111111001100100100011110111000","110011011110000010101000110100110","010110100101000110111000001100100","110001000001010010011101111101100","011101110000111100110111011011100","100001001010110101000011111011011","010001100000110101000100100110110","111001001101100110011011000010011","001001111100001100110101100101100","100000000011011100110111001000001","001100101001011011100001101110011","010100000110111010010000000101001","101011101100000101011010111110000","000000001110010101011011100011010","111111101000110010010001101010000","100000101011101110010101100011100","101110100000111101011111111110100","101110101001011000101010100101101","101110101110100000000010101101000","100000100001111111101001100111001","111111101010111111100101001010100"];
+function qrSVG(size){
+  var n = QR_ROWS.length, cell = size / (n + 8), d = "";
+  for(var y=0;y<n;y++) for(var x=0;x<n;x++)
+    if(QR_ROWS[y].charAt(x)==="1") d += "M"+((x+4)*cell).toFixed(1)+" "+((y+4)*cell).toFixed(1)+"h"+cell.toFixed(1)+"v"+cell.toFixed(1)+"h-"+cell.toFixed(1)+"z";
+  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'" role="img" aria-label="QR code SarkariSaathi" style="background:#fff;border:1px solid #ccc;border-radius:10px"><path d="'+d+'" fill="#111"/></svg>';
+}
+
+/* Extra data for existing schemes: benefit type, cover, self-check, monthly, household */
+var SCHEME_EXTRA = {
+  "pmjay":{type:"insurance",cover:500000,household:true},
+  "pmsby":{type:"insurance",cover:200000}, "pmjjby":{type:"insurance",cover:200000},
+  "fasal":{type:"insurance"}, "atal":{type:"insurance"},
+  "mudra":{type:"loan",loan:{max:1000000,def:100000,rate:11,label:{hi:"₹10 लाख तक (Tarun Plus ₹20 लाख)",en:"up to ₹10 lakh (Tarun Plus ₹20 lakh)"}}},
+  "svanidhi":{type:"loan",loan:{max:50000,def:15000,rate:7,label:{hi:"₹15,000 → ₹25,000 → ₹50,000",en:"₹15,000 → ₹25,000 → ₹50,000"}},
+    selfCheck:{hi:["क्या आपके पास नगर पालिका का vendor certificate / फेरी का प्रमाण है? न हो तो पहले वही बनवाएँ"],en:["Do you have municipality vendor certificate / vending proof? If not, get that first"]}},
+  "kcc":{type:"loan",loan:{max:500000,def:100000,rate:7,label:{hi:"₹5 लाख तक limit",en:"limit up to ₹5 lakh"}}},
+  "standup":{type:"loan",loan:{max:10000000,def:1000000,rate:11,label:{hi:"₹10 लाख – ₹1 करोड़",en:"₹10 lakh – ₹1 crore"}}},
+  "pmegp":{type:"subsidy"}, "suryaghar":{type:"subsidy",household:true}, "vishwakarma":{type:"subsidy"},
+  "pmayg":{type:"subsidy",household:true,selfCheck:{hi:["क्या आपका नाम आवास survey list में है? पंचायत से confirm करें — सिर्फ़ आवेदन से घर नहीं मिलता"],en:["Is your name in the housing survey list? Confirm from Panchayat — just applying does not get a house"]}},
+  "pmayu":{type:"subsidy",household:true},
+  "ujjwala":{type:"seva",household:true,selfCheck:{hi:["क्या घर में किसी के नाम पहले से LPG connection है? है तो नया नहीं मिलेगा"],en:["Does anyone in the house already have an LPG connection? If yes, a new one will not be given"]}},
+  "gkay":{type:"seva",household:true}, "nal-se-jal":{type:"seva",household:true},
+  "jan-aushadhi":{type:"seva"}, "jandhan":{type:"seva"}, "eshram":{type:"seva"}, "pmkvy":{type:"seva"},
+  "matru-vandana":{type:"cash",selfCheck:{hi:["यह सहायता पहले बच्चे पर है (दूसरी बेटी पर ₹6,000) — आँगनवाड़ी से अपनी स्थिति confirm करें"],en:["This assistance is for first child (₹6,000 for second girl) — confirm your situation at Anganwadi"]}},
+  "ladli-behna":{type:"cash",monthly:1500,selfCheck:{hi:["नए registration अभी बंद हैं — अगर पहले से पंजीकृत हैं तभी किस्त आएगी, status check करें"],en:["New registration is closed — instalment only if already registered, check status"]}},
+  "ladki-bahin":{type:"cash",monthly:1500,selfCheck:{hi:["नए आवेदन बंद हैं — पहले से पंजीकृत हैं तो e-KYC पूरा करें"],en:["New applications closed — if already registered, complete e-KYC"]}},
+  "maiya-samman":{type:"cash",monthly:2500},
+  "widow-pension":{type:"cash",monthly:1000}, "oldage-pension":{type:"cash",monthly:1000},
+  "divyang-pension":{type:"cash",monthly:1000}, "bal-seva":{type:"cash",monthly:2500},
+  "kanya-sumangala":{type:"cash",household:true}, "ladli-laxmi":{type:"cash",household:true},
+  "sukanya":{type:"cash",household:true}
+};
+SCHEMES.forEach(function(s){
+  var x = SCHEME_EXTRA[s.id];
+  if(x){ for(var k in x) if(s[k]===undefined) s[k] = x[k]; }
+  if(!s.type) s.type = (s.annual>0 ? "cash" : "seva");
+});
+var MONTHLY = {"annapurna-wb":3000,"gruha-lakshmi-ka":2000,"mawan-dhian-pb":1000,"magalir-tn":1000,
+  "mahtari-cg":1000,"orunodoi-as":1250,"ladli-hr":3200,"sevana-kl":2000};
+SCHEMES.forEach(function(s){ if(MONTHLY[s.id] && !s.monthly) s.monthly = MONTHLY[s.id]; });
+var HOUSEHOLD_IDS = {};
+SCHEMES.forEach(function(s){ if(s.household) HOUSEHOLD_IDS[s.id] = true; });
+
+function verdictOf(m){
+  var s = m.scheme || m;
+  if(m.caution || s.selfCheck) return "shayad";
+  return "pakka";
+}
+function cashTotals(matched){
+  var pakka = 0, shayad = 0, ids = {};
+  matched.forEach(function(m){
+    ids[m.scheme.id] = true;
+    if(verdictOf(m)==="pakka") pakka += (m.scheme.annual||0);
+    else shayad += (m.scheme.annual||0);
+  });
+  /* AP Annadata ke ₹20,000 me PM-KISAN ke ₹6,000 shamil hain — do baar na ginein */
+  if(ids["annadata-ap"] && ids["pmkisan"]){
+    if(pakka>=6000) pakka -= 6000; else shayad = Math.max(0, shayad-6000);
+  }
+  return {pakka:pakka, shayad:shayad};
+}
+function benefitSummary(matched){
+  var cash = cashTotals(matched), cover = 0, loans = [], subsidies = [], seva = 0;
+  matched.forEach(function(m){
+    var s = m.scheme;
+    if(s.type==="insurance" && s.cover) cover += s.cover;
+    else if(s.type==="loan") loans.push(s);
+    else if(s.type==="subsidy") subsidies.push(s);
+    else if(s.type==="seva") seva++;
+  });
+  return {cashPakka:cash.pakka, cashShayad:cash.shayad, cover:cover, loans:loans, subsidies:subsidies, seva:seva};
+}
+var CONFLICTS = [
+  {a:"annadata-ap",b:"pmkisan",msg:{hi:"अन्नदाता के ₹20,000 में PM-KISAN के ₹6,000 शामिल हैं — कुल सहायता में दोनों अलग-अलग नहीं जुड़ेंगे।",en:"Annadata's ₹20,000 includes PM-KISAN's ₹6,000 — both will not add separately in total."}},
+  {a:"pmjay",b:"maa-rj",msg:{hi:"Ayushman (PM-JAY) और राजस्थान MAA दोनों इलाज cover हैं — अस्पताल में कौन-सा card चलेगा, वहाँ confirm करें।",en:"Ayushman (PM-JAY) and Rajasthan MAA are both treatment covers — confirm at hospital which card works."}},
+  {a:"ladli-hr",b:"oldage-pension",msg:{hi:"लाडली भत्ता 45 साल से 15 साल तक है, उसके बाद वृद्धावस्था पेंशन शुरू होती है — दोनों एक साथ नहीं मिलते।",en:"Ladli allowance is for 15 years from age 45, then old-age pension starts — both are not given together."}},
+  {a:"sevana-kl",b:"oldage-pension",msg:{hi:"केरल सेवना पेंशन और दूसरी वृद्धावस्था पेंशन एक साथ मिलेगी या नहीं — पंचायत कार्यालय से confirm करें।",en:"Whether Kerala Sevana pension and another old-age pension come together — confirm from Panchayat office."}},
+  {a:"sevana-kl",b:"widow-pension",msg:{hi:"केरल सेवना पेंशन और विधवा पेंशन एक साथ मिलेगी या नहीं — पंचायत कार्यालय से confirm करें।",en:"Whether Kerala Sevana pension and widow pension come together — confirm from Panchayat office."}},
+  {a:"mahtari-cg",b:"widow-pension",msg:{hi:"महतारी वंदन में अगर पेंशन ₹1,000 से कम है तो सिर्फ़ अंतर की राशि मिलती है — कुल ₹1,000 होता है।",en:"In Mahtari Vandan, if pension is below ₹1,000 only the balance is paid — total becomes ₹1,000."}},
+  {a:"subhadra-od",b:"widow-pension",msg:{hi:"सुभद्रा में ₹1,500/माह या ज़्यादा पेंशन होने पर पात्रता नहीं रहती — अपनी पेंशन राशि check करें।",en:"In Subhadra, pension of ₹1,500/month or more removes eligibility — check your pension amount."}}
+];
+function conflictWarnings(matched){
+  var ids = {}; matched.forEach(function(m){ ids[m.scheme.id]=true; });
+  return CONFLICTS.filter(function(c){ return ids[c.a] && ids[c.b]; });
+}
+function emiCalc(principal, annualRatePct, months){
+  if(principal<=0 || months<=0) return 0;
+  var r = annualRatePct/1200;
+  if(r===0) return Math.round(principal/months);
+  var f = Math.pow(1+r, months);
+  return Math.round(principal*r*f/(f-1));
+}
+var MONTHS_HI = ["जन","फ़र","मार्च","अप्रै","मई","जून","जुला","अग","सित","अक्टू","नव","दिस"];
+var MONTHS_EN = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function calendarData(matched){
+  var rows = [];
+  matched.forEach(function(m){
+    var s = m.scheme;
+    if(s.monthly) rows.push({scheme:s, months:[0,1,2,3,4,5,6,7,8,9,10,11], note:{hi:"हर महीने लगभग ₹"+fmtINR(s.monthly),en:"about ₹"+fmtINR(s.monthly)+" every month"}});
+    else if(s.id==="pmkisan") rows.push({scheme:s, months:[3,7,11], note:{hi:"साल में 3 किस्तें (अप्रैल–जुलाई, अगस्त–नवंबर, दिसंबर–मार्च अवधि)",en:"3 instalments a year (Apr–Jul, Aug–Nov, Dec–Mar periods)"}});
+    else if(s.id==="subhadra-od") rows.push({scheme:s, months:[2,7], note:{hi:"₹5,000 महिला दिवस (मार्च) + ₹5,000 राखी पूर्णिमा (अगस्त) के आसपास",en:"₹5,000 around Women's Day (Mar) + ₹5,000 around Rakhi Purnima (Aug)"}});
+    else if(s.id==="annadata-ap") rows.push({scheme:s, months:[], note:{hi:"साल में 3 किस्तें — तारीख़ portal पर देखें",en:"3 instalments a year — see dates on portal"}});
+  });
+  return rows;
+}
+
+/* ---------- Documents readiness ---------- */
+var haveDocs = {};
+function docReadiness(scheme){
+  if(!scheme.docs.length) return 100;
+  var have = scheme.docs.filter(function(d){ return haveDocs[d]; }).length;
+  return Math.round(have/scheme.docs.length*100);
+}
+function docUnlockRanking(matched, near){
+  var counts = {};
+  matched.concat(near||[]).forEach(function(m){
+    var s = m.scheme || m;
+    s.docs.forEach(function(d){ if(!haveDocs[d]) counts[d] = (counts[d]||0)+1; });
+  });
+  return Object.keys(counts).map(function(d){ return {doc:d, n:counts[d]}; })
+    .sort(function(a,b){ return b.n-a.n; });
+}
+function updateReadinessUI(){
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ready-for]"), function(el){
+    var s = SCHEMES.filter(function(x){ return x.id===el.getAttribute("data-ready-for"); })[0];
+    if(s) el.textContent = UI.docReady(docReadiness(s));
+  });
+  var overall = $("docOverall");
+  if(overall && lastResult){
+    var all = {};
+    lastResult.matched.forEach(function(m){ m.scheme.docs.forEach(function(d){ all[d]=true; }); });
+    var keys = Object.keys(all), have = keys.filter(function(d){ return haveDocs[d]; }).length;
+    overall.textContent = keys.length ? UI.docOverall(Math.round(have/keys.length*100), have, keys.length) : "";
+  }
+  var unlock = $("docUnlock");
+  if(unlock && lastResult){
+    var near = nearMiss(answers, lastResult.matched.concat(lastResult.already).map(function(m){ return m.scheme.id; }));
+    var rank = docUnlockRanking(lastResult.matched, near);
+    if(rank.length && rank[0].n>0)
+      unlock.innerHTML = "<b>"+esc(t(UI.docUnlockTitle))+"</b> "+esc(t(DOCS[rank[0].doc]))+" — "+esc(UI.docUnlockText(rank[0].n))+
+        (rank[1] ? "<br />"+esc(t(UI.docUnlockNext))+" "+esc(t(DOCS[rank[1].doc]))+" ("+rank[1].n+")" : "");
+    else unlock.innerHTML = "<b>"+esc(t(UI.docAllReady))+"</b>";
+  }
+}
+
+/* ---------- Suno (read aloud) ---------- */
+var SUNO_TEXTS = {}, sunoSeq = 0, speakingKey = null;
+function registerSuno(text){ var k = "s"+(++sunoSeq); SUNO_TEXTS[k] = text; return k; }
+function sunoBtnHTML(text){
+  return '<button class="btn suno" data-suno="'+registerSuno(text)+'" aria-label="'+esc(t(UI.suno))+'">🔊 '+esc(t(UI.suno))+'</button>';
+}
+function pickVoice(langPrefix){
+  if(!("speechSynthesis" in window)) return null;
+  var voices = window.speechSynthesis.getVoices() || [];
+  for(var i=0;i<voices.length;i++)
+    if(voices[i].lang && voices[i].lang.toLowerCase().indexOf(langPrefix)===0) return voices[i];
+  return null;
+}
+function stopSpeaking(){ if("speechSynthesis" in window) window.speechSynthesis.cancel(); speakingKey = null; refreshSunoBtns(); }
+function refreshSunoBtns(){
+  Array.prototype.forEach.call(document.querySelectorAll("[data-suno]"), function(b){
+    var on = b.getAttribute("data-suno")===speakingKey;
+    b.innerHTML = on ? "⏹ "+esc(t(UI.sunoStop)) : "🔊 "+esc(t(UI.suno));
+  });
+}
+function speakText(text, key){
+  if(!("speechSynthesis" in window)){ toast(t(UI.sunoNoVoice)); return; }
+  if(speakingKey===key){ stopSpeaking(); return; }
+  var wantHi = LANG==="hi";
+  var voice = pickVoice(wantHi ? "hi" : "en");
+  if(wantHi && !voice){ toast(t(UI.sunoNoVoice)); return; }
+  window.speechSynthesis.cancel();
+  var chunks = String(text).replace(/([।.!?])\s+/g, "$1\n").split("\n").filter(function(c){ return c.trim().length>0; });
+  if(!chunks.length) chunks = [text];
+  speakingKey = key; refreshSunoBtns();
+  chunks.forEach(function(chunk, i){
+    var u = new SpeechSynthesisUtterance(chunk);
+    u.lang = wantHi ? "hi-IN" : "en-IN";
+    if(voice) u.voice = voice;
+    u.rate = 0.85;
+    if(i===chunks.length-1) u.onend = function(){ if(speakingKey===key){ speakingKey=null; refreshSunoBtns(); } };
+    window.speechSynthesis.speak(u);
+  });
+}
+function bindSuno(root){
+  Array.prototype.forEach.call(root.querySelectorAll("[data-suno]"), function(btn){
+    btn.addEventListener("click", function(){
+      speakText(SUNO_TEXTS[btn.getAttribute("data-suno")] || "", btn.getAttribute("data-suno"));
+    });
+  });
+}
+if("speechSynthesis" in window && window.speechSynthesis.onvoiceschanged!==undefined)
+  window.speechSynthesis.onvoiceschanged = function(){};
+
+/* ---------- Mic voice answers ---------- */
+var VOICE_KEYWORDS = {
+  yes:["haan","han","yes","hai","ji haan","हाँ","हां","जी"],
+  no:["nahi","nahin","no","na","नहीं","नही"],
+  f:["mahila","aurat","ladki","woman","female","महिला","औरत","लड़की"],
+  m:["purush","aadmi","ladka","man","male","पुरुष","आदमी","लड़का"],
+  o:["anya","other","अन्य"],
+  gaon:["gaon","ganv","village","गाँव","गांव"],
+  shahar:["shahar","shehar","city","kasba","शहर","कस्बा"],
+  kisan:["kisan","kheti","farmer","किसान","खेती"],
+  mazdoor:["mazdoor","majdoor","labour","worker","मज़दूर","मजदूर"],
+  dukaan:["dukaan","dukan","rehdi","patri","shop","दुकान","रेहड़ी"],
+  student:["student","padhai","padhta","padhti","विद्यार्थी","पढ़ाई"],
+  grihini:["grihini","ghar sambhal","housewife","homemaker","गृहिणी"],
+  naukri:["naukri","job","service","नौकरी"],
+  berozgar:["berozgar","kaam khoj","unemployed","बेरोज़गार"],
+  karigar:["karigar","badhai","lohar","darzi","artisan","कारीगर"],
+  machli:["machli","machhli","fisher","मछली","मछुआरा"],
+  divyang:["divyang","viklang","disability","दिव्यांग"],
+  vidhwa:["vidhwa","widow","विधवा"],
+  bujurg:["bujurg","retired","बुज़ुर्ग"],
+  other:["koi aur","other","कोई और"],
+  general:["general","सामान्य"], obc:["obc","ओबीसी"], sc:["sc","एससी"], st:["st","एसटी"],
+  ews:["ews"], na:["pata nahi","nahi pata","don't know","पता नहीं"],
+  own:["apni zameen","apna ghar","own","हाँ अपनी","अपनी"],
+  lease:["batai","kiraye par kheti","lease","बटाई"],
+  none:["zameen nahi","ration nahi","kuch nahi","none","नहीं है"],
+  aay:["antyodaya","aay","अंत्योदय"], phh:["phh","patra grihasthi","पात्र गृहस्थी"],
+  rent:["kiraye","rent","किराए"],
+  class8:["class 8","aathvi","आठवीं"], school912:["class 9","class 10","class 11","class 12","nauvi","dasvi","barahvi"],
+  college:["college","ba","bsc","bcom","degree","कॉलेज"],
+  technical:["iti","polytechnic","btech","technical","आईटीआई"]
+};
+function matchVoice(transcript, q){
+  var text = " " + String(transcript||"").toLowerCase().trim() + " ";
+  if(!text.trim()) return null;
+  if(q.type==="select"){
+    for(var i=0;i<STATES.length;i++)
+      if(text.indexOf(STATES[i].toLowerCase())>=0) return STATES[i];
+    var hiStates = {"उत्तर प्रदेश":"Uttar Pradesh","मध्य प्रदेश":"Madhya Pradesh","बिहार":"Bihar","राजस्थान":"Rajasthan",
+      "महाराष्ट्र":"Maharashtra","पश्चिम बंगाल":"West Bengal","गुजरात":"Gujarat","कर्नाटक":"Karnataka","तमिलनाडु":"Tamil Nadu",
+      "दिल्ली":"Delhi","झारखंड":"Jharkhand","छत्तीसगढ़":"Chhattisgarh","हरियाणा":"Haryana","पंजाब":"Punjab",
+      "उत्तराखंड":"Uttarakhand","ओडिशा":"Odisha","असम":"Assam","केरल":"Kerala","आंध्र प्रदेश":"Andhra Pradesh","तेलंगाना":"Telangana"};
+    for(var h in hiStates) if(text.indexOf(h)>=0) return hiStates[h];
+    return null;
+  }
+  var best = null, bestScore = 0;
+  (q.options||[]).forEach(function(o){
+    var score = 0, kws = VOICE_KEYWORDS[o.v] || [];
+    kws.forEach(function(k){ if(text.indexOf(k.toLowerCase())>=0) score += k.length; });
+    var label = (o.label.hi+" "+o.label.en).toLowerCase();
+    label.split(/[\s\/(),-]+/).forEach(function(w){ if(w.length>3 && text.indexOf(w)>=0) score += 2; });
+    if(score>bestScore){ bestScore = score; best = o.v; }
+  });
+  /* umr / aay ke number */
+  var numMatch = text.match(/\d+/);
+  if(q.id==="age" && numMatch){
+    var age = +numMatch[0];
+    return age<18?"u18":age<=25?"18-25":age<=40?"26-40":age<=50?"41-50":age<=59?"51-59":age<=69?"60-69":"70plus";
+  }
+  if(q.id==="income" && numMatch){
+    var lakh = +numMatch[0];
+    if(text.indexOf("hazaar")>=0 || text.indexOf("हज़ार")>=0 || lakh>=1000) return "u1";
+    return lakh<1?"u1":lakh<=2.5?"1-2.5":lakh<=5?"2.5-5":lakh<=8?"5-8":"8plus";
+  }
+  return bestScore>0 ? best : null;
+}
+function micSupported(){
+  return !!((window.SpeechRecognition || window.webkitSpeechRecognition) && navigator.onLine !== false);
+}
+function startMic(q){
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR) return;
+  var box = $("micBox");
+  var rec = new SR();
+  rec.lang = LANG==="hi" ? "hi-IN" : "en-IN";
+  rec.interimResults = false; rec.maxAlternatives = 1;
+  box.innerHTML = '<p class="mic-status">🎙 '+esc(t(UI.micListening))+'</p>';
+  rec.onresult = function(e){
+    var transcript = e.results[0][0].transcript;
+    var val = matchVoice(transcript, q);
+    if(val===null || val===undefined){
+      box.innerHTML = '<p class="mic-status">'+esc(UI.micHeard(transcript))+'<br />'+esc(t(UI.micNoMatch))+'</p>'+
+        '<button class="btn" id="micRetry">🎙 '+esc(t(UI.micRetry))+'</button>';
+      $("micRetry").addEventListener("click", function(){ startMic(q); });
+      return;
+    }
+    var label = val;
+    if(q.type!=="select"){
+      var o = (q.options||[]).filter(function(x){ return x.v===val; })[0];
+      if(o) label = t(o.label);
+    }
+    box.innerHTML = '<p class="mic-status">'+esc(UI.micHeard(transcript))+'<br /><b>'+esc(t(UI.micMatched))+' '+esc(label)+'</b></p>'+
+      '<div class="mic-actions"><button class="btn primary" id="micYes">'+esc(t(UI.micYes))+'</button>'+
+      '<button class="btn" id="micRetry">🎙 '+esc(t(UI.micRetry))+'</button></div>';
+    $("micYes").addEventListener("click", function(){
+      if(q.type==="select") answers.state = val;
+      else if(q.type==="multi") answers[q.id] = [val];
+      else answers[q.id] = val;
+      renderQuestion();
+      setTimeout(function(){ wizNext(); }, 250);
+    });
+    $("micRetry").addEventListener("click", function(){ startMic(q); });
+  };
+  rec.onerror = function(){
+    box.innerHTML = '<p class="mic-status">'+esc(t(UI.micError))+'</p>';
+  };
+  try{ rec.start(); }catch(err){ box.innerHTML = '<p class="mic-status">'+esc(t(UI.micError))+'</p>'; }
+}
+
+/* ---------- Scam checker ---------- */
+function checkScam(raw){
+  var text = String(raw||"");
+  var low = " " + text.toLowerCase() + " ";
+  var reasons = [], score = 0;
+  function flag(points, hi, en){ score += points; reasons.push({hi:hi, en:en}); }
+  var urls = text.match(/https?:\/\/[^\s]+|www\.[^\s]+|[a-z0-9-]+\.[a-z]{2,}(?:\/[^\s]*)?/gi) || [];
+  var hasGovLink = false, hasBadLink = false;
+  urls.forEach(function(u){
+    var host = u.toLowerCase().replace(/^https?:\/\//,"").replace(/^www\./,"").split("/")[0];
+    if(/\.gov\.in$|\.nic\.in$/.test(host)) hasGovLink = true;
+    else if(/gov|yojana|sarkari|pmkisan|ayushman|kyc|bank|free|reward/.test(host)) hasBadLink = true;
+    else hasBadLink = true;
+  });
+  if(/\.apk\b/.test(low)) flag(4,"Message में .apk file का link है — सरकार कभी app file नहीं भेजती, यह virus हो सकता है।","Message has an .apk file link — government never sends app files, this can be a virus.");
+  var otpWarnOnly = /(do not share|share na karein|kisi ko na batayein|never asks|kabhi nahi maang|otp share na)/.test(low) &&
+    !/(otp|pin|cvv)[^।.\n]{0,30}(batao|bhejo|de do|dijiye)/.test(low);
+  if(!otpWarnOnly && (/(otp|pin|cvv|password)[^।.\n]{0,40}(batao|bataiye|share|send|bhejo|bhejiye|de do|dijiye|verify)/.test(low) ||
+     /(share|send|bhejo|batao)[^।.\n]{0,30}(otp|pin|cvv|password)/.test(low)))
+    flag(5,"OTP/PIN/CVV माँगा जा रहा है — bank या सरकार कभी OTP नहीं माँगते।","OTP/PIN/CVV is being asked — bank or government never ask for OTP.");
+  if(/(processing fee|registration fee|fees? (bharo|do|bhejo|jama)|paise bhejo|paisa bhejo|payment karo|₹\s?\d+\s?(bhejo|jama|fees)|charge lagega|refund ke liye)/.test(low))
+    flag(4,"पैसा/fees माँगी जा रही है — सरकारी योजना में apply करना मुफ़्त होता है।","Money/fees are being asked — applying for a government scheme is free.");
+  if(hasBadLink && !hasGovLink)
+    flag(3,"Link official .gov.in website का नहीं है — नकली website हो सकती है।","Link is not of an official .gov.in website — it can be a fake website.");
+  if(/(bit\.ly|tinyurl|cutt\.ly|rb\.gy|shorturl)/.test(low))
+    flag(3,"छोटा (short) link है जिसमें असली website छिपी है।","Short link hides the real website.");
+  if(/(turant|abhi ke abhi|account band|account block|kyc (update|expire|band)|24 ghante|aaj hi|last date aaj|turant karein|immediately|urgent)/.test(low))
+    flag(2,"जल्दी मचाई जा रही है (तुरंत/account बंद) — धोखाधड़ी वाले ऐसे ही डराते हैं।","Urgency is being created (immediately/account closed) — fraudsters scare like this.");
+  if(/(lottery|inaam|inam jeeta|prize|lucky draw|crore jeet|muft iphone|free gift|reward point)/.test(low))
+    flag(3,"Lottery/इनाम का लालच दिया जा रहा है — सरकार lottery से पैसा नहीं देती।","Lottery/prize bait — government does not give money by lottery.");
+  if(/(kyc|e-?kyc)[^।.\n]{0,40}(link|click|update karo)/.test(low) && hasBadLink)
+    flag(2,"e-KYC के नाम पर link पर click करने को कहा गया है।","You are asked to click a link in the name of e-KYC.");
+  var good = [];
+  if(hasGovLink) good.push({hi:"Link .gov.in official website का लगता है।",en:"Link looks like an official .gov.in website."});
+  if(/(do not share|kisi ko na batayein|kisi ke saath share na|otp share na)/.test(low))
+    good.push({hi:"Message में OTP न बताने की चेतावनी है — यह असली bank message जैसा संकेत है।",en:"Message warns not to share OTP — this is like a genuine bank message."});
+  var level = score>=4 ? "high" : score>=2 ? "warn" : "low";
+  return {level:level, score:score, reasons:reasons, good:good};
+}
+function scamHTML(prefix){
+  return '<div class="scam"><h3>🛡 '+esc(t(UI.scamTitle))+'</h3><p class="sub">'+esc(t(UI.scamSub))+'</p>'+
+    '<label class="hidden" for="'+prefix+'Text">'+esc(t(UI.scamTitle))+'</label>'+
+    '<textarea id="'+prefix+'Text" rows="4" placeholder="'+esc(t(UI.scamPh))+'"></textarea>'+
+    '<div class="result-actions"><button class="btn primary" id="'+prefix+'Btn">'+esc(t(UI.scamCheck))+'</button>'+
+    '<button class="btn" id="'+prefix+'Example">'+esc(t(UI.scamExample))+'</button></div>'+
+    '<div id="'+prefix+'Out" aria-live="polite"></div>'+
+    '<p class="scam-note">'+esc(t(UI.scamPrivacy))+'</p></div>';
+}
+function bindScam(prefix){
+  var btn = $(prefix+"Btn"); if(!btn) return;
+  $(prefix+"Example").addEventListener("click", function(){
+    $(prefix+"Text").value = LANG==="hi"
+      ? "Badhaai ho! Aapko PM Kisan lottery me 5 lakh ka inaam mila hai. Turant is link par click karke OTP batao aur 499 fees bharo: pmkisan-reward.xyz/claim.apk"
+      : "Congratulations! You won 5 lakh prize in PM Kisan lottery. Immediately click this link, share OTP and pay 499 fees: pmkisan-reward.xyz/claim.apk";
+  });
+  btn.addEventListener("click", function(){
+    var val = $(prefix+"Text").value.trim();
+    var out = $(prefix+"Out");
+    if(!val){ out.innerHTML = '<p class="mic-status">'+esc(t(UI.scamEmpty))+'</p>'; return; }
+    var r = checkScam(val);
+    var title = r.level==="high" ? t(UI.scamHigh) : r.level==="warn" ? t(UI.scamWarn) : t(UI.scamLow);
+    var html = '<div class="scam-verdict '+r.level+'"><b>'+esc(title)+'</b>';
+    if(r.reasons.length) html += '<ul>'+r.reasons.map(function(x){ return '<li>'+esc(t(x))+'</li>'; }).join("")+'</ul>';
+    if(r.good.length) html += '<ul class="good">'+r.good.map(function(x){ return '<li>'+esc(t(x))+'</li>'; }).join("")+'</ul>';
+    html += '<p>'+esc(t(UI.scamAdvice))+'</p></div>';
+    out.innerHTML = html;
+  });
+}
+
+/* ---------- Hinglish synonym search ---------- */
+var SYNONYMS = {
+  vidhwa:["widow-pension","orunodoi-as","sevana-kl"], widow:["widow-pension"],
+  budhapa:["oldage-pension","vayoshri","sevana-kl","ladli-hr"], bujurg:["oldage-pension","vayoshri","pmjay"],
+  pension:["widow-pension","oldage-pension","divyang-pension","ladli-hr","sevana-kl","atal","kisan-maandhan","shram-maandhan"],
+  beti:["sukanya","kanya-sumangala","ladli-laxmi","kanya-utthan","kanyashree-wb","lado-rj","vahli-dikri-gj","pragati","kalyana-ts"],
+  ladki:["sukanya","kanya-sumangala","kanyashree-wb","pragati","ladli-laxmi"],
+  batai:["kcc","krishak-durghatna-up","annadata-ap"], kisan:["pmkisan","kcc","fasal","annadata-ap","rythu-bharosa-ts","pdmc","kisan-maandhan"],
+  garbhvati:["matru-vandana","janani"], pregnant:["matru-vandana","janani"],
+  divyang:["divyang-pension","adip","saksham","sevana-kl"], viklang:["divyang-pension","adip"],
+  berozgar:["pmkvy","mudra","pmegp","pm-internship","abhyudaya-up"], naukri:["pmkvy","pm-internship"],
+  padhai:["nsp","up-scholarship","pragati","yasasvi","nmms","postmatric","ishan-uday","digishakti-up","abhyudaya-up","saksham"],
+  scholarship:["nsp","up-scholarship","pragati","yasasvi","nmms","postmatric","ishan-uday"],
+  ilaaj:["pmjay","maa-rj","jan-aushadhi"], hospital:["pmjay","maa-rj"], dawai:["jan-aushadhi"],
+  ghar:["pmayg","pmayu","suryaghar","nal-se-jal"], makan:["pmayg","pmayu"],
+  shadi:["samuhik-vivah","kalyana-ts"], vivah:["samuhik-vivah","kalyana-ts"],
+  loan:["mudra","svanidhi","kcc","standup","pmegp"], karz:["mudra","kcc","svanidhi"],
+  business:["mudra","standup","pmegp","vishwakarma"], dukaan:["svanidhi","mudra"],
+  ration:["gkay","ujjwala"], khana:["gkay"], gas:["ujjwala"], bijli:["suryaghar"],
+  bus:["shakti-ka"], tablet:["digishakti-up"], coaching:["abhyudaya-up"],
+  machli:["pmmsy"], drip:["pdmc"], sinchai:["pdmc"], bima:["pmsby","pmjjby","fasal","atal"],
+  mahila:["annapurna-wb","gruha-lakshmi-ka","mawan-dhian-pb","subhadra-od","magalir-tn","mahtari-cg","ladli-behna","ladki-bahin","maiya-samman","shakti-ka","orunodoi-as"],
+  baccha:["bal-seva","palanhar-rj","pmcares-children","lado-rj"], anath:["bal-seva","palanhar-rj","pmcares-children"]
+};
+function schemeMatchesQuery(s, q){
+  if(!q) return true;
+  var hay = (s.name.hi+" "+s.name.en+" "+s.benefit.hi+" "+s.benefit.en+" "+t(CATS[s.cat])+" "+CATS[s.cat].en).toLowerCase();
+  if(hay.indexOf(q)>=0) return true;
+  var words = q.split(/\s+/);
+  for(var i=0;i<words.length;i++){
+    var ids = SYNONYMS[words[i]];
+    if(ids && ids.indexOf(s.id)>=0) return true;
+  }
+  return false;
+}
+
+/* ---------- Family mode ---------- */
+var familyMembers = [];
+function memberAnswers(m){
+  var a = JSON.parse(JSON.stringify(answers));
+  a.age = m.age; a.gender = m.gender; a.occ = m.occ; a.category = m.category;
+  a.married = m.married; a.widow = m.widow; a.disability = m.disability;
+  a.pregnant = "no"; a.existing = ["none"];
+  if(m.occ!=="kisan") delete a.land;
+  if(m.occ!=="student") delete a.level;
+  return a;
+}
+function familySummary(){
+  var mainIds = {}, mainCash = 0;
+  if(lastResult){
+    lastResult.matched.forEach(function(m){ mainIds[m.scheme.id]=true; });
+    mainCash = cashTotals(lastResult.matched).pakka;
+  }
+  var seen = {}, total = mainCash, perMember = [], allDocs = {};
+  if(lastResult) lastResult.matched.forEach(function(m){ m.scheme.docs.forEach(function(d){ allDocs[d]=true; }); });
+  familyMembers.forEach(function(m){
+    var res = matchAll(memberAnswers(m));
+    var cash = 0, names = [];
+    res.matched.forEach(function(x){
+      var s = x.scheme;
+      names.push(s);
+      s.docs.forEach(function(d){ allDocs[d]=true; });
+      if(HOUSEHOLD_IDS[s.id] && (mainIds[s.id] || seen[s.id])) return;
+      if(seen[s.id] && HOUSEHOLD_IDS[s.id]) return;
+      seen[s.id] = true;
+      if(verdictOf(x)==="pakka") cash += (s.annual||0);
+    });
+    /* Annadata + PM-KISAN double count rokna (parivar star par) */
+    var ids = {}; res.matched.forEach(function(x){ ids[x.scheme.id]=true; });
+    if(ids["annadata-ap"] && (ids["pmkisan"] || mainIds["pmkisan"]) && cash>=6000) cash -= 6000;
+    total += cash;
+    perMember.push({member:m, schemes:names, cash:cash});
+  });
+  return {perMember:perMember, total:total, docs:Object.keys(allDocs)};
+}
+function familyHTML(){
+  var ageOpts = [["u18","18 से कम / Below 18"],["18-25","18–25"],["26-40","26–40"],["41-50","41–50"],["51-59","51–59"],["60-69","60–69"],["70plus","70+"]];
+  var relOpts = [["spouse",t(UI.relSpouse)],["parent",t(UI.relParent)],["child",t(UI.relChild)],["other",t(UI.relOther)]];
+  var html = '<div class="family"><h3>👨‍👩‍👧 '+esc(t(UI.familyTitle))+'</h3><p class="sub">'+esc(t(UI.familySub))+'</p>'+
+    '<div class="family-form">'+
+    '<label>'+esc(t(UI.familyRelation))+'<select id="famRel">'+relOpts.map(function(o){ return '<option value="'+o[0]+'">'+esc(o[1])+'</option>'; }).join("")+'</select></label>'+
+    '<label>'+esc(t(UI.familyAge))+'<select id="famAge">'+ageOpts.map(function(o){ return '<option value="'+o[0]+'">'+esc(o[1])+'</option>'; }).join("")+'</select></label>'+
+    '<label>'+esc(t(UI.familyGender))+'<select id="famGender"><option value="f">'+esc(LANG==="hi"?"महिला":"Woman")+'</option><option value="m">'+esc(LANG==="hi"?"पुरुष":"Man")+'</option><option value="o">'+esc(LANG==="hi"?"अन्य":"Other")+'</option></select></label>'+
+    '<label>'+esc(t(UI.familyOcc))+'<select id="famOcc">'+Object.keys(OCC).map(function(k){ return '<option value="'+k+'">'+esc(t(OCC[k]))+'</option>'; }).join("")+'</select></label>'+
+    '<label>'+esc(t(UI.familyCat))+'<select id="famCat"><option value="general">General</option><option value="obc">OBC</option><option value="sc">SC</option><option value="st">ST</option><option value="ews">EWS</option><option value="na">'+esc(LANG==="hi"?"पता नहीं":"Don't know")+'</option></select></label>'+
+    '<label class="fam-check"><input type="checkbox" id="famMarried" /> '+esc(t(UI.familyMarried))+'</label>'+
+    '<label class="fam-check"><input type="checkbox" id="famWidow" /> '+esc(t(UI.familyWidow))+'</label>'+
+    '<label class="fam-check"><input type="checkbox" id="famDisability" /> '+esc(t(UI.familyDisability))+'</label>'+
+    '</div><div class="result-actions"><button class="btn primary" id="famAdd">'+esc(t(UI.familyAdd))+'</button></div>'+
+    '<div id="familyOut"></div></div>';
+  return html;
+}
+function renderFamilyOut(){
+  var out = $("familyOut"); if(!out) return;
+  if(!familyMembers.length){ out.innerHTML = ""; return; }
+  var sum = familySummary();
+  var relName = {spouse:t(UI.relSpouse),parent:t(UI.relParent),child:t(UI.relChild),other:t(UI.relOther)};
+  var html = sum.perMember.map(function(pm, i){
+    return '<div class="family-member"><b>'+esc(relName[pm.member.relation]||pm.member.relation)+' '+(i+1)+'</b> — '+
+      esc(UI.familyMatched(pm.schemes.length))+
+      (pm.cash>0 ? ' • '+esc(UI.familyCash(fmtINR(pm.cash))) : '')+
+      ' <button class="btn small" data-fam-remove="'+i+'">'+esc(t(UI.familyRemove))+'</button>'+
+      '<ul>'+pm.schemes.map(function(s){ return '<li>'+esc(t(s.name))+' — '+esc(t(s.benefit))+'</li>'; }).join("")+'</ul></div>';
+  }).join("");
+  html += '<div class="family-total"><b>'+esc(UI.familyTotal(fmtINR(sum.total)))+'</b><br />'+
+    esc(t(UI.familyDocsTitle))+': '+sum.docs.map(function(d){ return esc(t(DOCS[d])); }).join(", ")+'</div>';
+  out.innerHTML = html;
+  Array.prototype.forEach.call(out.querySelectorAll("[data-fam-remove]"), function(b){
+    b.addEventListener("click", function(){
+      familyMembers.splice(+b.getAttribute("data-fam-remove"),1);
+      renderFamilyOut();
+    });
+  });
+}
+function bindFamily(){
+  var add = $("famAdd"); if(!add) return;
+  add.addEventListener("click", function(){
+    familyMembers.push({
+      relation:$("famRel").value, age:$("famAge").value, gender:$("famGender").value,
+      occ:$("famOcc").value, category:$("famCat").value,
+      married:$("famMarried").checked?"yes":"no",
+      widow:$("famWidow").checked?"yes":"no",
+      disability:$("famDisability").checked?"yes":"no"
+    });
+    renderFamilyOut();
+  });
+  renderFamilyOut();
+}
+
+/* ---------- EMI calculator ---------- */
+function emiHTML(s){
+  if(!s.loan) return "";
+  var id = "emi-"+s.id;
+  return '<div class="emi"><h4>'+esc(t(UI.emiTitle))+'</h4>'+
+    '<label>'+esc(t(UI.emiAmount))+': <b id="'+id+'-amt">₹'+fmtINR(s.loan.def)+'</b>'+
+    '<input type="range" id="'+id+'-range" min="5000" max="'+s.loan.max+'" step="5000" value="'+s.loan.def+'" /></label>'+
+    '<label>'+esc(t(UI.emiMonths))+': <b id="'+id+'-mon">36</b>'+
+    '<input type="range" id="'+id+'-months" min="6" max="84" step="6" value="36" /></label>'+
+    '<p class="emi-out" id="'+id+'-out"></p>'+
+    '<p class="scam-note">'+esc(UI.emiNote(s.loan.rate))+'</p></div>';
+}
+function bindEMI(root){
+  SCHEMES.forEach(function(s){
+    if(!s.loan) return;
+    var range = root.querySelector("#emi-"+s.id+"-range");
+    if(!range) return;
+    var months = root.querySelector("#emi-"+s.id+"-months");
+    function upd(){
+      var amt = +range.value, mon = +months.value;
+      root.querySelector("#emi-"+s.id+"-amt").textContent = "₹"+fmtINR(amt);
+      root.querySelector("#emi-"+s.id+"-mon").textContent = mon;
+      root.querySelector("#emi-"+s.id+"-out").textContent = UI.emiResult(fmtINR(emiCalc(amt, s.loan.rate, mon)));
+    }
+    range.addEventListener("input", upd);
+    months.addEventListener("input", upd);
+    upd();
+  });
+}
+function bindCardExtras(root){ bindSuno(root); bindEMI(root); }
+
+/* ---------- Print: CSC kagaz + poster ---------- */
+function buildCscSheet(){
+  var matched = lastResult ? lastResult.matched : [];
+  var counts = {};
+  matched.forEach(function(m){ m.scheme.docs.forEach(function(d){ counts[d]=(counts[d]||0)+1; }); });
+  var docs = Object.keys(counts).sort(function(a,b){ return counts[b]-counts[a]; });
+  var sum = benefitSummary(matched);
+  var html = '<div class="csc-sheet"><h2>SarkariSaathi — '+esc(t(UI.cscSheetTitle))+'</h2>'+
+    '<p>'+esc(UI.resultCount(matched.length))+
+    (sum.cashPakka>0 ? ' • '+esc(UI.cashPakka(fmtINR(sum.cashPakka))) : '')+'</p>'+
+    '<table class="csc-table"><thead><tr><th>'+esc(t(UI.cscColScheme))+'</th><th>'+esc(t(UI.cscColBenefit))+'</th><th>'+esc(t(UI.cscColWhere))+'</th><th>'+esc(t(UI.helplineLabel))+'</th></tr></thead><tbody>'+
+    matched.map(function(m){
+      var s = m.scheme;
+      return '<tr><td><b>'+esc(t(s.name))+'</b><br />'+esc(verdictOf(m)==="pakka"?t(UI.verdictPakka):t(UI.verdictShayad))+'</td>'+
+        '<td>'+esc(t(s.benefit))+'</td><td>'+esc(t(s.where))+'</td><td>'+esc(s.helpline||"—")+'</td></tr>';
+    }).join("")+'</tbody></table>'+
+    '<h3>'+esc(t(UI.cscDocsCarry))+'</h3><ul class="csc-docs">'+
+    docs.map(function(d){ return '<li>'+(haveDocs[d]?"☑":"☐")+' '+esc(t(DOCS[d]))+' ('+esc(UI.docUsedIn(counts[d]))+')</li>'; }).join("")+'</ul>'+
+    '<div class="csc-foot"><div>'+qrSVG(150)+'<p><b>'+esc(t(UI.qrCaption))+'</b><br />'+esc(SITE_URL)+'</p></div>'+
+    '<div><p><b>'+esc(t(UI.cscHelplines))+'</b></p><p>myScheme: 011-24303714 • UMANG: 10505 • Ayushman: 14555 • e-Shram: 14434 • '+esc(t(UI.fraudLine))+'</p>'+
+    '<p>'+esc(t(UI.disclaimer))+'</p></div></div></div>';
+  $("printSheet").innerHTML = html;
+}
+function buildPoster(){
+  $("printSheet").innerHTML = '<div class="poster"><h2>'+esc(t(UI.posterTitle))+'</h2>'+
+    '<p class="poster-sub">'+esc(UI.posterSub(SCHEMES.length))+'</p>'+
+    '<div class="poster-qr">'+qrSVG(340)+'</div>'+
+    '<p class="poster-url">'+esc(SITE_URL)+'</p>'+
+    '<p class="poster-points">'+esc(t(UI.posterPoints))+'</p>'+
+    '<p class="poster-warn">'+esc(t(UI.trustPlain))+'</p></div>';
+}
+function enterPrintMode(kind){
+  if(kind==="csc") buildCscSheet(); else buildPoster();
+  document.body.classList.add("printing","printing-sheet");
+  $("printExit").textContent = LANG==="hi" ? "✕ Print view band karo" : "✕ Exit print view";
+  toast(LANG==="hi" ? "Browser ke menu se Print / PDF chunein" : "Choose Print / PDF from your browser menu");
+  window.scrollTo({top:0});
+}
+
+/* ---------- Font size + PWA ---------- */
+function setFontScale(v){
+  document.documentElement.style.setProperty("--fs", v);
+  try{ localStorage.setItem("sarkarisaathi-font", String(v)); }catch(e){}
+  Array.prototype.forEach.call(document.querySelectorAll("[data-font]"), function(b){
+    b.setAttribute("aria-pressed", String(+b.getAttribute("data-font")===v));
+  });
+}
+function initFont(){
+  var v = 1;
+  try{ v = parseFloat(localStorage.getItem("sarkarisaathi-font")) || 1; }catch(e){}
+  if([0.9,1,1.15,1.3].indexOf(v)<0) v = 1;
+  setFontScale(v);
+}
+var deferredInstall = null;
+window.addEventListener("beforeinstallprompt", function(e){
+  e.preventDefault(); deferredInstall = e;
+  var b = $("installBtn"); if(b) b.classList.remove("hidden");
+});
+function initPWA(){
+  try{
+    if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
+      navigator.serviceWorker.register("sw.js").catch(function(){});
+    }
+  }catch(e){}
+  var b = $("installBtn");
+  if(b) b.addEventListener("click", function(){
+    if(!deferredInstall) return;
+    deferredInstall.prompt();
+    if(deferredInstall.userChoice) deferredInstall.userChoice.then(function(){ deferredInstall = null; b.classList.add("hidden"); });
+  });
+}
 
 /* ---------- Language & wiring ---------- */
 function setLang(l){
@@ -1600,8 +2807,13 @@ $("searchBox").addEventListener("input", function(e){ browseQuery = e.target.val
 $("sheetClose").addEventListener("click", closeDetail);
 $("overlay").addEventListener("click", function(e){ if(e.target===$("overlay")) closeDetail(); });
 document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeDetail(); });
-$("printExit").addEventListener("click", function(){ document.body.classList.remove("printing"); });
-
+$("printExit").addEventListener("click", function(){ document.body.classList.remove("printing","printing-sheet"); });
+Array.prototype.forEach.call(document.querySelectorAll("[data-font]"), function(b){
+  b.addEventListener("click", function(){ setFontScale(+b.getAttribute("data-font")); });
+});
+$("posterBtn").addEventListener("click", function(){ enterPrintMode("poster"); });
+initFont();
+initPWA();
 renderHome();
 </script>
 </body>
