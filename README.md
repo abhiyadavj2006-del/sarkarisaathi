@@ -6,7 +6,7 @@ Crores of Indians miss government welfare schemes simply because they don't know
 
 ## What it does
 
-Answer simple questions — age, gender, state, occupation, income, family — in a friendly step-by-step wizard, and SarkariSaathi matches you against **34 real government schemes** (central + state) using a rule-based eligibility engine. For every matched scheme you get:
+Answer simple questions — age, gender, state, occupation, income, family — in a friendly step-by-step wizard, and SarkariSaathi matches you against **49 real government schemes** (central + state) using a rule-based eligibility engine. For every matched scheme you get:
 
 - The benefit in clear, big text (e.g. PM-KISAN ₹6,000/year, Ladli Behna ₹1,500/month)
 - **"Aap kyun eligible hain"** — the exact answers that matched you
@@ -18,7 +18,7 @@ Answer simple questions — age, gender, state, occupation, income, family — i
 
 - **Hindi-first UI** with Hindi/English toggle, big tap targets, mobile-first
 - **Adaptive wizard** — irrelevant questions are skipped (land question only for farmers, etc.)
-- **Browse mode** — search/filter all 34 schemes by category (Kisan, Mahila, Student, Swasthya, Awas, Pension, Rozgar)
+- **Browse mode** — search/filter all 49 schemes by category (Kisan, Mahila, Student, Swasthya, Awas, Pension, Rozgar)
 - **3 one-tap demo personas** (UP kisan, MP grihini, student ladki) for instant demos
 - Honest totals — the yearly benefit total is computed only from verified cash schemes
 - Clear Hindi disclaimer: guidance only, confirm on the official website/CSC before applying
