@@ -8,20 +8,31 @@
 <meta name="theme-color" content="#14632f" />
 <link rel="manifest" href="manifest.json" />
 <title>SarkariSaathi — सरकारी योजनाएँ, आसान भाषा में</title>
-<meta name="description" content="Apni sarkari schemes check karo — Hindi-first government scheme eligibility checker for everyday India." />
+<meta name="description" content="आपके लिए कौन-सी सरकारी योजना है? आसान Hindi सवालों से अपनी सरकारी योजनाएँ check करो — बिल्कुल मुफ़्त, कोई login नहीं।" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="SarkariSaathi — सरकारी योजनाएँ, आसान भाषा में" />
+<meta property="og:description" content="आपके लिए कौन-सी सरकारी योजना है? आसान Hindi सवालों के जवाब दो और जानो कौन-सी योजनाएँ मिल सकती हैं, कितना फायदा होगा और apply कहाँ करना है — बिल्कुल मुफ़्त, कोई login नहीं।" />
+<meta property="og:url" content="https://abhiyadavj2006-del.github.io/sarkarisaathi/" />
+<meta property="og:image" content="https://abhiyadavj2006-del.github.io/sarkarisaathi/screenshot.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="SarkariSaathi — सरकारी योजनाएँ, आसान भाषा में" />
+<meta name="twitter:description" content="आपके लिए कौन-सी सरकारी योजना है? आसान Hindi सवालों से अपनी सरकारी योजनाएँ check करो — बिल्कुल मुफ़्त, कोई login नहीं।" />
+<meta name="twitter:image" content="https://abhiyadavj2006-del.github.io/sarkarisaathi/screenshot.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet" />
 <style>
 :root{
   --bg:#f2f6f0; --card:#ffffff; --ink:#17281c; --muted:#54655a; --line:#dce6da;
-  --green:#14632f; --green2:#0d4a22; --green-soft:#e4f0e2; --saffron:#e8760a; --saffron-soft:#fdf0e0;
+  --green:#14632f; --green2:#0d4a22; --green-soft:#e4f0e2; --saffron:#a85400; --saffron-soft:#fdf0e0;
+  --green-fill:#14632f; --saffron-fill:#a85400; --wa-fill:#0e7a3a;
   --red:#b3261e; --amber:#9a6206; --amber-soft:#fdf3dd; --shadow:0 2px 10px rgba(20,60,35,.08);
   --radius:18px;
 }
 @media (prefers-color-scheme:dark){
   :root{ --bg:#0e1710; --card:#18241a; --ink:#eef5ee; --muted:#a7bba9; --line:#2a3d2d;
     --green:#3fae62; --green2:#2c8a4b; --green-soft:#1d3322; --saffron:#f59a3c; --saffron-soft:#33250f;
+    --green-fill:#27803f; --saffron-fill:#a85400; --wa-fill:#0e7a3a;
     --amber:#f0c36b; --amber-soft:#33290f; --shadow:0 2px 10px rgba(0,0,0,.35); }
 }
 *{box-sizing:border-box}
@@ -48,7 +59,7 @@ a{color:var(--green)}
 @media (prefers-color-scheme:dark){.navbtn[aria-current="page"]{color:var(--ink)}}
 .langtoggle{display:flex;border:1.5px solid var(--green);border-radius:999px;overflow:hidden}
 .langtoggle button{background:none;border:0;padding:10px 14px;font-weight:700;color:var(--green);min-height:44px}
-.langtoggle button[aria-pressed="true"]{background:var(--green);color:#fff}
+.langtoggle button[aria-pressed="true"]{background:var(--green-fill);color:#fff}
 
 /* hero */
 .hero{margin-top:18px;border-radius:24px;padding:34px 26px;color:#fff;position:relative;overflow:hidden;
@@ -59,14 +70,14 @@ a{color:var(--green)}
 .hero .stat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:10px 16px}
 .hero .stat b{font-size:24px;display:block;line-height:1.1}
 .hero .stat small{font-size:14px;color:#dcecdc}
-.bigbtn{display:inline-flex;align-items:center;gap:10px;background:var(--saffron);color:#fff;border:0;border-radius:16px;
+.bigbtn{display:inline-flex;align-items:center;gap:10px;background:var(--saffron-fill);color:#fff;border:0;border-radius:16px;
   padding:18px 28px;font-size:20px;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.25);min-height:64px;text-align:left}
 .bigbtn:hover{filter:brightness(1.06)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:13px 20px;
   font-weight:700;font-size:16.5px;min-height:52px;border:1.5px solid var(--green);background:var(--card);color:var(--green);text-decoration:none}
-.btn.primary{background:var(--green);color:#fff}
-.btn.saffron{background:var(--saffron);border-color:var(--saffron);color:#fff}
-.btn.wa{background:#1faa55;border-color:#1faa55;color:#fff}
+.btn.primary{background:var(--green-fill);border-color:var(--green-fill);color:#fff}
+.btn.saffron{background:var(--saffron-fill);border-color:var(--saffron-fill);color:#fff}
+.btn.wa{background:var(--wa-fill);border-color:var(--wa-fill);color:#fff}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 
 section.block{margin-top:34px}
@@ -99,6 +110,17 @@ section.block>.sub{color:var(--muted);margin:0 0 16px}
 .qcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 22px;box-shadow:var(--shadow);margin-top:14px}
 .qcard h2{font-size:clamp(23px,4.5vw,30px);margin-bottom:4px}
 .qcard .hint{color:var(--muted);margin:0 0 18px}
+.whyline{color:var(--muted);font-size:15px;margin:-10px 0 16px}
+.whyline b{color:var(--green)}
+.matchbar{margin-top:12px;background:var(--green-soft);border-radius:12px;padding:10px 14px;font-weight:700;color:var(--green)}
+.matchsub{font-weight:500;color:var(--muted);font-size:14.5px}
+.postguide{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:14px;box-shadow:var(--shadow)}
+.postguide h3{margin:0 0 6px;font-size:19px}
+.postguide ol{margin:0;padding-left:20px}
+.postguide li{margin:4px 0}
+.erasebtn{min-height:44px;padding:8px 16px;margin-top:10px;font-size:15px}
+.erasebox{display:inline-block;margin-left:8px;vertical-align:top}
+.eraseask{font-weight:600;color:var(--ink)}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .opts.one{grid-template-columns:1fr}
 .opt{background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:16px;text-align:left;color:var(--ink);
@@ -106,7 +128,7 @@ section.block>.sub{color:var(--muted);margin:0 0 16px}
 .opt small{display:block;font-weight:400;color:var(--muted);font-size:14.5px}
 .opt[aria-pressed="true"]{border-color:var(--green);background:var(--green-soft)}
 .opt .tick{margin-left:auto;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;color:#fff;font-size:15px}
-.opt[aria-pressed="true"] .tick{background:var(--green);border-color:var(--green)}
+.opt[aria-pressed="true"] .tick{background:var(--green-fill);border-color:var(--green-fill)}
 select.bigsel{width:100%;font:inherit;font-size:18px;padding:16px;border:2px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);min-height:64px}
 .wiz-nav{display:flex;gap:12px;margin-top:20px}
 .wiz-nav .btn{flex:1}
@@ -152,7 +174,7 @@ ol.applysteps{margin:0;padding-left:24px;display:grid;gap:6px}
 .searchbox{width:100%;font:inherit;font-size:18px;padding:16px 18px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);min-height:60px;margin-top:18px}
 .chips{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 6px}
 .chip{border:1.5px solid var(--green);background:var(--card);color:var(--green);border-radius:999px;padding:11px 18px;font-weight:700;min-height:48px}
-.chip[aria-pressed="true"]{background:var(--green);color:#fff}
+.chip[aria-pressed="true"]{background:var(--green-fill);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
 .mini{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-align:left;color:var(--ink);
   box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;min-height:44px;width:100%}
@@ -243,7 +265,7 @@ body{font-size:calc(17px * var(--fs))}
 .mic-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
 .mic-note{color:var(--muted);font-size:14.5px;margin:8px 0 0}
 .verdict{display:inline-block;border-radius:999px;padding:5px 14px;font-weight:800;font-size:14.5px;margin:10px 0 2px}
-.verdict.pakka{background:var(--green);color:#fff}
+.verdict.pakka{background:var(--green-fill);color:#fff}
 .verdict.shayad{background:var(--amber-soft);color:var(--amber);border:1.5px solid var(--amber)}
 .selfcheck{background:var(--amber-soft);border-radius:14px;padding:12px 16px;margin:12px 0}
 .selfcheck b{display:block;margin-bottom:4px}
@@ -263,7 +285,7 @@ body{font-size:calc(17px * var(--fs))}
 .cal-row b{display:block;margin-bottom:6px}
 .cal-months{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
 .cal-months span{text-align:center;font-size:12.5px;font-weight:700;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 0}
-.cal-months span.on{background:var(--green);color:#fff;border-color:var(--green)}
+.cal-months span.on{background:var(--green-fill);color:#fff;border-color:var(--green-fill)}
 .cal-note{color:var(--muted);font-size:15px;margin-top:5px}
 .conflict{background:var(--amber-soft);border:1.5px solid var(--amber);border-radius:14px;padding:13px 16px;margin-top:14px;font-weight:600}
 .docunlock{background:var(--saffron-soft);border-radius:14px;padding:13px 16px;margin:14px 0;font-weight:600}
@@ -321,6 +343,12 @@ body.printing-sheet #printSheet{display:block;max-width:900px;margin:0 auto;padd
   body.printing-sheet #printSheet{display:block;padding:0}
   .csc-sheet,.poster{border-width:2px}
 }
+.sabke{background:var(--card);border:2px dashed var(--green);border-radius:var(--radius);padding:20px 22px;margin-top:20px}
+.sabke h3{font-size:21px;margin-bottom:4px}
+.sabke .sub{color:var(--muted);margin:0 0 6px}
+.sabke-item{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:15px 18px;margin-top:14px}
+.sabke-item p{margin:6px 0 0}
+.totalpolicy{color:#e3f2e3;font-size:14.5px;margin:14px 0 0}
 @media (prefers-reduced-motion:reduce){ *{transition:none!important;scroll-behavior:auto!important} }
 @media print{
   .topbar,.result-actions,.scheme-actions,.overlay,.toast,footer .noprint{display:none!important}
@@ -330,16 +358,35 @@ body.printing-sheet #printSheet{display:block;max-width:900px;margin:0 auto;padd
   .result-head p{color:#333}.result-head .total{color:#14632f}
   .benefit{color:#14632f}
 }
+html{scroll-padding-top:136px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.scheme-top>div{min-width:0}
+.scheme h3,.benefit,.opt span,.persona h3,.mini h3{overflow-wrap:break-word}
+.btn,.bigbtn{white-space:normal}
+.topbar nav{min-width:0}
+.cal-months span{min-width:0}
+.csc-table td,.csc-table th{overflow-wrap:break-word}
+@media (max-width:420px){
+  .topbar-in{gap:8px;padding:8px 10px}
+  .topbar nav{gap:6px}
+  .navbtn{padding:10px 8px}
+  .fonttoggle button{padding:10px 8px;min-width:40px}
+  .langtoggle button{padding:10px 10px}
+  .hero{padding:24px 18px}
+  .qcard{padding:22px 16px}
+  .scheme{padding:18px 16px}
+  .wrap{padding:0 12px 48px}
+}
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="topbar-in">
-    <a class="logo" href="#" id="logoHome"><span class="logo-mark" aria-hidden="true"><span></span></span><span id="logoText">SarkariSaathi</span></a>
+    <a class="logo" href="#" id="logoHome"><span class="logo-mark" aria-hidden="true"><span></span></span><span id="logoText" lang="en">SarkariSaathi</span></a>
     <nav aria-label="Main">
       <button class="navbtn" id="navHome" aria-current="page"></button>
       <button class="navbtn" id="navBrowse"></button>
-      <div class="fonttoggle" role="group" aria-label="Font size">
+      <div class="fonttoggle" role="group" aria-label="Font size" lang="en">
         <button data-font="0.9" aria-pressed="false" aria-label="Chhota font">A-</button>
         <button data-font="1" aria-pressed="true" aria-label="Normal font">A</button>
         <button data-font="1.15" aria-pressed="false" aria-label="Bada font">A+</button>
@@ -400,6 +447,7 @@ body.printing-sheet #printSheet{display:block;max-width:900px;margin:0 auto;padd
     <div class="wiz">
       <div class="wiz-meta"><span id="wizStepLabel"></span><span id="wizPct"></span></div>
       <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="wizProgress"><i id="wizBar"></i></div>
+      <div class="matchbar" id="matchBar" aria-live="polite"></div>
       <div class="qcard" id="qcard"></div>
       <div class="wiz-nav">
         <button class="btn" id="wizBack"></button>
@@ -423,8 +471,10 @@ body.printing-sheet #printSheet{display:block;max-width:900px;margin:0 auto;padd
 
   <div class="disclaimer" id="disclaimer"></div>
   <footer>
-    <b>SarkariSaathi</b> — Rack It Up 2026 | Team abhiyadavj2006<br />
-    <span id="footerLine"></span>
+    <b lang="en">SarkariSaathi</b> — Rack It Up 2026 | Team abhiyadavj2006<br />
+    <span id="footerLine"></span><br />
+    <button class="btn erasebtn" id="eraseBtn" type="button"></button>
+    <span class="erasebox" id="eraseBox"></span>
   </footer>
 </main>
 
@@ -435,6 +485,7 @@ body.printing-sheet #printSheet{display:block;max-width:900px;margin:0 auto;padd
     <div id="sheetBody"></div>
   </div>
 </div>
+<div class="sr-only" id="liveRegion" aria-live="polite" role="status"></div>
 <div class="toast" id="toast" role="status"></div>
 <button class="btn primary" id="printExit"></button>
 
@@ -475,6 +526,14 @@ var UI = {
   seeResult:{hi:"मेरा result देखो ✓",en:"See my result ✓"},
   pickOne:{hi:"एक option चुनो",en:"Pick one option"},
   pickMany:{hi:"जो-जो मिलता है, सब चुनो। कुछ नहीं मिलता तो आखिरी option चुनो।",en:"Select all that you already get. If none, pick the last option."},
+  whyAskLabel:{hi:"ये सवाल क्यों पूछ रहे हैं:",en:"Why we ask:"},
+  liveMatch:function(n){ return LANG==="hi" ? ("अब तक "+n+" योजनाएँ match हो रही हैं") : ("So far "+n+" schemes are matching"); },
+  liveMatchSub:{hi:"जवाब देते जाइए — list आपके हिसाब से छँटती जाएगी।",en:"Keep answering — the list narrows to fit you."},
+  eraseBtn:{hi:"मेरा data मिटाओ",en:"Erase my data"},
+  eraseAsk:{hi:"पक्का? आपके जवाब और font setting इस phone/browser से मिट जाएँगे।",en:"Sure? Your answers and font setting will be erased from this phone/browser."},
+  eraseYes:{hi:"हाँ, मिटा दो",en:"Yes, erase"},
+  eraseNo:{hi:"नहीं, रहने दो",en:"No, keep it"},
+  eraseDone:{hi:"आपका data मिट गया है।",en:"Your data has been erased."},
   resultTitle:{hi:"आपको ये योजनाएँ मिल सकती हैं",en:"You may be eligible for these schemes"},
   resultCount:function(n){ return LANG==="hi" ? ("कुल "+n+" योजनाएँ आपके जवाबों से match हुईं।") : ("A total of "+n+" schemes matched your answers."); },
   resultTotal:function(amt){ return LANG==="hi" ? ("हर साल लगभग ₹"+amt+" तक की सीधी सहायता (किस्त/पेंशन वाली योजनाओं से)") : ("Direct support of about ₹"+amt+" per year (from instalment/pension schemes)"); },
@@ -506,7 +565,37 @@ var UI = {
   whyStats:[
     {n:{hi:"50 करोड़",en:"50 crore"},d:{hi:"Ayushman card बन चुके हैं; 70 साल से ऊपर के 1.42 करोड़ बुज़ुर्गों को भी card मिला है।",en:"Ayushman cards made; 1.42 crore elders above 70 also got cards."},src:{hi:"स्रोत: PIB, Dec 2026",en:"Source: PIB, Dec 2026"}},
     {n:{hi:"80.67 करोड़",en:"80.67 crore"},d:{hi:"लोगों को ration card पर मुफ़्त अनाज मिल रहा है — फिर भी कई पात्र परिवार list से बाहर हैं।",en:"people get free grain on ration card — yet many eligible families are still outside the list."},src:{hi:"स्रोत: PIB, Dec 2024",en:"Source: PIB, Dec 2024"}},
-    {n:{hi:"5,270+",en:"5,270+"},d:{hi:"योजनाएँ myScheme portal पर हैं — इतनी योजनाओं में अपनी योजना ढूँढना ही सबसे मुश्किल काम है।",en:"schemes are on the myScheme portal — finding yours among so many is the hardest part."},src:{hi:"स्रोत: myScheme.gov.in, Dec 2026",en:"Source: myScheme.gov.in, Dec 2026"}}
+    {n:{hi:"4,700+",en:"4,700+"},d:{hi:"योजनाएँ myScheme portal पर हैं — इतनी योजनाओं में अपनी योजना ढूँढना ही सबसे मुश्किल काम है।",en:"schemes are on the myScheme portal — finding yours among so many is the hardest part."},src:{hi:"स्रोत: myScheme FAQ, Dec 2026",en:"Source: myScheme FAQ, Dec 2026"}}
+  ],
+  postGuideTitle:{hi:"Apply के बाद अटक जाएँ तो",en:"If you get stuck after applying"},
+  postGuides:[
+    {t:{hi:"पैसा नहीं आया तो क्या करें",en:"Money has not come — what to do"},
+     d:{hi:["Bank account Aadhaar से seed (DBT) है या नहीं — bank या CSC centre से check करें, सरकारी पैसा उसी account में आता है।",
+            "योजना की official website पर आवेदन number से status देखें — ऊपर हर card में official website और helpline दी है।",
+            "e-KYC अधूरा हो तो CSC/आँगनवाड़ी से पूरा कराएँ, किस्त अक्सर इसी से रुकती है।",
+            "फिर भी न आए तो योजना की helpline पर call करें, और CPGRAMS (pgportal.gov.in) पर online शिकायत करें — शिकायत number संभालकर रखें।"],
+        en:["Check at your bank or CSC centre whether your bank account is Aadhaar-seeded (DBT) — government money comes to that account.",
+            "Check status with your application number on the scheme's official website — every card above has the official website and helpline.",
+            "If e-KYC is incomplete, complete it at CSC/Anganwadi — instalments often stop for this reason.",
+            "If it still does not come, call the scheme helpline, and file an online complaint on CPGRAMS (pgportal.gov.in) — keep the complaint number safe."]}},
+    {t:{hi:"Form reject हो गया तो क्या करें",en:"Form got rejected — what to do"},
+     d:{hi:["Reject की वजह status में लिखी होती है — पहले वो पढ़ें, अंदाज़ा न लगाएँ।",
+            "आम वजह: Aadhaar और कागज़ों में नाम/जन्म तारीख़ का अंतर, ग़लत bank account, या अधूरे documents।",
+            "कागज़ ठीक करके दोबारा apply करें, या CSC/ब्लॉक कार्यालय से correction कराएँ।",
+            "कोई पैसा माँगे तो बिल्कुल न दें — apply करना मुफ़्त है। Fraud हो तो 1930 पर call करें।"],
+        en:["The rejection reason is written in the status — read that first, do not guess.",
+            "Common reasons: name/date-of-birth mismatch between Aadhaar and papers, wrong bank account, or incomplete documents.",
+            "Fix the papers and apply again, or get correction done at CSC/block office.",
+            "Never pay anyone who asks for money — applying is free. If fraud happens, call 1930."]}},
+    {t:{hi:"CSC पर ज़्यादा पैसा माँगे तो क्या करें",en:"CSC asks for extra money — what to do"},
+     d:{hi:["CSC पर सरकारी सेवा की तय फीस होती है — हर payment की receipt ज़रूर माँगें।",
+            "ज़्यादा पैसा माँगे तो मना करें और दूसरे CSC या ब्लॉक कार्यालय जाएँ — योजना का apply मुफ़्त होता है।",
+            "शिकायत CSC के digital Seva portal (digitalseva.csc.gov.in) या CPGRAMS (pgportal.gov.in) पर करें।",
+            "OTP या PIN किसी को न दें, CSC operator को भी नहीं। Fraud हो तो 1930 पर call करें।"],
+        en:["CSC has a fixed fee for government services — always ask for a receipt for every payment.",
+            "If extra money is asked, refuse and go to another CSC or the block office — applying for a scheme is free.",
+            "Complain on the CSC digital Seva portal (digitalseva.csc.gov.in) or CPGRAMS (pgportal.gov.in).",
+            "Never give OTP or PIN to anyone, not even the CSC operator. If fraud happens, call 1930."]}}
   ],
   guideTitle:{hi:"Documents में अटक गए? यहाँ हल है",en:"Stuck with documents? Solutions here"},
   guideSub:{hi:"Apply करने से पहले ये पाँच चीज़ें ठीक कर लो — ज़्यादातर आवेदन इन्हीं वजहों से रुकते हैं।",en:"Fix these five things before applying — most applications stop for these reasons."},
@@ -563,6 +652,7 @@ var UI = {
   selfCheckTitle:{hi:"ये बातें पहले check कर लो",en:"Check these things first"},
   cashPakka:function(a){ return LANG==="hi" ? ("हर साल लगभग ₹"+a+" सीधी सहायता") : ("Direct support of about ₹"+a+" per year"); },
   cashPakkaLabel:{hi:"पक्की योजनाओं से नकद सहायता / साल",en:"Cash support per year from likely schemes"},
+  cashShayadLabel:{hi:"शायद वाली योजनाओं से नकद सहायता / साल — ऊपर की check-list पूरी करने पर",en:"Cash support per year from maybe schemes — after completing the check-list above"},
   cashShayad:function(a){ return LANG==="hi" ? ("+ ₹"+a+" तक और, अगर शायद वाली योजनाएँ भी मिल जाएँ") : ("+ up to ₹"+a+" more, if the maybe schemes also come through"); },
   coverLabel:function(a){ return LANG==="hi" ? ("₹"+a+" तक इलाज/बीमा cover") : ("Treatment/insurance cover up to ₹"+a); },
   coverSub:{hi:"बीमा और इलाज वाली योजनाओं से (नकद नहीं, सुरक्षा है)",en:"From insurance and treatment schemes (protection, not cash)"},
@@ -626,7 +716,15 @@ var UI = {
   qrCaption:{hi:"Phone camera से scan करके अपनी schemes check करो",en:"Scan with phone camera to check your schemes"},
   posterTitle:{hi:"आपके लिए कौन-सी सरकारी योजना है?",en:"Which government scheme is for you?"},
   posterSub:function(n){ return LANG==="hi" ? (n+" योजनाएँ • Hindi में आसान सवाल • बिल्कुल मुफ़्त, कोई login नहीं") : (n+" schemes • simple questions in Hindi • completely free, no login"); },
-  posterPoints:{hi:"किसान • महिला • student • pension • इलाज • घर — 2 मिनट में check करो",en:"Farmer • Women • Student • Pension • Treatment • Housing — check in 2 minutes"}
+  posterPoints:{hi:"किसान • महिला • student • pension • इलाज • घर — 2 मिनट में check करो",en:"Farmer • Women • Student • Pension • Treatment • Housing — check in 2 minutes"},
+  sabkeTitle:{hi:"सबके लिए सुविधा — ये match count में नहीं गिनी गई",en:"Facilities for everyone — not counted in the match count"},
+  sabkeSub:{hi:"ये सुविधाएँ लगभग हर परिवार के लिए हैं, इसलिए ऊपर की योजनाओं की गिनती में नहीं जोड़ी गईं — फिर भी इनका फायदा ज़रूर उठाएँ।",en:"These facilities are for almost every family, so they are not added to the scheme count above — still, do use them."},
+  perAcreLabel:{hi:"प्रति एकड़ सहायता (कुल में नहीं जोड़ी)",en:"Per-acre assistance (not added to total)"},
+  perAcreAmt:function(a){ return LANG==="hi" ? ("लगभग ₹"+a+"/एकड़/साल — ज़मीन के हिसाब से, इसलिए घर के कुल में नहीं जोड़ा") : ("about ₹"+a+"/acre/year — depends on land, so not added to household total"); },
+  oneTimeLabel:{hi:"एक-बार की सहायता (साल के कुल में नहीं)",en:"One-time assistance (not in yearly total)"},
+  oneTimeAmt:function(a){ return LANG==="hi" ? ("₹"+a+" तक, किस्तों/एक बार में") : ("up to ₹"+a+", in instalments/one time"); },
+  totalPolicy:{hi:"साल का कुल कैसे गिना: सिर्फ़ हर साल मिलने वाली नकद सहायता। Pension में से सबसे बड़ी एक, scholarship में से सबसे बड़ी एक गिनी गई है। एक-बार की रकम, loan, subsidy और प्रति-एकड़ सहायता कुल में नहीं जोड़ी गई — वे अलग दिखाई गई हैं। जिन योजनाओं की रकम course/श्रेणी से बदलती है, वे भी कुल में नहीं जोड़ी गईं।",
+               en:"How the yearly total is counted: only cash support received every year. Only the biggest one pension and biggest one scholarship are counted. One-time amounts, loans, subsidies and per-acre assistance are not added to the total — they are shown separately. Schemes whose amount varies by course/category are also not added."}
 
 };
 
@@ -684,7 +782,8 @@ var DOCS = {
   voter:{hi:"Voter ID card",en:"Voter ID card"},
   janaadhaar:{hi:"Jan Aadhaar card",en:"Jan Aadhaar card"},
   birthcert:{hi:"जन्म प्रमाण पत्र",en:"Birth certificate"},
-  declaration:{hi:"स्व-घोषणा पत्र (self-declaration)",en:"Self-declaration"}
+  declaration:{hi:"स्व-घोषणा पत्र (self-declaration)",en:"Self-declaration"},
+  samagra:{hi:"Samagra ID (परिवार ID)",en:"Samagra ID (family ID)"}
 };
 
 var STATES = ["Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh","Goa","Gujarat","Haryana","Himachal Pradesh","Jharkhand","Karnataka","Kerala","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal","Andaman and Nicobar Islands","Chandigarh","Dadra and Nagar Haveli and Daman and Diu","Delhi","Jammu and Kashmir","Ladakh","Lakshadweep","Puducherry"];
@@ -718,7 +817,7 @@ var SCHEMES = [
 {id:"pmayg",cat:"awas",annual:0,
  name:{hi:"PM आवास योजना — ग्रामीण",en:"PM Awas Yojana — Gramin"},
  benefit:{hi:"पक्का घर बनाने के लिए ₹1.20 लाख तक की सहायता (मैदानी इलाकों में), साथ में शौचालय के लिए ₹12,000",en:"Up to ₹1.20 lakh assistance to build a pucca house (plain areas), plus ₹12,000 for toilet"},
- rules:{area:"gaon",incomeMax:2.5,ration:["aay","phh"]},
+ rules:{area:"gaon",age:[18,100],noOwnHouse:true,incomeMax:2.5,ration:["aay","phh"]},
  docs:["aadhaar","bank","ration","photo","house"],
  where:{hi:"ग्राम पंचायत / ब्लॉक कार्यालय",en:"Gram Panchayat / Block office"},
  steps:{hi:["ग्राम पंचायत में नाम दर्ज कराएँ या आवास survey में नाम जुड़वाएँ","List में नाम आने पर घर की किस्तें account में आती हैं","घर अपने नाम की ज़मीन पर बनाना होता है"],en:["Register your name at the Gram Panchayat or in the housing survey","When your name comes in the list, instalments come to your account","The house must be built on land in your name"]},
@@ -726,18 +825,18 @@ var SCHEMES = [
 {id:"pmayu",cat:"awas",annual:0,
  name:{hi:"PM आवास योजना — शहरी (PMAY-U 2.0)",en:"PM Awas Yojana — Urban (PMAY-U 2.0)"},
  benefit:{hi:"शहर में घर बनाने के लिए ₹2.5 लाख तक की सहायता (PMAY-U 2.0); loan पर ब्याज छूट ₹1.8 लाख तक",en:"Assistance up to ₹2.5 lakh to build a house in the city (PMAY-U 2.0); interest subsidy up to ₹1.8 lakh on loan"},
- rules:{area:"shahar",incomeMax:9},
+ rules:{area:"shahar",age:[18,100],noOwnHouse:true,incomeMax:9},
  docs:["aadhaar","bank","income","photo","house"],
  where:{hi:"नगर पालिका / नगर निगम कार्यालय या pmaymis.gov.in",en:"Municipality office or pmaymis.gov.in"},
  steps:{hi:["नगर पालिका में जाकर PMAY-U के लिए आवेदन करें","परिवार में पहले से पक्का घर नहीं होना चाहिए","मंज़ूरी के बाद सहायता bank loan के साथ जुड़ती है"],en:["Apply for PMAY-U at the municipality office","Family should not already own a pucca house","After approval, assistance is linked with your bank loan"]},
  url:"https://pmaymis.gov.in"},
 {id:"ujjwala",cat:"mahila",annual:0,
  name:{hi:"PM उज्ज्वला योजना",en:"PM Ujjwala Yojana"},
- benefit:{hi:"महिला के नाम मुफ़्त LPG gas connection, पहला refill भी मुफ़्त; बाद के refill पर ₹300 तक subsidy",en:"Free LPG gas connection in woman's name, first refill also free; subsidy up to ₹300 on later refills"},
+ benefit:{hi:"महिला के नाम मुफ़्त LPG gas connection, पहला refill भी मुफ़्त; साल के पहले 4 refill पर ₹300 प्रति cylinder subsidy",en:"Free LPG gas connection in woman's name, first refill also free; ₹300 subsidy per cylinder on first 4 refills of the year"},
  rules:{gender:"f",age:[18,100],incomeMax:2.5,ration:["aay","phh"]},
  docs:["aadhaar","bank","ration","photo"],
  where:{hi:"नज़दीकी gas agency (Indane / HP / Bharat)",en:"Nearest gas agency (Indane / HP / Bharat)"},
- steps:{hi:["Aadhaar, ration card और bank passbook लेकर gas agency जाएँ","घर में पहले से LPG connection नहीं होना चाहिए","Connection महिला के नाम पर मिलेगा"],en:["Take Aadhaar, ration card and bank passbook to the gas agency","There should be no existing LPG connection in the house","Connection will be in the woman's name"]},
+ steps:{hi:["Aadhaar, ration card और bank passbook लेकर gas agency जाएँ","घर में पहले से LPG connection नहीं होना चाहिए","Connection महिला के नाम पर मिलेगा","1 Oct 2026 से subsidy वाले refill के लिए biometric Aadhaar (अँगूठा/आँख scan) ज़रूरी है — gas agency पर करा लें"],en:["Take Aadhaar, ration card and bank passbook to the gas agency","There should be no existing LPG connection in the house","Connection will be in the woman's name","From 1 Oct 2026, biometric Aadhaar (fingerprint/iris scan) is compulsory for subsidised refill — get it done at the gas agency"]},
  url:"https://www.pmuy.gov.in"},
 {id:"jandhan",cat:"bachat",annual:0,
  name:{hi:"PM जन धन योजना",en:"PM Jan Dhan Yojana"},
@@ -782,7 +881,7 @@ var SCHEMES = [
 {id:"mudra",cat:"rozgar",annual:0,
  name:{hi:"PM मुद्रा योजना",en:"PM Mudra Yojana"},
  benefit:{hi:"छोटा business शुरू/बढ़ाने के लिए बिना guarantee ₹10 लाख तक loan (पहला loan चुकाने पर ₹20 लाख तक)",en:"Loan up to ₹10 lakh without guarantee to start/grow a small business (up to ₹20 lakh after repaying first loan)"},
- rules:{occ:["dukaan","karigar","berozgar","grihini"],age:[18,65]},
+ rules:{occ:["dukaan","karigar","berozgar","grihini"],age:[18,65],businessIntent:true},
  docs:["aadhaar","bank","business","photo"],
  where:{hi:"कोई भी bank या jansamarth.in",en:"Any bank or jansamarth.in"},
  steps:{hi:["Business का छोटा-सा plan बनाकर bank जाएँ","Shishu ₹50,000 तक, Kishore ₹5 लाख तक, Tarun ₹10 लाख तक; Tarun loan चुकाने पर Tarun Plus ₹20 लाख तक","कोई ज़मीन-जायदाद गिरवी नहीं रखनी पड़ती"],en:["Take a small business plan to the bank","Shishu up to ₹50,000, Kishore up to ₹5 lakh, Tarun up to ₹10 lakh; after repaying Tarun, Tarun Plus up to ₹20 lakh","No property needs to be mortgaged"]},
@@ -793,7 +892,7 @@ var SCHEMES = [
  rules:{occ:["kisan"],land:true},
  docs:["aadhaar","bank","land"],
  where:{hi:"Bank, CSC centre या pmfby.gov.in",en:"Bank, CSC centre or pmfby.gov.in"},
- steps:{hi:["बुवाई के समय bank/CSC पर फसल का बीमा कराएँ","खरीफ पर 2%, रबी पर 1.5% premium लगता है","फसल खराब हो तो 72 घंटे के अंदर सूचना दें और दावा (claim) करें, पैसा account में आएगा"],en:["Insure your crop at bank/CSC at sowing time","Premium is 2% for kharif, 1.5% for rabi","If crop is damaged, inform within 72 hours and file a claim — money comes to your account"]},
+ steps:{hi:["बुवाई के समय bank/CSC पर फसल का बीमा कराएँ — रबी season का नामांकन 31 Dec 2026 तक है","खरीफ पर 2%, रबी पर 1.5% premium लगता है","फसल खराब हो तो 72 घंटे के अंदर सूचना दें और दावा (claim) करें, पैसा account में आएगा — मदद के लिए helpline 14447"],en:["Insure your crop at bank/CSC at sowing time — rabi season enrolment is open till 31 Dec 2026","Premium is 2% for kharif, 1.5% for rabi","If crop is damaged, inform within 72 hours and file a claim — money comes to your account; helpline 14447 for help"]},
  url:"https://pmfby.gov.in"},
 {id:"mgnrega",cat:"rozgar",annual:0,
  name:{hi:"VB-G RAM G — ग्रामीण रोज़गार (पुराना मनरेगा)",en:"VB-G RAM G — Rural Employment (earlier MGNREGA)"},
@@ -801,7 +900,7 @@ var SCHEMES = [
  rules:{area:"gaon",age:[18,100],occ:["mazdoor","kisan","berozgar","grihini","vidhwa"]},
  docs:["aadhaar","bank","photo"],
  where:{hi:"ग्राम पंचायत",en:"Gram Panchayat"},
- steps:{hi:["पंचायत में job card बनवाएँ (पुराना मनरेगा job card भी चलेगा)","काम माँगने पर काम मिलना चाहिए, मज़दूरी सीधे bank account में आती है","e-KYC कराना ज़रूरी है — पंचायत/CSC से कराएँ"],en:["Get a job card made at the Panchayat (old MGNREGA job card also works)","Work should be given on demand; wages come directly to bank account","e-KYC is necessary — get it done at Panchayat/CSC"]},
+ steps:{hi:["पंचायत में job card बनवाएँ — पुराना मनरेगा job card नए card बनने तक चलेगा (बदलाव 31 Dec 2026 तक पूरा होगा)","काम माँगने पर काम मिलना चाहिए, मज़दूरी सीधे bank account में आती है","e-KYC कराना ज़रूरी है — पंचायत/CSC से कराएँ"],en:["Get a job card made at the Panchayat — old MGNREGA job card works till new cards are made (transition completes by 31 Dec 2026)","Work should be given on demand; wages come directly to bank account","e-KYC is necessary — get it done at Panchayat/CSC"]},
  url:"https://vbgramg.dord.gov.in"},
 {id:"nsp",cat:"student",annual:0,
  name:{hi:"National Scholarship Portal (NSP)",en:"National Scholarship Portal (NSP)"},
@@ -822,7 +921,7 @@ var SCHEMES = [
 {id:"eshram",cat:"rozgar",annual:0,
  name:{hi:"e-Shram card",en:"e-Shram Card"},
  benefit:{hi:"असंगठित मज़दूरों का card + ₹2 लाख तक दुर्घटना बीमा",en:"Card for unorganised workers + accident insurance up to ₹2 lakh"},
- rules:{occ:["mazdoor","dukaan","karigar","grihini","kisan"],age:[16,59]},
+ rules:{occ:["mazdoor","dukaan","karigar","grihini"],age:[16,59]},
  docs:["aadhaar","bank","mobile"],
  where:{hi:"CSC centre या eshram.gov.in",en:"CSC centre or eshram.gov.in"},
  steps:{hi:["Aadhaar से जुड़े mobile number के साथ CSC जाएँ","e-Shram card मुफ़्त बनता है","आगे की योजनाओं में यह card काम आएगा"],en:["Go to CSC with the mobile number linked to Aadhaar","e-Shram card is made free","This card will help in future schemes"]},
@@ -833,10 +932,10 @@ var SCHEMES = [
 <script>
 "use strict";
 SCHEMES.push(
-{id:"kanya-sumangala",cat:"mahila",annual:0,
+{id:"kanya-sumangala",cat:"mahila",annual:0,oneTime:25000,
  name:{hi:"मुख्यमंत्री कन्या सुमंगला योजना (UP)",en:"Mukhyamantri Kanya Sumangala Yojana (UP)"},
  benefit:{hi:"बेटी के जन्म से पढ़ाई तक कुल ₹25,000 — 6 किस्तों में",en:"Total ₹25,000 from daughter's birth to education — in 6 instalments"},
- rules:{states:["UP"],girl:"u18",incomeMax:3},
+ rules:{states:["UP"],girlOrSelf:true,incomeMax:3},
  docs:["aadhaar","bank","income","girlbirth","residence","photo"],
  where:{hi:"mksy.up.gov.in पर online या CSC centre",en:"Online at mksy.up.gov.in or CSC centre"},
  steps:{hi:["mksy.up.gov.in पर Citizen Services में registration करें","हर stage (जन्म, टीकाकरण, class 1, 6, 9, graduation) पर अलग आवेदन होता है","पैसा माँ के bank account में आता है"],en:["Register under Citizen Services on mksy.up.gov.in","Apply separately at each stage (birth, vaccination, class 1, 6, 9, graduation)","Money comes to the mother's bank account"]},
@@ -847,9 +946,9 @@ SCHEMES.push(
  rules:{states:["UP"],occ:["student"],incomeMax:2.5},
  docs:["aadhaar","bank","income","caste","school","photo","residence"],
  where:{hi:"scholarship.up.gov.in पर online",en:"Online at scholarship.up.gov.in"},
- steps:{hi:["scholarship.up.gov.in पर registration करके form भरें","Form का print school/college में जमा करें","Aadhaar से जुड़े bank account में पैसा आता है"],en:["Register and fill the form on scholarship.up.gov.in","Submit the form printout at school/college","Money comes to the Aadhaar-linked bank account"]},
+ steps:{hi:["2026-27 के आवेदन Oct 2026 में बंद हो चुके हैं — form भरा था तो scholarship.up.gov.in पर status check करें","अगले साल form खुले तो registration करके form भरें और print school/college में जमा करें","Aadhaar से जुड़े bank account में पैसा आता है — 2026-27 का payment Dec 2026 में आने की जानकारी है"],en:["Applications for 2026-27 closed in Oct 2026 — if you filled the form, check status on scholarship.up.gov.in","When forms open next year, register, fill the form and submit the printout at school/college","Money comes to the Aadhaar-linked bank account — 2026-27 payment is expected in Dec 2026"]},
  url:"https://scholarship.up.gov.in"},
-{id:"ladli-behna",cat:"mahila",annual:0,
+{id:"ladli-behna",cat:"mahila",annual:18000,
  name:{hi:"मुख्यमंत्री लाड़ली बहना योजना (MP)",en:"Mukhyamantri Ladli Behna Yojana (MP)"},
  benefit:{hi:"हर महीने ₹1,500 सीधे महिला के bank account में",en:"₹1,500 every month directly in the woman's bank account"},
  rules:{states:["MP"],gender:"f",age:[21,60],married:true,incomeMax:2.5},
@@ -857,23 +956,23 @@ SCHEMES.push(
  where:{hi:"आँगनवाड़ी / ग्राम पंचायत / नगर पालिका या cmladlibahna.mp.gov.in",en:"Anganwadi / Panchayat / Municipality or cmladlibahna.mp.gov.in"},
  steps:{hi:["Samagra ID और Aadhaar से e-KYC कराएँ","Bank account Aadhaar से जुड़ा (DBT) होना चाहिए","आवेदन आँगनवाड़ी या पंचायत में जमा करें"],en:["Do e-KYC with Samagra ID and Aadhaar","Bank account must be Aadhaar-linked (DBT)","Submit application at Anganwadi or Panchayat"]},
  url:"https://cmladlibahna.mp.gov.in"},
-{id:"ladli-laxmi",cat:"mahila",annual:0,
+{id:"ladli-laxmi",cat:"mahila",annual:0,oneTime:143000,
  name:{hi:"लाड़ली लक्ष्मी योजना (MP)",en:"Ladli Laxmi Yojana (MP)"},
  benefit:{hi:"बेटी की पढ़ाई के लिए कुल ₹1.43 लाख तक की सहायता, किस्तों में",en:"Assistance up to ₹1.43 lakh in total for daughter's education, in instalments"},
- rules:{states:["MP"],girl:"u18",incomeMax:2.5},
+ rules:{states:["MP"],girlOrSelf:true,incomeMax:2.5},
  docs:["aadhaar","bank","girlbirth","residence","photo"],
  where:{hi:"आँगनवाड़ी या ladlilaxmi.mp.gov.in",en:"Anganwadi or ladlilaxmi.mp.gov.in"},
  steps:{hi:["बेटी के जन्म के बाद आँगनवाड़ी में registration कराएँ","पढ़ाई के हर stage पर किस्त मिलती है","परिवार नियोजन की शर्त लागू होती है — आँगनवाड़ी से पूछें"],en:["Register at Anganwadi after daughter's birth","Instalments come at each education stage","Family planning condition applies — ask at Anganwadi"]},
  url:"https://ladlilaxmi.mp.gov.in"},
-{id:"kanya-utthan",cat:"mahila",annual:0,
+{id:"kanya-utthan",cat:"mahila",annual:0,oneTime:75000,
  name:{hi:"मुख्यमंत्री कन्या उत्थान योजना (बिहार)",en:"Mukhyamantri Kanya Utthan Yojana (Bihar)"},
  benefit:{hi:"बेटी के जन्म पर सहायता, Inter पास करने पर ₹25,000 और graduation पर ₹50,000",en:"Assistance at daughter's birth, ₹25,000 on passing Inter and ₹50,000 on graduation"},
- rules:{states:["BR"],girl:"u18"},
+ rules:{states:["BR"],girlOrSelf:true},
  docs:["aadhaar","bank","girlbirth","residence","school"],
  where:{hi:"आँगनवाड़ी / school-college या medhasoft.bih.nic.in",en:"Anganwadi / school-college or medhasoft.bih.nic.in"},
  steps:{hi:["जन्म और टीकाकरण की किस्त आँगनवाड़ी से मिलती है","पढ़ाई की किस्तों के लिए school/college से आवेदन होता है","पैसा सीधे bank account में आता है"],en:["Birth and vaccination instalments come through Anganwadi","Education instalments are applied through school/college","Money comes directly to bank account"]},
  url:"https://medhasoft.bihar.gov.in"},
-{id:"samuhik-vivah",cat:"mahila",annual:0,
+{id:"samuhik-vivah",cat:"mahila",annual:0,oneTime:100000,
  name:{hi:"मुख्यमंत्री सामूहिक विवाह योजना (UP)",en:"Mukhyamantri Samuhik Vivah Yojana (UP)"},
  benefit:{hi:"बेटी के विवाह के लिए ₹1 लाख तक की सहायता (सरकारी घोषणा के अनुसार)",en:"Assistance up to ₹1 lakh for daughter's marriage (as per government announcement)"},
  rules:{states:["UP"],girl:"u18",girlBand:["11-18"],incomeMax:3},
@@ -881,31 +980,34 @@ SCHEMES.push(
  where:{hi:"ब्लॉक कार्यालय / नगर पालिका या CSC centre",en:"Block office / Municipality or CSC centre"},
  steps:{hi:["विवाह से पहले ब्लॉक/नगर पालिका में आवेदन करें","बेटी की उम्र 18 साल से ऊपर होनी चाहिए","सामूहिक विवाह समारोह में सहायता मिलती है"],en:["Apply at block/municipality before the marriage","Daughter must be above 18 years","Assistance is given in the mass marriage ceremony"]},
  url:"https://cmsvy.upsdc.gov.in"},
-{id:"widow-pension",cat:"pension",annual:12000,
- name:{hi:"विधवा पेंशन — PM विधवा पेंशन + UP निराश्रित महिला पेंशन",en:"Widow Pension — PM Vidhawa Pension + UP Nirashrit Mahila Pension"},
- benefit:{hi:"हर महीने ₹1,000 पेंशन सीधे bank account में",en:"Pension of ₹1,000 every month directly in bank account"},
- rules:{states:["UP"],gender:"f",widow:true,age:[18,100],incomeMax:2},
- docs:["aadhaar","bank","widow","income","photo","residence"],
- where:{hi:"sspy-up.gov.in पर online या CSC centre / ब्लॉक कार्यालय",en:"Online at sspy-up.gov.in or CSC centre / block office"},
- steps:{hi:["sspy-up.gov.in पर online आवेदन करें या CSC जाएँ","पति का मृत्यु प्रमाण पत्र ज़रूरी है","मंज़ूरी के बाद हर महीने पेंशन account में आएगी"],en:["Apply online at sspy-up.gov.in or visit CSC","Husband's death certificate is required","After approval, pension comes every month"]},
- url:"https://sspy-up.gov.in"},
-{id:"oldage-pension",cat:"pension",annual:12000,
- name:{hi:"वृद्धावस्था पेंशन — PM वृद्धावस्था पेंशन + UP पेंशन",en:"Old Age Pension — PM Vridhavastha Pension + UP Pension"},
- benefit:{hi:"60 साल से ऊपर के बुज़ुर्गों को हर महीने ₹1,000 पेंशन",en:"Pension of ₹1,000 every month for elders above 60 years"},
- rules:{states:["UP"],age:[60,100],incomeMax:1},
- docs:["aadhaar","bank","income","age","photo","residence"],
- where:{hi:"sspy-up.gov.in पर online या CSC centre",en:"Online at sspy-up.gov.in or CSC centre"},
- steps:{hi:["sspy-up.gov.in पर आवेदन करें या CSC centre जाएँ","उम्र का प्रमाण और आय प्रमाण पत्र लगेगा","पेंशन हर महीने bank account में आएगी"],en:["Apply at sspy-up.gov.in or visit CSC centre","Age proof and income certificate are needed","Pension comes to bank account every month"]},
- url:"https://sspy-up.gov.in"},
-{id:"divyang-pension",cat:"divyang",annual:12000,
- name:{hi:"दिव्यांग पेंशन — PM दिव्यांगजन पेंशन + UP पेंशन",en:"Divyang Pension — PM Divyangjan Pension + UP Pension"},
- benefit:{hi:"दिव्यांगजनों को हर महीने ₹1,000 पेंशन",en:"Pension of ₹1,000 every month for persons with disability"},
- rules:{states:["UP"],disability:true,incomeMax:0.6},
- docs:["aadhaar","bank","disability","income","photo"],
- where:{hi:"sspy-up.gov.in पर online या CSC centre",en:"Online at sspy-up.gov.in or CSC centre"},
- steps:{hi:["पहले UDID दिव्यांग card बनवाएँ (सरकारी अस्पताल से)","sspy-up.gov.in पर पेंशन के लिए आवेदन करें","पेंशन हर महीने account में आएगी"],en:["First get a UDID disability card (from government hospital)","Apply for pension at sspy-up.gov.in","Pension comes to account every month"]},
- url:"https://sspy-up.gov.in"},
-{id:"matru-vandana",cat:"mahila",annual:0,
+{id:"widow-pension",cat:"pension",annual:3600,
+ name:{hi:"PM विधवा पेंशन (समाजिक सहायता) — पूरे भारत के लिए",en:"PM Vidhawa Pension (Samajik Sahayata) — for all India"},
+ benefit:{hi:"केंद्र सरकार से हर महीने ₹300 पेंशन (40–79 साल, BPL परिवार); 80 साल से ऊपर ₹500/माह। राज्य सरकार ऊपर से और जोड़ती है — कुल राशि राज्य के हिसाब से अलग है",en:"Central government pension of ₹300/month (age 40–79, BPL family); ₹500/month above age 80. State government adds a top-up — total amount differs by state"},
+ rules:{gender:"f",widow:true,age:[40,100],rationOrIncome:2},
+ selfCheck:{hi:["परिवार का नाम BPL सूची में होना चाहिए — ration card/ब्लॉक कार्यालय से confirm करें","पुनर्विवाह होने पर पेंशन बंद हो जाती है","आपके राज्य की top-up राशि राज्य pension portal/ब्लॉक कार्यालय से पूछें"],en:["Family name must be in the BPL list — confirm from ration card/block office","Pension stops on remarriage","Ask your state's top-up amount from the state pension portal/block office"]},
+ docs:["aadhaar","bank","widow","ration","income","photo"],
+ where:{hi:"ब्लॉक कार्यालय / समाज कल्याण विभाग / राज्य pension portal या CSC centre",en:"Block office / Social Welfare Department / state pension portal or CSC centre"},
+ steps:{hi:["पति का मृत्यु प्रमाण पत्र, Aadhaar, ration card और bank passbook तैयार रखें","ब्लॉक/समाज कल्याण कार्यालय या राज्य pension portal पर आवेदन करें","मंज़ूरी के बाद पेंशन हर महीने bank account में आएगी"],en:["Keep husband's death certificate, Aadhaar, ration card and bank passbook ready","Apply at block/Social Welfare office or state pension portal","After approval, pension comes to bank account every month"]},
+ url:"https://www.myscheme.gov.in"},
+{id:"oldage-pension",cat:"pension",annual:2400,
+ name:{hi:"PM वृद्धावस्था पेंशन (समाजिक सहायता) — पूरे भारत के लिए",en:"PM Vridhavastha Pension (Samajik Sahayata) — for all India"},
+ benefit:{hi:"केंद्र सरकार से हर महीने ₹200 पेंशन (60–79 साल, BPL परिवार); 80 साल से ऊपर ₹500/माह। राज्य सरकार ऊपर से और जोड़ती है — कुल राशि राज्य के हिसाब से अलग है",en:"Central government pension of ₹200/month (age 60–79, BPL family); ₹500/month above age 80. State government adds a top-up — total amount differs by state"},
+ rules:{age:[60,100],rationOrIncome:2},
+ selfCheck:{hi:["परिवार का नाम BPL सूची में होना चाहिए — ration card/ब्लॉक कार्यालय से confirm करें","आपके राज्य की top-up राशि राज्य pension portal/ब्लॉक कार्यालय से पूछें"],en:["Family name must be in the BPL list — confirm from ration card/block office","Ask your state's top-up amount from the state pension portal/block office"]},
+ docs:["aadhaar","bank","ration","income","age","photo"],
+ where:{hi:"ब्लॉक कार्यालय / समाज कल्याण विभाग / राज्य pension portal या CSC centre",en:"Block office / Social Welfare Department / state pension portal or CSC centre"},
+ steps:{hi:["उम्र का प्रमाण, Aadhaar, ration card और bank passbook तैयार रखें","ब्लॉक/समाज कल्याण कार्यालय या राज्य pension portal पर आवेदन करें","मंज़ूरी के बाद पेंशन हर महीने bank account में आएगी"],en:["Keep age proof, Aadhaar, ration card and bank passbook ready","Apply at block/Social Welfare office or state pension portal","After approval, pension comes to bank account every month"]},
+ url:"https://www.myscheme.gov.in"},
+{id:"divyang-pension",cat:"divyang",annual:4500,
+ name:{hi:"PM दिव्यांगजन पेंशन (समाजिक सहायता) — पूरे भारत के लिए",en:"PM Divyangjan Pension (Samajik Sahayata) — for all India"},
+ benefit:{hi:"केंद्र सरकार से हर महीने ₹375 पेंशन (80 साल से नीचे); 80 साल से ऊपर ₹625/माह। 40% दिव्यांगता पर पात्रता मंज़ूर है — नए guidelines Jan 2027 के आस-पास आने की उम्मीद है। राज्य top-up अलग से जुड़ता है",en:"Central government pension of ₹375/month (below age 80); ₹625/month above age 80. Eligibility at 40% disability is approved — new guidelines are expected around Jan 2027. State top-up is added separately"},
+ rules:{disability:true,age:[18,100],rationOrIncome:1.5},
+ selfCheck:{hi:["दिव्यांगता 40% या ज़्यादा का प्रमाण (UDID card) चाहिए","परिवार का नाम BPL सूची में होना चाहिए — ब्लॉक कार्यालय से confirm करें","नए guidelines Jan 2027 के आस-पास अपेक्षित हैं — तब तक राज्य के मौजूदा नियम से आवेदन करें"],en:["Disability proof of 40% or more (UDID card) is needed","Family name must be in the BPL list — confirm from block office","New guidelines are expected around Jan 2027 — till then apply under your state's current rules"]},
+ docs:["aadhaar","bank","disability","ration","income","photo"],
+ where:{hi:"ब्लॉक कार्यालय / समाज कल्याण विभाग / राज्य pension portal या CSC centre",en:"Block office / Social Welfare Department / state pension portal or CSC centre"},
+ steps:{hi:["पहले UDID दिव्यांग card बनवाएँ (सरकारी अस्पताल से)","ब्लॉक/समाज कल्याण कार्यालय या राज्य pension portal पर पेंशन के लिए आवेदन करें","पेंशन हर महीने account में आएगी"],en:["First get a UDID disability card (from government hospital)","Apply for pension at block/Social Welfare office or state pension portal","Pension comes to account every month"]},
+ url:"https://www.myscheme.gov.in"},
+{id:"matru-vandana",cat:"mahila",annual:0,oneTime:5000,
  name:{hi:"PM मातृ वंदना योजना",en:"PM Matru Vandana Yojana"},
  benefit:{hi:"पहले बच्चे पर ₹5,000 की सहायता किस्तों में (दूसरी बेटी पर ₹6,000)",en:"Assistance of ₹5,000 in instalments for first child (₹6,000 for second girl child)"},
  rules:{gender:"f",pregnant:true},
@@ -913,7 +1015,7 @@ SCHEMES.push(
  where:{hi:"आँगनवाड़ी centre",en:"Anganwadi centre"},
  steps:{hi:["गर्भावस्था का registration आँगनवाड़ी में कराएँ","MCP card बनवाएँ और जाँच समय पर कराएँ","किस्तें सीधे bank account में आती हैं"],en:["Register pregnancy at the Anganwadi","Get MCP card made and do checkups on time","Instalments come directly to bank account"]},
  url:"https://pmmvy.wcd.gov.in"},
-{id:"janani",cat:"swasthya",annual:0,
+{id:"janani",cat:"swasthya",annual:0,oneTime:1400,
  name:{hi:"जननी सुरक्षा योजना",en:"Janani Suraksha Yojana"},
  benefit:{hi:"सरकारी अस्पताल में delivery पर माँ को ₹1,400 (गाँव) / ₹1,000 (शहर) तक सहायता",en:"Mother gets up to ₹1,400 (village) / ₹1,000 (city) for delivery in government hospital"},
  rules:{gender:"f",pregnant:true},
@@ -947,8 +1049,8 @@ SCHEMES.push(
  url:"https://www.jansuraksha.gov.in"},
 {id:"standup",cat:"rozgar",annual:0,
  name:{hi:"Stand-Up India",en:"Stand-Up India"},
- benefit:{hi:"SC/ST और महिला उद्यमियों को business के लिए ₹10 लाख से ₹1 करोड़ तक loan",en:"Loan from ₹10 lakh to ₹1 crore for SC/ST and women entrepreneurs"},
- rules:{age:[18,100],occ:["dukaan","karigar","berozgar","grihini"],catOrGender:true},
+ benefit:{hi:"SC/ST और महिला उद्यमियों को business के लिए ₹10 लाख से ₹1 करोड़ तक loan — योजना 31 Mar 2031 तक बढ़ाई गई है",en:"Loan from ₹10 lakh to ₹1 crore for SC/ST and women entrepreneurs — scheme extended till 31 Mar 2031"},
+ rules:{age:[18,100],occ:["dukaan","karigar","berozgar","grihini"],catOrGender:true,businessIntent:true},
  docs:["aadhaar","bank","business","caste","photo"],
  where:{hi:"Bank शाखा या standupmitra.in",en:"Bank branch or standupmitra.in"},
  steps:{hi:["Business का plan तैयार करें","Bank शाखा में Stand-Up India loan के लिए आवेदन करें","पहली बार business शुरू करने वालों के लिए है"],en:["Prepare your business plan","Apply for Stand-Up India loan at bank branch","It is for first-time entrepreneurs"]},
@@ -956,7 +1058,7 @@ SCHEMES.push(
 {id:"pmegp",cat:"rozgar",annual:0,
  name:{hi:"PMEGP — रोज़गार सृजन कार्यक्रम",en:"PMEGP — Employment Generation Programme"},
  benefit:{hi:"अपना business/unit लगाने पर 15% से 35% तक सरकारी subsidy — project ₹50 लाख (manufacturing) / ₹20 लाख (service) तक",en:"Government subsidy of 15% to 35% for your own business/unit — project up to ₹50 lakh (manufacturing) / ₹20 lakh (service)"},
- rules:{age:[18,100],occ:["berozgar","dukaan","karigar","grihini","vidhwa","divyang"]},
+ rules:{age:[18,100],occ:["berozgar","dukaan","karigar","grihini","vidhwa","divyang"],businessIntent:true},
  docs:["aadhaar","bank","business","school","caste","photo"],
  where:{hi:"kviconline.gov.in पर online या ज़िला उद्योग केंद्र",en:"Online at kviconline.gov.in or District Industries Centre"},
  steps:{hi:["kviconline.gov.in पर online आवेदन करें","Project report के साथ bank loan मंज़ूर होता है","Subsidy सीधे loan account में समायोजित होती है"],en:["Apply online at kviconline.gov.in","Bank loan is approved with project report","Subsidy is adjusted directly in loan account"]},
@@ -964,12 +1066,12 @@ SCHEMES.push(
 {id:"suryaghar",cat:"awas",annual:0,
  name:{hi:"PM सूर्य घर मुफ़्त बिजली योजना",en:"PM Surya Ghar Muft Bijli Yojana"},
  benefit:{hi:"छत पर solar panel — हर महीने 300 unit तक मुफ़्त बिजली, ₹78,000 तक subsidy",en:"Rooftop solar panel — up to 300 units free electricity monthly, subsidy up to ₹78,000"},
- rules:{house:true},
+ rules:{house:true,age:[18,100]},
  docs:["aadhaar","bank","electricity","house"],
  where:{hi:"pmsuryaghar.gov.in पर online",en:"Online at pmsuryaghar.gov.in"},
- steps:{hi:["pmsuryaghar.gov.in पर बिजली bill से registration करें","अपनी छत पर पंजीकृत vendor से solar लगवाएँ","Subsidy: 1kW पर ₹30,000, 2kW पर ₹60,000, 3kW या ज़्यादा पर ₹78,000 — सीधे bank account में आती है"],en:["Register with electricity bill on pmsuryaghar.gov.in","Get solar installed by a registered vendor","Subsidy: ₹30,000 for 1kW, ₹60,000 for 2kW, ₹78,000 for 3kW or more — comes directly to bank account"]},
+ steps:{hi:["pmsuryaghar.gov.in पर बिजली bill से registration करें","अपनी छत पर पंजीकृत vendor से solar लगवाएँ","Subsidy: 1kW पर ₹30,000, 2kW पर ₹60,000, 3kW या ज़्यादा पर ₹78,000 — सीधे bank account में आती है","आवेदन अधूरा छोड़ा है तो Dec 2026 में archive हो सकता है — portal पर पूरा करें; installation 31 Mar 2027 तक कराना है"],en:["Register with electricity bill on pmsuryaghar.gov.in","Get solar installed by a registered vendor","Subsidy: ₹30,000 for 1kW, ₹60,000 for 2kW, ₹78,000 for 3kW or more — comes directly to bank account","If your application is incomplete it may be archived in Dec 2026 — complete it on the portal; installation must be done by 31 Mar 2027"]},
  url:"https://pmsuryaghar.gov.in"},
-{id:"nal-se-jal",cat:"awas",annual:0,
+{id:"nal-se-jal",cat:"awas",annual:0,sabkeLiye:true,
  name:{hi:"हर घर नल से जल (जल जीवन मिशन)",en:"Har Ghar Nal Se Jal (Jal Jeevan Mission)"},
  benefit:{hi:"गाँव के हर घर में नल से पीने का पानी",en:"Tap drinking water in every village home"},
  rules:{area:"gaon"},
@@ -1008,13 +1110,13 @@ SCHEMES.push(
  where:{hi:"CSC centre या maandhan.in",en:"CSC centre or maandhan.in"},
  steps:{hi:["महीने की आय ₹15,000 से कम हो और PF/ESI न कटता हो तो CSC जाएँ","हर महीने छोटी रकम कटेगी, उतनी ही सरकार जोड़ेगी","60 साल के बाद ₹3,000 महीना पेंशन मिलेगी"],en:["If monthly income is below ₹15,000 and no PF/ESI is deducted, go to CSC","Small amount debits monthly, government adds the same","After 60 you get ₹3,000/month pension"]},
  url:"https://maandhan.in"},
-{id:"ladki-bahin",cat:"mahila",annual:0,
+{id:"ladki-bahin",cat:"mahila",annual:18000,
  name:{hi:"मुख्यमंत्री माझी लाडकी बहिण योजना (महाराष्ट्र)",en:"Mukhyamantri Majhi Ladki Bahin Yojana (Maharashtra)"},
  benefit:{hi:"महाराष्ट्र की महिलाओं को हर महीने ₹1,500 सीधे bank account में",en:"Women of Maharashtra get ₹1,500 every month directly in bank account"},
  rules:{states:["MH"],gender:"f",age:[21,65],incomeMax:2.5},
  docs:["aadhaar","bank","income","residence","photo","ration"],
  where:{hi:"ladakibahin.maharashtra.gov.in पर status check करें",en:"Check status at ladakibahin.maharashtra.gov.in"},
- steps:{hi:["नए आवेदन अभी बंद हैं — portal पर अपना status और e-KYC check करें","Bank account Aadhaar से जुड़ा (DBT) होना चाहिए","e-KYC अधूरा है तो CSC/आँगनवाड़ी से पूरा कराएँ"],en:["New applications are closed now — check your status and e-KYC on the portal","Bank account must be Aadhaar-linked (DBT)","If e-KYC is incomplete, complete it at CSC/Anganwadi"]},
+ steps:{hi:["नए आवेदन बंद हैं — portal पर अपना status check करें","Bank account Aadhaar से जुड़ा (DBT) होना चाहिए","e-KYC की खिड़की बंद हो चुकी है — जिनका e-KYC छूटा, उनकी payment रुकी है; नई खिड़की की घोषणा portal पर देखें"],en:["New applications are closed — check your status on the portal","Bank account must be Aadhaar-linked (DBT)","The e-KYC window has closed — payments are stopped for those who missed e-KYC; watch the portal for a fresh window announcement"]},
  url:"https://ladakibahin.maharashtra.gov.in"},
 {id:"maiya-samman",cat:"mahila",annual:30000,
  name:{hi:"मुख्यमंत्री मइया सम्मान योजना (झारखंड)",en:"Mukhyamantri Maiya Samman Yojana (Jharkhand)"},
@@ -1026,11 +1128,11 @@ SCHEMES.push(
  url:"https://mmmsy.jharkhand.gov.in"},
 {id:"pm-internship",cat:"rozgar",annual:0,
  name:{hi:"PM Internship Scheme",en:"PM Internship Scheme"},
- benefit:{hi:"बड़ी कंपनियों में 12 महीने की internship — हर महीने ₹5,000 और शुरुआत में ₹6,000",en:"12-month internship in big companies — ₹5,000/month and ₹6,000 at joining"},
+ benefit:{hi:"बड़ी कंपनियों में 6 या 9 महीने की internship — हर महीने ₹9,000 stipend",en:"6 or 9 month internship in big companies — ₹9,000/month stipend"},
  rules:{occ:["berozgar"],age:[18,25],incomeMax:8},
  docs:["aadhaar","bank","school","photo","mobile"],
  where:{hi:"pminternship.mca.gov.in पर online",en:"Online at pminternship.mca.gov.in"},
- steps:{hi:["उम्र 21–24 साल हो, पढ़ाई पूरी हो और नौकरी न हो तो portal पर registration करें","अपनी पसंद की internship चुनकर apply करें","चयन होने पर कंपनी में training के साथ हर महीने ₹5,000 मिलेंगे"],en:["If age is 21–24, studies complete and no job, register on the portal","Choose internships of your choice and apply","On selection, training in company with ₹5,000/month"]},
+ steps:{hi:["उम्र 18–25 साल हो, पढ़ाई पूरी हो और नौकरी न हो तो portal पर registration करें","अपनी पसंद की internship चुनकर apply करें","चयन होने पर कंपनी में training के साथ हर महीने ₹9,000 stipend मिलेगा"],en:["If age is 18–25, studies complete and no job, register on the portal","Choose internships of your choice and apply","On selection, training in company with ₹9,000/month stipend"]},
  url:"https://pminternship.mca.gov.in"},
 {id:"pragati",cat:"student",annual:50000,
  name:{hi:"AICTE प्रगति scholarship (लड़कियों के लिए)",en:"AICTE Pragati Scholarship (for girls)"},
@@ -1088,7 +1190,7 @@ SCHEMES.push(
  where:{hi:"adip.disabilityaffairs.gov.in (ARJUN portal) या camp",en:"adip.disabilityaffairs.gov.in (ARJUN portal) or camp"},
  steps:{hi:["दिव्यांगता 40% या ज़्यादा होनी चाहिए, UDID card बनवाएँ","ARJUN portal पर online आवेदन करें या camp में जाएँ","आय के हिसाब से उपकरण मुफ़्त या आधी कीमत पर मिलता है"],en:["Disability must be 40% or more; get UDID card made","Apply online on ARJUN portal or go to a camp","Device is free or at half price as per income"]},
  url:"https://adip.disabilityaffairs.gov.in"},
-{id:"jan-aushadhi",cat:"swasthya",annual:0,
+{id:"jan-aushadhi",cat:"swasthya",annual:0,sabkeLiye:true,
  name:{hi:"PM जन औषधि केंद्र — सस्ती दवाई",en:"PM Jan Aushadhi Kendra — Cheap Medicines"},
  benefit:{hi:"Generic दवाइयाँ branded से 50–90% तक सस्ती; sanitary pad सिर्फ़ ₹1 में",en:"Generic medicines 50–90% cheaper than branded; sanitary pad for just ₹1"},
  rules:{age:[0,100]},
@@ -1129,6 +1231,7 @@ SCHEMES.push(
  where:{hi:"Grama One / Bangalore One / Karnataka One centre या Seva Sindhu portal",en:"Grama One / Bangalore One / Karnataka One centre or Seva Sindhu portal"},
  steps:{hi:["Ration card में आपका नाम घर की मुखिया के रूप में होना चाहिए","नज़दीकी Grama One/Bangalore One centre पर आवेदन करें","पैसा Aadhaar-linked account में आता है"],en:["Your name must be the head of family on the ration card","Apply at nearest Grama One/Bangalore One centre","Money comes to Aadhaar-linked account"]},
  mistake:{hi:"आप या पति income-tax/GST भरते हैं तो पात्र नहीं हैं। Ration card में मुखिया का नाम सही कराना सबसे ज़रूरी है।",en:"If you or husband pay income-tax/GST, not eligible. Correcting head name on ration card is most important."},
+ status:{hi:"कुछ महीनों की payment में देरी की शिकायतें हैं — पैसा न आए तो Grama One centre / Seva Sindhu पर status check करें, घबराएँ नहीं (Dec 2026)।",en:"There are complaints of payment delay for some months — if money does not come, check status at Grama One centre / Seva Sindhu, do not panic (Dec 2026)."},
  url:"https://web.umang.gov.in/landing/scheme/detail/gls.html"},
 {id:"mawan-dhian-pb",cat:"mahila",annual:12000,route:"online",type:"cash",
  name:{hi:"माँवाँ-धियाँ सतकार योजना (पंजाब)",en:"Mawan Dhian Satkar Yojana (Punjab)"},
@@ -1147,18 +1250,19 @@ SCHEMES.push(
  rules:{states:["OD"],gender:"f",age:[21,60],rationOrIncome:2.5,noTaxGovt:true},
  docs:["aadhaar","bank","mobile","ration"],
  where:{hi:"subhadra.odisha.gov.in या आँगनवाड़ी / ब्लॉक / Mo Seva / CSC centre",en:"subhadra.odisha.gov.in or Anganwadi / block / Mo Seva / CSC centre"},
- steps:{hi:["Bank account सिर्फ़ आपके अपने नाम का और Aadhaar से जुड़ा होना चाहिए","e-KYC और घोषणा (declaration) ज़रूर पूरा करें","आवेदन online या आँगनवाड़ी/ब्लॉक कार्यालय में करें"],en:["Bank account must be single-holder in your name and Aadhaar-linked","Complete e-KYC and declaration","Apply online or at Anganwadi/block office"]},
+ steps:{hi:["Bank account सिर्फ़ आपके अपने नाम का और Aadhaar से जुड़ा होना चाहिए","e-KYC और घोषणा (declaration) ज़रूर पूरा करें","नए आवेदन की खिड़की निकल चुकी है — अगली खिड़की खुले तो online या आँगनवाड़ी/ब्लॉक कार्यालय में आवेदन करें"],en:["Bank account must be single-holder in your name and Aadhaar-linked","Complete e-KYC and declaration","The fresh application window has passed — when the next window opens, apply online or at Anganwadi/block office"]},
  mistake:{hi:"₹1,500/माह या ज़्यादा पेंशन/छात्रवृत्ति, सरकारी नौकरी/पेंशन, income-tax, बड़ी ज़मीन या चार-पहिया वाहन होने पर पात्र नहीं हैं।",en:"Not eligible if pension/scholarship ₹1,500/month or more, government job/pension, income-tax, large land or four-wheeler."},
+ status:{hi:"नए आवेदन की ताज़ा खिड़की निकल चुकी है — अगली घोषणा subhadra.odisha.gov.in पर देखें (Dec 2026)।",en:"The latest fresh-application window has passed — watch subhadra.odisha.gov.in for the next announcement (Dec 2026)."},
  url:"https://subhadra.odisha.gov.in"},
 {id:"magalir-tn",cat:"mahila",annual:12000,route:"online",type:"cash",
  name:{hi:"मगलिर उरिमै थोगै (तमिलनाडु)",en:"Magalir Urimai Thogai (Tamil Nadu)"},
- benefit:{hi:"लगभग हर महीने ₹1,000 — ration card पर घर की मुखिया एक महिला को (official portal पर confirm करें)",en:"About ₹1,000 every month — to one woman head per ration card (confirm on official portal)"},
+ benefit:{hi:"हर महीने ₹1,000 — ration card पर घर की मुखिया एक महिला को",en:"₹1,000 every month — to one woman head per ration card"},
  rules:{states:["TN"],gender:"f",age:[21,100],ration:["aay","phh"],rationHead:true,incomeMax:2.5,noTaxGovt:true},
  docs:["ration","aadhaar","bank","income","residence"],
  where:{hi:"kmut.tn.gov.in पर status देखें; आवेदन की ताज़ा जानकारी ration दुकान/तालुक कार्यालय से लें",en:"Check status on kmut.tn.gov.in; take latest application information from ration shop/taluk office"},
  steps:{hi:["Ration card में आपका नाम मुखिया के रूप में होना चाहिए","kmut.tn.gov.in पर Aadhaar से status check करें","नए आवेदन की घोषणा हो तो ration दुकान से जानकारी लें"],en:["Your name must be head on ration card","Check status with Aadhaar on kmut.tn.gov.in","If new applications are announced, ask at ration shop"]},
  mistake:{hi:"परिवार की आय, ज़मीन और बिजली खपत की सीमा है; income-tax/सरकारी नौकरी/चार-पहिया वाहन होने पर पात्र नहीं हैं।",en:"Family income, land and electricity limits apply; not eligible with income-tax/government job/four-wheeler."},
- status:{hi:"₹2,500 की बात घोषणा है — अभी लगभग ₹1,000 ही मिल रहा है, portal पर confirm करें (Dec 2026)।",en:"₹2,500 is an announcement — currently about ₹1,000 is given, confirm on portal (Dec 2026)."},
+ status:{hi:"हर महीने ₹1,000 ही मिल रहा है — ₹2,500 शुरू नहीं हुआ है, वह घोषणा है (Dec 2026)।",en:"Only ₹1,000/month is being given — ₹2,500 has not started, it is an announcement (Dec 2026)."},
  url:"https://kmut.tn.gov.in"},
 {id:"mahtari-cg",cat:"mahila",annual:12000,route:"online",type:"cash",
  name:{hi:"महतारी वंदन योजना (छत्तीसगढ़)",en:"Mahtari Vandan Yojana (Chhattisgarh)"},
@@ -1167,8 +1271,9 @@ SCHEMES.push(
  selfCheck:{hi:["विधवा/तलाकशुदा/परित्यक्ता महिलाएँ भी पात्र हैं — अपनी स्थिति के कागज़ तैयार रखें","परिवार में income-tax/सरकारी नौकरी की शर्त portal पर confirm करें"],en:["Widowed/divorced/abandoned women are also eligible — keep papers of your status ready","Confirm income-tax/government job condition on portal"]},
  docs:["aadhaar","bank","ration","photo","residence"],
  where:{hi:"mahtarivandan.cgstate.gov.in या आँगनवाड़ी/पंचायत",en:"mahtarivandan.cgstate.gov.in or Anganwadi/Panchayat"},
- steps:{hi:["Portal पर पंजीकरण और e-KYC पूरा करें","Bank account Aadhaar से जुड़ा रखें","किस्त न आए तो portal पर status देखें"],en:["Complete registration and e-KYC on portal","Keep bank account Aadhaar-linked","If instalment does not come, check status on portal"]},
+ steps:{hi:["नए registration बंद हैं — portal पर अपना status और e-KYC check करें","Bank account Aadhaar से जुड़ा रखें","किस्त न आए तो portal पर status देखें"],en:["New registration is closed — check your status and e-KYC on the portal","Keep bank account Aadhaar-linked","If instalment does not come, check status on portal"]},
  mistake:{hi:"e-KYC अधूरा रहने से किस्त रुक जाती है।",en:"Instalment stops if e-KYC is incomplete."},
+ status:{hi:"नए registration अभी बंद हैं — सिर्फ़ status/e-KYC check करें; नई खिड़की की घोषणा portal पर देखें (Dec 2026)।",en:"New registration is closed now — only check status/e-KYC; watch the portal for a fresh window announcement (Dec 2026)."},
  url:"https://mahtarivandan.cgstate.gov.in"},
 {id:"shakti-ka",cat:"mahila",annual:0,route:"camp",type:"seva",
  name:{hi:"शक्ति मुफ़्त बस यात्रा (कर्नाटक)",en:"Shakti Free Bus Travel (Karnataka)"},
@@ -1189,10 +1294,11 @@ SCHEMES.push(
  where:{hi:"ग्राम पंचायत / ज़िला कार्यालय (Orunodoi 3.0 के लिए नया आवेदन)",en:"Gram Panchayat / district office (fresh application for Orunodoi 3.0)"},
  steps:{hi:["पंचायत/ज़िला कार्यालय में प्राथमिकता सूची में नाम check करें","नामित महिला के नाम bank account Aadhaar से जुड़ा रखें","चयन के बाद पैसा हर महीने आता है"],en:["Check name in priority list at Panchayat/district office","Keep nominated woman's bank account Aadhaar-linked","After selection money comes every month"]},
  mistake:{hi:"यह सबको मिलने वाली योजना नहीं है — चयन सूची में नाम होना ज़रूरी है।",en:"This is not for everyone — name must be in selection list."},
+ status:{hi:"₹1,250/माह नियमित मिल रहा है — किस्त न आए तो ग्राम पंचायत/ज़िला कार्यालय से पूछें (Dec 2026)।",en:"₹1,250/month is being given regularly — if instalment does not come, ask at Panchayat/district office (Dec 2026)."},
  url:"https://it.assam.gov.in/scheme-page/assam-orunodoi-scheme"},
 {id:"maa-rj",cat:"swasthya",annual:0,route:"online",type:"insurance",cover:2500000,household:true,
  name:{hi:"मुख्यमंत्री आयुष्मान आरोग्य योजना — MAA (राजस्थान)",en:"Mukhyamantri Ayushman Arogya — MAA (Rajasthan)"},
- benefit:{hi:"लगभग ₹25 लाख/परिवार/साल तक cashless इलाज + लगभग ₹10 लाख दुर्घटना cover (official portal पर confirm करें)",en:"About ₹25 lakh/family/year cashless treatment + about ₹10 lakh accident cover (confirm on official portal)"},
+ benefit:{hi:"लगभग ₹25 लाख/परिवार/साल तक cashless इलाज + लगभग ₹10 लाख दुर्घटना cover। NFSA/SECC/छोटे किसान परिवारों के लिए मुफ़्त; बाकी परिवार लगभग ₹850 सालाना देकर ले सकते हैं (official portal पर confirm करें)",en:"About ₹25 lakh/family/year cashless treatment + about ₹10 lakh accident cover. Free for NFSA/SECC/small farmer families; other families can take it by paying about ₹850 a year (confirm on official portal)"},
  rules:{states:["RJ"]},
  selfCheck:{hi:["NFSA/SECC/छोटे किसान परिवारों के लिए मुफ़्त; बाकी परिवारों के लिए लगभग ₹850/साल — अपनी श्रेणी portal पर check करें","सरकारी कर्मचारी/पेंशनर इसके लिए पात्र नहीं हैं (उनकी अलग योजना है)"],en:["Free for NFSA/SECC/small farmer families; about ₹850/year for others — check your category on portal","Government employees/pensioners are not eligible (separate scheme for them)"]},
  docs:["janaadhaar","aadhaar","ration","mobile"],
@@ -1211,7 +1317,7 @@ SCHEMES.push(
  mistake:{hi:"पुरानी YSR Rythu Bharosa की राशि अब नहीं है। PM-KISAN के ₹6,000 इसी ₹20,000 में शामिल हैं। बटाईदार किसान CCRC card से शामिल हो सकते हैं — कृषि कार्यालय से confirm करें।",en:"Old YSR Rythu Bharosa amount is no longer there. PM-KISAN ₹6,000 is included in this ₹20,000. Tenant farmers may be included with CCRC card — confirm from agriculture office."},
  status:{hi:"किस्तों की ताज़ा जानकारी official portal पर confirm करें (Dec 2026)।",en:"Confirm latest instalment information on official portal (Dec 2026)."},
  url:"https://annadathasukhibhava.ap.gov.in"},
-{id:"rythu-bharosa-ts",cat:"kisan",annual:0,route:"daftar",type:"cash",
+{id:"rythu-bharosa-ts",cat:"kisan",annual:0,perAcre:12000,route:"daftar",type:"cash",
  name:{hi:"रैयतु भरोसा (तेलंगाना)",en:"Rythu Bharosa (Telangana)"},
  benefit:{hi:"लगभग ₹12,000/एकड़/साल (लगभग ₹6,000 प्रति season) — official portal पर confirm करें",en:"About ₹12,000/acre/year (about ₹6,000 per season) — confirm on official portal"},
  rules:{states:["TS"],occ:["kisan"],land:"own"},
@@ -1220,7 +1326,7 @@ SCHEMES.push(
  where:{hi:"rythubharosa.telangana.gov.in या कृषि अधिकारी/Rythu Vedika",en:"rythubharosa.telangana.gov.in or agriculture officer/Rythu Vedika"},
  steps:{hi:["ज़मीन का record सही है तो नया आवेदन नहीं चाहिए","Record में गलती हो तो कृषि अधिकारी से सुधार कराएँ","Portal पर भुगतान status देखें"],en:["If land record is correct, no fresh application needed","If record has mistake, get it corrected by agriculture officer","Check payment status on portal"]},
  mistake:{hi:"गैर-खेती/real-estate/industrial ज़मीन पर सहायता नहीं मिलती।",en:"Assistance is not given on non-cultivable/real-estate/industrial land."},
- status:{hi:"Season की किस्त की ताज़ा जानकारी official portal पर confirm करें (Dec 2026)।",en:"Confirm latest season instalment on official portal (Dec 2026)."},
+ status:{hi:"Yasangi (रबी) season की किस्त 8 Dec 2026 तक pending थी — ताज़ा जानकारी official portal पर confirm करें।",en:"Yasangi (rabi) season instalment was pending as of 8 Dec 2026 — confirm latest information on official portal."},
  url:"https://rythubharosa.telangana.gov.in"},
 {id:"kanyashree-wb",cat:"bal",annual:1000,route:"college",type:"cash",household:true,
  name:{hi:"कन्याश्री प्रकल्प (पश्चिम बंगाल)",en:"Kanyashree Prakalpa (West Bengal)"},
@@ -1252,7 +1358,7 @@ SCHEMES.push(
  mistake:{hi:"किसी website पर tablet के लिए पैसे न दें — वितरण सिर्फ़ संस्थान से होता है।",en:"Do not pay money on any website for tablet — distribution is only through institution."},
  status:{hi:"वितरण चरणों में चल रहा है — अपने संस्थान से ताज़ा जानकारी लें (Dec 2026)।",en:"Distribution is going on in phases — take latest information from your institution (Dec 2026)."},
  url:"https://digishakti.up.gov.in"},
-{id:"kalyana-ts",cat:"mahila",annual:0,route:"online",type:"cash",
+{id:"kalyana-ts",cat:"mahila",annual:0,oneTime:100116,route:"online",type:"cash",
  name:{hi:"कल्याण लक्ष्मी / शादी मुबारक (तेलंगाना)",en:"Kalyana Lakshmi / Shaadi Mubarak (Telangana)"},
  benefit:{hi:"बेटी की शादी पर लगभग ₹1,00,116 एकमुश्त सहायता (दिव्यांग दुल्हन को लगभग ₹1,25,145) — official portal पर confirm करें",en:"About ₹1,00,116 one-time assistance on daughter's marriage (about ₹1,25,145 for bride with disability) — confirm on official portal"},
  rules:{states:["TS"],gender:"f",age:[18,40],incomeMax:2},
@@ -1274,7 +1380,7 @@ SCHEMES.push(
  mistake:{hi:"आय ₹1.20 लाख/साल से ज़्यादा होने पर पात्र नहीं हैं।",en:"Not eligible if income exceeds ₹1.20 lakh/year."},
  status:{hi:"राशि श्रेणी के हिसाब से है — official portal पर confirm करें (Dec 2026)।",en:"Amount is by category — confirm on official portal (Dec 2026)."},
  url:"https://sjmsnew.rajasthan.gov.in/palanhaar/"},
-{id:"lado-rj",cat:"bal",annual:0,route:"anganwadi",type:"cash",household:true,
+{id:"lado-rj",cat:"bal",annual:0,oneTime:150000,route:"anganwadi",type:"cash",household:true,
  name:{hi:"लाडो प्रोत्साहन योजना (राजस्थान)",en:"Lado Protsahan Yojana (Rajasthan)"},
  benefit:{hi:"बेटी के जन्म से पढ़ाई तक कुल लगभग ₹1.50 लाख किस्तों में (official portal पर confirm करें)",en:"Total about ₹1.50 lakh in instalments from daughter's birth to studies (confirm on official portal)"},
  rules:{states:["RJ"],girl:"any",girlBand:["0-1"]},
@@ -1285,7 +1391,7 @@ SCHEMES.push(
  mistake:{hi:"घर पर delivery होने पर योजना का लाभ नहीं मिलता।",en:"Benefit is not given if delivery is at home."},
  status:{hi:"किस्तों की सही राशि official portal/आँगनवाड़ी से confirm करें (Dec 2026)।",en:"Confirm correct instalment amounts from official portal/Anganwadi (Dec 2026)."},
  url:"https://www.myscheme.gov.in"},
-{id:"vahli-dikri-gj",cat:"bal",annual:0,route:"anganwadi",type:"cash",household:true,
+{id:"vahli-dikri-gj",cat:"bal",annual:0,oneTime:110000,route:"anganwadi",type:"cash",household:true,
  name:{hi:"वहाली दीकरी योजना (गुजरात)",en:"Vahli Dikri Yojana (Gujarat)"},
  benefit:{hi:"बेटी को कुल लगभग ₹1,10,000 — Class 1 में ₹4,000, Class 9 में ₹6,000, 18 साल पर ₹1,00,000 (official portal पर confirm करें)",en:"Daughter gets total about ₹1,10,000 — ₹4,000 in Class 1, ₹6,000 in Class 9, ₹1,00,000 at 18 (confirm on official portal)"},
  rules:{states:["GJ"],girl:"any",girlBand:["0-1"],incomeMax:2},
@@ -1349,7 +1455,7 @@ SCHEMES.push(
  mistake:{hi:"बिना मंज़ूरी drip लगवाने पर subsidy नहीं मिलती।",en:"Installing drip without approval does not get subsidy."},
  status:{hi:"दर और आवेदन portal राज्य के हिसाब से है — ज़िला अधिकारी से confirm करें (Dec 2026)।",en:"Rate and application portal vary by state — confirm from district officer (Dec 2026)."},
  url:"https://www.myscheme.gov.in"},
-{id:"pmcares-children",cat:"bal",annual:0,route:"daftar",type:"cash",
+{id:"pmcares-children",cat:"bal",annual:0,oneTime:1000000,route:"daftar",type:"cash",
  name:{hi:"PM CARES for Children",en:"PM CARES for Children"},
  benefit:{hi:"COVID से माता-पिता खो चुके बच्चे को 18 साल पर ₹10 लाख तक corpus, 18–23 stipend, ₹5 लाख Ayushman cover और पढ़ाई में सहायता",en:"Child who lost parents to COVID gets corpus up to ₹10 lakh at 18, stipend 18–23, ₹5 lakh Ayushman cover and study assistance"},
  rules:{covidOrphan:true},
@@ -1370,6 +1476,279 @@ SCHEMES.push(
  mistake:{hi:"Form भरकर छोड़ देने से नहीं होता — college verification सबसे ज़रूरी है।",en:"Just filling form is not enough — college verification is most important."},
  status:{hi:"इस साल की deadline NSP/UGC notice पर confirm करें (Dec 2026)।",en:"Confirm this year's deadline on NSP/UGC notice (Dec 2026)."},
  url:"https://scholarships.gov.in"}
+);
+
+/* ---- Round 4 (Dec 2026 research): 18 aur schemes. Tier A = official rakam;
+   Tier B = "lagbhag" rakam + official portal par confirm karne ki chetaavni.
+   AAY/ONORC/POSHAN seva hain — anaaj/khana do baar nahi gina jata. ---- */
+SCHEMES.push(
+{id:"aay",cat:"swasthya",annual:0,route:"ration",type:"seva",household:true,
+ name:{hi:"अंत्योदय अन्न योजना (AAY राशन)",en:"Antyodaya Anna Yojana (AAY Ration)"},
+ benefit:{hi:"अंत्योदय परिवार को हर महीने 35 किलो अनाज मुफ़्त (Dec 2028 तक) — यह वही मुफ़्त राशन है, अलग से अतिरिक्त अनाज नहीं मिलता",en:"Antyodaya family gets 35 kg grain free every month (till Dec 2028) — this is the same free ration, not extra grain separately"},
+ rules:{ration:["aay"]},
+ docs:["ration","aadhaar"],
+ where:{hi:"सरकारी राशन की दुकान (कोटेदार); card बनवाने के लिए राज्य खाद्य विभाग",en:"Government ration shop; state food department for making the card"},
+ steps:{hi:["Ration card और Aadhaar लेकर राशन दुकान जाएँ, अँगूठा लगाकर (e-POS) 35 किलो अनाज लें","Card में परिवार के सभी सदस्यों के नाम और Aadhaar जुड़े रखें","AAY card न हो और परिवार सबसे गरीब श्रेणी में हो तो खाद्य विभाग/ब्लॉक कार्यालय में नाम के लिए आवेदन करें"],en:["Take ration card and Aadhaar to the ration shop, take 35 kg grain via thumbprint (e-POS)","Keep all family members' names and Aadhaar linked in the card","If you have no AAY card and family is in the poorest category, apply for inclusion at food department/block office"]},
+ mistake:{hi:"AAY परिवारों का चुनाव राज्य करता है — सिर्फ़ आवेदन करने से AAY card नहीं बन जाता। PHH के 5 किलो/व्यक्ति के ऊपर यह 35 किलो अलग से नहीं जुड़ता।",en:"States select AAY families — just applying does not make an AAY card. This 35 kg does not add over PHH 5 kg/person."},
+ status:{hi:"PM गरीब कल्याण अन्न योजना में Dec 2028 तक अनाज मुफ़्त है (Dec 2026)।",en:"Grain is free till Dec 2028 under PM Garib Kalyan Anna Yojana (Dec 2026)."},
+ url:"https://nfsa.gov.in"},
+{id:"onorc",cat:"swasthya",annual:0,route:"ration",type:"seva",household:true,
+ name:{hi:"वन नेशन वन राशन कार्ड (ONORC)",en:"One Nation One Ration Card (ONORC)"},
+ benefit:{hi:"काम के लिए दूसरे शहर/राज्य में हों तो वहीं की राशन दुकान से अपना हिस्सा ले सकते हैं — PHH में 5 किलो/व्यक्ति, AAY में 35 किलो/परिवार; घर पर परिवार का बाकी हिस्सा भी मिलता रहेगा",en:"If you are in another city/state for work, take your share from the ration shop there — 5 kg/person in PHH, 35 kg/family in AAY; family at home keeps getting the rest"},
+ rules:{ration:["aay","phh"],migrant:true},
+ selfCheck:{hi:["Ration card में आपका Aadhaar जुड़ा (seeded) होना चाहिए — घर की दुकान पर पहले confirm कर लें","यह सुविधा सिर्फ़ NFSA (PHH/AAY) card पर है, राज्य के अलग card पर नहीं"],en:["Your Aadhaar must be seeded in the ration card — confirm first at your home shop","This facility is only on NFSA (PHH/AAY) card, not on separate state cards"]},
+ docs:["ration","aadhaar"],
+ where:{hi:"देश की किसी भी e-POS वाली सरकारी राशन दुकान पर",en:"At any e-POS government ration shop in India"},
+ steps:{hi:["घर की राशन दुकान पर Aadhaar seeding confirm करें","दूसरे शहर की राशन दुकान पर ration card number और अँगूठा लगाकर अपना हिस्सा लें","Mera Ration app से नज़दीकी दुकान और लेन-देन देख सकते हैं"],en:["Confirm Aadhaar seeding at your home ration shop","At the ration shop in the other city, take your share with ration card number and thumbprint","See nearby shops and transactions on the Mera Ration app"]},
+ mistake:{hi:"यह नया अनाज नहीं है — वही हक़ दूसरी जगह लेने की सुविधा है, इसलिए कुल अनाज बढ़ता नहीं है।",en:"This is not new grain — it is the facility to take the same entitlement elsewhere, so total grain does not increase."},
+ url:"https://www.myscheme.gov.in"},
+{id:"pm-poshan",cat:"bal",annual:0,route:"college",type:"seva",household:true,
+ name:{hi:"PM पोषण (स्कूल में मुफ़्त खाना)",en:"PM POSHAN (Free School Meal)"},
+ benefit:{hi:"सरकारी/aided school में Balvatika से Class 8 तक के बच्चे को हर school-दिन मुफ़्त गरम खाना",en:"Child in government/aided school, Balvatika to Class 8, gets a free hot meal every school day"},
+ rules:{poshan:true},
+ docs:["school"],
+ where:{hi:"बच्चे का सरकारी/aided school — अलग आवेदन नहीं, admission से ही मिलता है",en:"Child's government/aided school — no separate application, comes with admission"},
+ steps:{hi:["बच्चे का admission सरकारी/aided school में कराएँ","खाना school में ही बनता और मिलता है, कोई fees नहीं है","खाना न मिले या खराब मिले तो school प्रमुख/ब्लॉक शिक्षा अधिकारी से शिकायत करें"],en:["Get the child admitted in a government/aided school","Meal is cooked and served in school itself, no fees","If meal is not given or is bad, complain to school head/block education officer"]},
+ mistake:{hi:"Private school के बच्चों को यह खाना नहीं मिलता।",en:"Children in private schools do not get this meal."},
+ status:{hi:"योजना चल रही है — अवधि की ताज़ा जानकारी school/शिक्षा विभाग से confirm करें (Dec 2026)।",en:"Scheme is running — confirm latest period information from school/education department (Dec 2026)."},
+ url:"https://www.myscheme.gov.in"},
+{id:"bihar-vridhjan",cat:"pension",annual:13200,monthly:1100,route:"online",type:"cash",
+ name:{hi:"मुख्यमंत्री वृद्धजन पेंशन (बिहार)",en:"Mukhyamantri Vridhjan Pension (Bihar)"},
+ benefit:{hi:"60 साल से ऊपर के बुज़ुर्गों को लगभग ₹1,100/माह पेंशन — official portal पर confirm करें",en:"Elders above 60 get pension of about ₹1,100/month — confirm on official portal"},
+ rules:{states:["BR"],age:[60,100]},
+ selfCheck:{hi:["Aadhaar और voter ID (EPIC) दोनों ज़रूरी बताए गए हैं, bank account DBT के लिए तैयार रखें","राशि और शर्तें Bihar के official pension portal पर confirm करें"],en:["Both Aadhaar and voter ID (EPIC) are stated as required; keep bank account ready for DBT","Confirm amount and conditions on Bihar's official pension portal"]},
+ docs:["aadhaar","voter","bank","age","photo"],
+ where:{hi:"Bihar social security pension portal / ब्लॉक कार्यालय — portal का सही पता राज्य की official website पर देखें",en:"Bihar social security pension portal / block office — see correct portal address on state official website"},
+ steps:{hi:["Aadhaar, voter ID और bank passbook तैयार रखें","Portal या ब्लॉक कार्यालय से आवेदन करें","मंज़ूरी के बाद पेंशन हर महीने bank account में आती है"],en:["Keep Aadhaar, voter ID and bank passbook ready","Apply on portal or at block office","After approval, pension comes to bank account every month"]},
+ mistake:{hi:"उम्र का प्रमाण कमज़ोर हो तो आवेदन रुकता है — Aadhaar में जन्म तारीख़ सही कराएँ।",en:"Weak age proof stalls application — correct date of birth in Aadhaar."},
+ status:{hi:"राशि की ताज़ा जानकारी official portal पर confirm करें (Dec 2026)।",en:"Confirm latest amount on official portal (Dec 2026)."},
+ url:"https://www.myscheme.gov.in"},
+{id:"delhi-pink-bus",cat:"mahila",annual:0,route:"camp",type:"seva",
+ name:{hi:"पिंक सहेली मुफ़्त बस यात्रा (दिल्ली)",en:"Pink Saheli Free Bus Travel (Delhi)"},
+ benefit:{hi:"Delhi की महिला/transgender निवासियों को DTC + cluster bus (AC/non-AC) में मुफ़्त यात्रा — Pink Saheli smart card tap करना ज़रूरी है",en:"Delhi-resident women/transgender persons travel free in DTC + cluster buses (AC/non-AC) — tapping Pink Saheli smart card is required"},
+ rules:{states:["DL"],genderIn:["f","o"]},
+ selfCheck:{hi:["Delhi के पते वाला Aadhaar/voter ID चाहिए — card centre पर शर्तें confirm करें"],en:["Aadhaar/voter ID with Delhi address is needed — confirm conditions at the card centre"]},
+ docs:["aadhaar","voter","photo"],
+ where:{hi:"Pink Saheli card वितरण केंद्र (DTC की जानकारी देखें)",en:"Pink Saheli card distribution centres (see DTC information)"},
+ steps:{hi:["Delhi पते वाले ID और photo के साथ card केंद्र जाएँ","Pink Saheli smart card बनवाएँ","Bus में चढ़कर card tap करें — किराया नहीं लगेगा"],en:["Go to the card centre with Delhi-address ID and photo","Get the Pink Saheli smart card made","Tap the card on boarding the bus — no fare will be charged"]},
+ mistake:{hi:"काग़ज़ वाला pink ticket अब नहीं चलता — बिना smart card मुफ़्त यात्रा नहीं मिलेगी। दूसरे राज्य की महिलाओं को यह सुविधा नहीं है।",en:"Paper pink ticket no longer works — no free travel without smart card. Women from other states do not get this facility."},
+ status:{hi:"Dec 2026 तक smart card अनिवार्य हो चुका है — केंद्रों की सूची DTC से confirm करें।",en:"Smart card has become mandatory by Dec 2026 — confirm centre list from DTC."},
+ url:"https://dtc.delhi.gov.in"},
+{id:"mh-niradhar",cat:"pension",annual:18000,monthly:1500,route:"daftar",type:"cash",
+ name:{hi:"संजय गांधी निराधार अनुदान (महाराष्ट्र)",en:"Sanjay Gandhi Niradhar Anudan (Maharashtra)"},
+ benefit:{hi:"लगभग ₹1,500/माह सहायता (दिव्यांगजनों को लगभग ₹2,500/माह) — official portal पर confirm करें",en:"Assistance of about ₹1,500/month (about ₹2,500/month for persons with disability) — confirm on official portal"},
+ rules:{states:["MH"],age:[18,64],niradhar:true,incomeMax:1},
+ selfCheck:{hi:["परिवार की आय लगभग ₹21,000/साल तक (दिव्यांगता में लगभग ₹50,000 तक) या BPL होना चाहिए — तहसील से confirm करें","विधवा/दिव्यांग/तलाकशुदा-परित्यक्ता/अनाथ/गंभीर बीमारी जैसी श्रेणी का प्रमाण लगेगा"],en:["Family income should be about up to ₹21,000/year (about ₹50,000 in disability) or BPL — confirm from tehsil","Proof of category like widow/disability/divorced-abandoned/orphan/serious illness will be needed"]},
+ docs:["aadhaar","income","bank","residence","photo"],
+ where:{hi:"Aaple Sarkar portal / तहसील का संजय गांधी विभाग",en:"Aaple Sarkar portal / Sanjay Gandhi section at tehsil"},
+ steps:{hi:["श्रेणी का प्रमाण (विधवा/दिव्यांग प्रमाण पत्र आदि) और आय प्रमाण तैयार रखें","Aaple Sarkar या तहसील में आवेदन करें","हर साल life certificate/e-KYC कराना पड़ता है"],en:["Keep category proof (widow/disability certificate etc.) and income proof ready","Apply on Aaple Sarkar or at tehsil","Life certificate/e-KYC is needed every year"]},
+ mistake:{hi:"65 साल के बाद यह नहीं, Shravanbal पेंशन की श्रेणी आती है — तहसील से सही योजना confirm करें।",en:"After 65 it is not this but the Shravanbal pension category — confirm the right scheme from tehsil."},
+ status:{hi:"राशि की ताज़ा जानकारी official portal पर confirm करें (Dec 2026)।",en:"Confirm latest amount on official portal (Dec 2026)."},
+ url:"https://www.myscheme.gov.in"},
+{id:"pm-vidyalaxmi",cat:"student",annual:0,route:"online",type:"loan",
+ loan:{max:1000000,def:300000,rate:10,label:{hi:"पूरी fees तक loan; ₹10 लाख तक loan पर 3% ब्याज छूट (आय ₹8 लाख तक)",en:"loan up to full fees; 3% interest subvention on loan up to ₹10 lakh (income up to ₹8 lakh)"}},
+ name:{hi:"PM विद्यालक्ष्मी Education Loan",en:"PM Vidyalaxmi Education Loan"},
+ benefit:{hi:"Quality college (QHEI) में admission पर बिना guarantee/collateral education loan, पूरी fees तक; परिवार की आय ₹8 लाख तक हो तो ₹10 लाख तक के loan पर पढ़ाई के दौरान 3% ब्याज छूट",en:"On admission to a quality college (QHEI), collateral/guarantor-free education loan up to full fees; if family income is up to ₹8 lakh, 3% interest subvention during studies on loan up to ₹10 lakh"},
+ rules:{occ:["student"],levelIn:["college","technical"]},
+ selfCheck:{hi:["आपका college QHEI सूची में होना चाहिए — सूची हर साल बदलती है, portal पर check करें","ब्याज छूट के लिए दूसरी scholarship/छूट साथ में नहीं चलती"],en:["Your college must be in the QHEI list — list changes every year, check on portal","For interest subvention, another scholarship/subvention does not run together"]},
+ docs:["aadhaar","bank","income","school","photo"],
+ where:{hi:"PM Vidyalaxmi portal पर online आवेदन, फिर bank",en:"Online application on PM Vidyalaxmi portal, then bank"},
+ steps:{hi:["College में admission का प्रमाण और आय प्रमाण पत्र तैयार रखें","Portal पर loan के लिए आवेदन करें — bank वहीं से जुड़ता है","Loan मंज़ूर होने पर fees bank से college को जाती है"],en:["Keep college admission proof and income certificate ready","Apply for loan on the portal — bank connects from there","On loan approval, fees go from bank to college"]},
+ mistake:{hi:"यह loan है, मुफ़्त पैसा नहीं — पढ़ाई के बाद किस्तों में चुकाना पड़ेगा।",en:"This is a loan, not free money — it has to be repaid in instalments after studies."},
+ status:{hi:"QHEI college सूची और शर्तें portal पर confirm करें (Dec 2026)।",en:"Confirm QHEI college list and conditions on portal (Dec 2026)."},
+ url:"https://www.myscheme.gov.in"},
+{id:"bihar-bscc",cat:"student",annual:0,route:"online",type:"loan",
+ loan:{max:400000,def:200000,rate:4,label:{hi:"₹4 लाख तक loan",en:"loan up to ₹4 lakh"}},
+ name:{hi:"बिहार Student Credit Card",en:"Bihar Student Credit Card"},
+ benefit:{hi:"Bihar के students को लगभग ₹4 लाख तक education loan, बिना collateral — ब्याज दर official portal पर confirm करें",en:"Bihar students get education loan of about up to ₹4 lakh, without collateral — confirm interest rate on official portal"},
+ rules:{states:["BR"],occ:["student"],levelIn:["college","technical"],age:[18,30]},
+ selfCheck:{hi:["ब्याज दर पर अलग-अलग जानकारी है — 0% ब्याज का दावा official notification से confirm नहीं है, portal/DRCC से सही दर पूछकर ही आगे बढ़ें","Class 12 pass, मान्यता प्राप्त course में admission और उम्र सीमा की शर्त है; management quota शामिल नहीं बताया गया है"],en:["Interest rate information conflicts — 0% interest claim is not confirmed by official notification; ask correct rate from portal/DRCC before proceeding","Class 12 pass, admission in recognised course and age limit apply; management quota is stated as excluded"]},
+ docs:["aadhaar","bank","residence","school","photo"],
+ where:{hi:"7 Nishchay युवा portal पर online + ज़िला DRCC में verification — portal पता official website पर confirm करें",en:"Online on 7 Nishchay Yuva portal + verification at district DRCC — confirm portal address on official website"},
+ steps:{hi:["Portal पर आवेदन करके DRCC verification के लिए documents ले जाएँ","माता-पिता के Aadhaar/PAN और admission का प्रमाण साथ रखें","मंज़ूरी के बाद loan की राशि course के हिसाब से मिलती है"],en:["Apply on portal and take documents for DRCC verification","Keep parents' Aadhaar/PAN and admission proof ready","After approval, loan amount is given as per course"]},
+ mistake:{hi:"यह loan है — ब्याज समेत चुकाना होगा। किसी के कहने पर 0% मानकर sign न करें, पहले लिखित दर लें।",en:"This is a loan — repayable with interest. Do not sign assuming 0% on someone's word; take the rate in writing first."},
+ status:{hi:"ब्याज दर और अवधि की ताज़ा जानकारी official portal पर confirm करें (Dec 2026)।",en:"Confirm latest interest rate and period on official portal (Dec 2026)."},
+ url:"https://www.myscheme.gov.in"},
+{id:"up-yuva-udyami",cat:"rozgar",annual:0,route:"online",type:"loan",helpline:"155343",
+ loan:{max:500000,def:300000,rate:0,label:{hi:"Phase 1: ₹5 लाख तक, 4 साल ब्याज-मुक्त",en:"Phase 1: up to ₹5 lakh, interest-free for 4 years"}},
+ name:{hi:"मुख्यमंत्री युवा उद्यमी विकास अभियान (UP)",en:"Mukhyamantri Yuva Udyami Vikas Abhiyan (UP)"},
+ benefit:{hi:"Phase 1 में ₹5 लाख तक loan, 4 साल तक 100% ब्याज subsidy (ब्याज-मुक्त); Phase 2 में ₹10–20 लाख तक loan, 50% ब्याज subsidy",en:"Phase 1 loan up to ₹5 lakh with 100% interest subsidy for 4 years (interest-free); Phase 2 loan ₹10–20 lakh with 50% interest subsidy"},
+ rules:{states:["UP"],age:[21,40],occ:["berozgar","dukaan","karigar","grihini","other"],businessIntent:true},
+ selfCheck:{hi:["UP के स्थायी निवासी, उम्र 21–40 और कम से कम Class 8 pass होना चाहिए","सरकारी skill training वालों को प्राथमिकता बताई गई है"],en:["Must be permanent resident of UP, age 21–40 and at least Class 8 pass","Priority is stated for government skill training holders"]},
+ docs:["aadhaar","residence","school","business","bank","photo"],
+ where:{hi:"diupmsme.upsdc.gov.in पर online या ज़िला उद्योग केंद्र",en:"Online at diupmsme.upsdc.gov.in or District Industries Centre"},
+ steps:{hi:["Business का छोटा-सा project report तैयार करें","Portal पर आवेदन करें, bank loan मंज़ूर करता है","ब्याज subsidy सरकारी प्रक्रिया से account में समायोजित होती है"],en:["Prepare a small project report of the business","Apply on portal; bank approves the loan","Interest subsidy is adjusted in account through government process"]},
+ mistake:{hi:"यह loan है, मुफ़्त पैसा नहीं — मूल राशि किस्तों में चुकानी होगी, सिर्फ़ ब्याज में छूट है।",en:"This is a loan, not free money — principal is repayable in instalments, only interest is subsidised."},
+ url:"https://www.diupmsme.upsdc.gov.in"},
+{id:"csss",cat:"student",annual:12000,route:"online",type:"cash",
+ name:{hi:"केंद्रीय क्षेत्र छात्रवृत्ति (CSSS)",en:"Central Sector Scholarship (CSSS)"},
+ benefit:{hi:"Graduation में ₹12,000/साल, PG और professional course के 4th/5th साल में ₹20,000/साल scholarship",en:"Scholarship of ₹12,000/year in graduation, ₹20,000/year in PG and 4th/5th year of professional course"},
+ rules:{occ:["student"],levelIn:["college","technical"],incomeMax:4.5},
+ selfCheck:{hi:["Class 12 में अपने board के 80th percentile से ऊपर अंक चाहिए — सिर्फ़ 80% marks काफी नहीं हो सकते","दूसरी scholarship साथ में नहीं चलती; NSP पर इस साल की तारीख़ check करें"],en:["Marks above 80th percentile of your board in Class 12 are needed — just 80% marks may not be enough","Another scholarship does not run together; check this year's date on NSP"]},
+ docs:["aadhaar","bank","income","school","photo"],
+ where:{hi:"National Scholarship Portal — scholarships.gov.in",en:"National Scholarship Portal — scholarships.gov.in"},
+ steps:{hi:["NSP पर registration (OTR) करके Central Sector Scholarship के लिए आवेदन करें","College से verification कराएँ","हर साल renewal करना पड़ता है"],en:["Register (OTR) on NSP and apply for Central Sector Scholarship","Get verification done by college","Renewal is needed every year"]},
+ mistake:{hi:"Form भरकर छोड़ देने से नहीं होता — college verification सबसे ज़रूरी कदम है।",en:"Just filling the form is not enough — college verification is the most important step."},
+ status:{hi:"आवेदन की तारीख़ हर साल बदलती है — NSP पर ताज़ा तारीख़ देखें (Dec 2026)।",en:"Application date changes every year — see latest date on NSP (Dec 2026)."},
+ url:"https://scholarships.gov.in"},
+{id:"sbm-ihhl",cat:"awas",annual:0,route:"panchayat",type:"subsidy",household:true,
+ name:{hi:"स्वच्छ भारत शौचालय प्रोत्साहन (गाँव)",en:"Swachh Bharat Toilet Incentive (Village)"},
+ benefit:{hi:"गाँव में घर का शौचालय बनाने पर ₹12,000 तक प्रोत्साहन राशि DBT से",en:"Incentive of up to ₹12,000 by DBT for building a household toilet in the village"},
+ rules:{area:"gaon",noToilet:true},
+ selfCheck:{hi:["प्राथमिकता BPL, SC/ST, दिव्यांग, भूमिहीन मज़दूर, छोटे/सीमांत किसान और महिला-मुखिया परिवारों को है — ग्राम सभा/ब्लॉक सूची में नाम confirm करें","अपने राज्य में इस समय उपलब्धता पंचायत से confirm करें"],en:["Priority is for BPL, SC/ST, disabled, landless labourer, small/marginal farmer and women-headed households — confirm name in Gram Sabha/block list","Confirm current availability in your state from Panchayat"]},
+ docs:["aadhaar","bank","ration","photo","house"],
+ where:{hi:"ग्राम पंचायत / ब्लॉक कार्यालय",en:"Gram Panchayat / block office"},
+ steps:{hi:["पंचायत में नाम सूची में दर्ज कराएँ","मंज़ूरी के बाद शौचालय बनवाएँ, जाँच होती है","प्रोत्साहन राशि DBT से bank account में आती है"],en:["Get name recorded in the list at Panchayat","Build toilet after approval; verification happens","Incentive amount comes to bank account by DBT"]},
+ mistake:{hi:"शहर के घरों के लिए यह राशि नहीं है — शहर की व्यवस्था अलग है।",en:"This amount is not for city houses — the urban arrangement is different."},
+ status:{hi:"राज्य के हिसाब से उपलब्धता बदलती है — पंचायत से confirm करें (Dec 2026)।",en:"Availability varies by state — confirm from Panchayat (Dec 2026)."},
+ url:"https://www.myscheme.gov.in"},
+{id:"day-nrlm",cat:"mahila",annual:0,route:"panchayat",type:"subsidy",
+ name:{hi:"DAY-NRLM महिला स्वयं सहायता समूह (SHG)",en:"DAY-NRLM Women Self-Help Group (SHG)"},
+ benefit:{hi:"महिला स्वयं सहायता समूह को ₹20,000–₹30,000 revolving fund और ₹2.50 लाख तक community investment fund — पैसा समूह का होता है, व्यक्तिगत नकद नहीं",en:"Women self-help group gets ₹20,000–₹30,000 revolving fund and up to ₹2.50 lakh community investment fund — money belongs to the group, not individual cash"},
+ rules:{gender:"f",area:"gaon",shg:true,statesNot:["DL","Chandigarh"]},
+ selfCheck:{hi:["समूह के नियम (नियमित बैठक, बचत, हिसाब) पूरे करने पर ही fund मिलता है — समूह 3/6 महीने पुराना होना चाहिए"],en:["Fund comes only on following group norms (regular meetings, savings, accounts) — group should be 3/6 months old"]},
+ docs:["aadhaar","bank","photo"],
+ where:{hi:"गाँव का महिला समूह / ग्राम संगठन या राज्य आजीविका मिशन कार्यालय",en:"Village women group / village organisation or State Rural Livelihood Mission office"},
+ steps:{hi:["गाँव के महिला समूह से जुड़ें या नया समूह बनाने की जानकारी लें","नियमित बचत और बैठक का record रखें","समूह के खाते में fund आता है, सदस्यों को समूह से loan मिलता है"],en:["Join the village women group or take information on forming a new group","Keep record of regular savings and meetings","Fund comes to group account; members get loans from the group"]},
+ mistake:{hi:"इसे व्यक्तिगत मुफ़्त पैसा न समझें — यह समूह का fund है और loan चुकाना पड़ता है।",en:"Do not treat this as individual free money — it is group fund and loans are repayable."},
+ url:"https://www.myscheme.gov.in"},
+{id:"mp-sambal",cat:"rozgar",annual:0,route:"online",type:"insurance",cover:400000,
+ name:{hi:"मुख्यमंत्री जन कल्याण संबल योजना (MP)",en:"Mukhyamantri Jan Kalyan Sambal Yojana (MP)"},
+ benefit:{hi:"लगभग: दुर्घटना मृत्यु पर ₹4 लाख, स्वाभाविक मृत्यु पर ₹2 लाख, अंतिम संस्कार के लिए ₹5,000 सहायता — official portal पर confirm करें",en:"About: ₹4 lakh on accidental death, ₹2 lakh on natural death, ₹5,000 for funeral — confirm on official portal"},
+ rules:{states:["MP"],age:[18,60],occ:["mazdoor","karigar","dukaan","machli","other"]},
+ selfCheck:{hi:["Samagra ID, Aadhaar e-KYC और bank account ज़रूरी बताए गए हैं","Income-tax देने वाले, सरकारी कर्मचारी और PF/ESI वाले पात्र नहीं बताए गए हैं; ज़मीन की सीमा भी है — portal पर confirm करें"],en:["Samagra ID, Aadhaar e-KYC and bank account are stated as required","Income-tax payers, government employees and PF/ESI members are stated as not eligible; land limit also applies — confirm on portal"]},
+ docs:["samagra","aadhaar","bank","photo"],
+ where:{hi:"Sambal portal / MPOnline / CSC centre — portal पता official website पर confirm करें",en:"Sambal portal / MPOnline / CSC centre — confirm portal address on official website"},
+ steps:{hi:["पहले पंजीकरण कराएँ — घटना से पहले पंजीकरण ही सबसे ज़रूरी है","Samagra और Aadhaar की जानकारी सही रखें","घटना होने पर मृत्यु/दिव्यांग प्रमाण के साथ claim करें"],en:["Register first — registration before the event is most important","Keep Samagra and Aadhaar details correct","On an event, claim with death/disability certificate"]},
+ mistake:{hi:"बिना पंजीकरण के घटना के बाद सहायता नहीं मिलती — आज ही पंजीकरण check करें।",en:"Without registration, assistance is not given after an event — check registration today."},
+ status:{hi:"राशि और शर्तें official portal पर confirm करें (Dec 2026)।",en:"Confirm amount and conditions on official portal (Dec 2026)."},
+ url:"https://www.myscheme.gov.in"},
+{id:"gj-ganga-swarupa",cat:"pension",annual:15000,monthly:1250,route:"online",type:"cash",
+ name:{hi:"गंगा स्वरूपा आर्थिक सहाय (गुजरात)",en:"Ganga Swarupa Aarthik Sahay (Gujarat)"},
+ benefit:{hi:"विधवा महिलाओं को लगभग ₹1,250/माह सहायता — official portal पर confirm करें",en:"Widowed women get assistance of about ₹1,250/month — confirm on official portal"},
+ rules:{states:["GJ"],gender:"f",widow:true,age:[18,100],incomeMax:1.5},
+ selfCheck:{hi:["परिवार की आय गाँव में लगभग ₹1.20 लाख और शहर में लगभग ₹1.50 लाख सालाना तक बताई गई है","पुनर्विवाह पर सहायता बंद हो जाती है"],en:["Family income is stated as about up to ₹1.20 lakh/year in village and ₹1.50 lakh in city","Assistance stops on remarriage"]},
+ docs:["aadhaar","widow","income","bank","residence","photo"],
+ where:{hi:"Digital Gujarat portal / Mamlatdar कार्यालय / e-Gram centre",en:"Digital Gujarat portal / Mamlatdar office / e-Gram centre"},
+ steps:{hi:["पति का मृत्यु प्रमाण पत्र और आय प्रमाण पत्र तैयार रखें","Digital Gujarat या Mamlatdar कार्यालय में आवेदन करें","मंज़ूरी के बाद राशि bank/post office account में आती है"],en:["Keep husband's death certificate and income certificate ready","Apply on Digital Gujarat or at Mamlatdar office","After approval, amount comes to bank/post office account"]},
+ mistake:{hi:"पति का मृत्यु प्रमाण पत्र न हो तो आवेदन आगे नहीं बढ़ता — पहले नगर पालिका/पंचायत से बनवाएँ।",en:"Without husband's death certificate application does not move — get it made first from municipality/Panchayat."},
+ status:{hi:"राशि की ताज़ा जानकारी official portal पर confirm करें (Dec 2026)।",en:"Confirm latest amount on official portal (Dec 2026)."},
+ url:"https://www.myscheme.gov.in"},
+{id:"mh-karjmafi-2026",cat:"kisan",annual:0,route:"bank",type:"subsidy",
+ name:{hi:"महाराष्ट्र फसल ऋण माफ़ी 2026",en:"Maharashtra Crop Loan Waiver 2026"},
+ benefit:{hi:"फसल loan माफ़ी लगभग ₹2 लाख तक और समय पर चुकाने वालों को लगभग ₹50,000 प्रोत्साहन — सूची में नाम bank/ग्राम पंचायत में check करें, यह guarantee नहीं है",en:"Crop loan waiver of about up to ₹2 lakh and about ₹50,000 incentive for regular repayers — check your name in the list at bank/Gram Panchayat, this is not a guarantee"},
+ rules:{states:["MH"],occ:["kisan"],landAny:true},
+ selfCheck:{hi:["Loan की अवधि और बकाया की शर्तें बदली हैं — अपने loan की स्थिति bank से लिखित में confirm करें","AgriStack/Aadhaar authentication करना पड़ सकता है; माफ़ी लेने पर Namo Shetkari की राशि एक साल रुकने की बात भी confirm करें"],en:["Loan period and overdue conditions have changed — confirm your loan status in writing from the bank","AgriStack/Aadhaar authentication may be needed; also confirm the point about Namo Shetkari amount pausing for a year on taking waiver"]},
+ docs:["aadhaar","bank","land"],
+ where:{hi:"अपना bank / ग्राम पंचायत / सहकारी समिति — सूची वहीं check होती है",en:"Your bank / Gram Panchayat / cooperative society — list is checked there"},
+ steps:{hi:["Bank या पंचायत में लाभार्थी सूची में अपना नाम check करें","नाम हो तो Aadhaar authentication पूरा करें","नाम न हो तो bank से कारण और शिकायत का रास्ता लिखित में लें"],en:["Check your name in the beneficiary list at bank or Panchayat","If name is there, complete Aadhaar authentication","If name is not there, take the reason and complaint route in writing from the bank"]},
+ mistake:{hi:"इसके लिए कोई form भरकर माफ़ी पक्की नहीं होती — सूची में नाम और authentication ही असली कदम है। किसी को पैसे न दें।",en:"Filling a form does not guarantee waiver — name in list and authentication are the real steps. Do not pay anyone."},
+ status:{hi:"सूचियाँ Dec 2026 में आ रही हैं और नियम बदले हैं — bank से ताज़ा जानकारी confirm करें।",en:"Lists are coming in Dec 2026 and rules have changed — confirm latest information from bank."},
+ url:"https://www.myscheme.gov.in"},
+{id:"mission-vatsalya",cat:"bal",annual:48000,route:"daftar",type:"cash",household:true,helpline:"1098",
+ name:{hi:"मिशन वात्सल्य प्रायोजन (बच्चों के लिए)",en:"Mission Vatsalya Sponsorship (for Children)"},
+ benefit:{hi:"माता-पिता खो चुके / ज़रूरतमंद बच्चे को ₹4,000/माह sponsorship (18 साल तक) — ज़िला समिति की मंज़ूरी से मिलता है, माँगने पर अपने-आप नहीं",en:"Child who lost parents / in need gets ₹4,000/month sponsorship (up to 18 years) — given by district committee approval, not automatically on asking"},
+ rules:{orphan:true,incomeMax:1},
+ selfCheck:{hi:["बच्चा अनाथ, एकल/विधवा माता-पिता के साथ, या माता-पिता गंभीर बीमार/जेल में जैसी श्रेणी में हो — ज़िला बाल संरक्षण इकाई से confirm करें","आय सीमा और जाँच की शर्तें लागू होती हैं"],en:["Child should be in a category like orphan, with single/widowed parent, or parent seriously ill/in jail — confirm from District Child Protection Unit","Income limit and verification conditions apply"]},
+ docs:["aadhaar","bank","income","school","birthcert","photo"],
+ where:{hi:"ज़िला बाल संरक्षण इकाई (DCPU) / आँगनवाड़ी; Child Helpline 1098",en:"District Child Protection Unit (DCPU) / Anganwadi; Child Helpline 1098"},
+ steps:{hi:["बच्चे के कागज़ लेकर ज़िला बाल संरक्षण इकाई जाएँ","समिति जाँच करके मंज़ूरी देती है","मंज़ूरी के बाद ₹4,000/माह बच्चे की देखभाल के लिए आता है"],en:["Take child's papers to District Child Protection Unit","Committee verifies and approves","After approval, ₹4,000/month comes for the child's care"]},
+ mistake:{hi:"किसी दलाल को पैसे न दें — आवेदन सरकारी कार्यालय से मुफ़्त होता है।",en:"Do not pay any middleman — application is free from government office."},
+ url:"https://wcd.gov.in"},
+{id:"nps-traders",cat:"pension",annual:0,route:"csc",type:"insurance",
+ name:{hi:"व्यापारी पेंशन — NPS-Traders",en:"Vyapari Pension — NPS-Traders"},
+ benefit:{hi:"60 साल के बाद ₹3,000/माह पेंशन; अभी उम्र के हिसाब से ₹55–₹200/माह जमा करें, उतना ही सरकार देगी; पति/पत्नी को आधी पेंशन",en:"Pension of ₹3,000/month after age 60; deposit ₹55–₹200/month now as per age, government matches it; spouse gets half pension"},
+ rules:{occ:["dukaan"],age:[18,40]},
+ selfCheck:{hi:["सालाना turnover ₹1.50 करोड़ तक हो और आप income-tax देने वाले न हों","PF/ESI, सरकारी NPS या PM श्रम योगी मानधन में हों तो यह नहीं मिलेगा"],en:["Annual turnover should be up to ₹1.50 crore and you should not be an income-tax payer","If you are in PF/ESI, government NPS or PM Shram Yogi Maandhan, this will not be given"]},
+ docs:["aadhaar","bank"],
+ where:{hi:"CSC centre या maandhan.in",en:"CSC centre or maandhan.in"},
+ steps:{hi:["CSC पर Aadhaar और bank account से registration करें","हर महीने छोटी रकम account से कटेगी, उतनी ही सरकार जोड़ेगी","60 साल के बाद ₹3,000 महीना पेंशन मिलेगी"],en:["Register at CSC with Aadhaar and bank account","Small amount debits monthly, government adds the same","After 60 you get ₹3,000/month pension"]},
+ mistake:{hi:"यह PFRDA के NPS से अलग योजना है — CSC पर 'व्यापारी मानधन' कहकर ही registration कराएँ।",en:"This is different from PFRDA NPS — register at CSC asking for 'Vyapari Maandhan' specifically."},
+ url:"https://maandhan.in"},
+{id:"bihar-kanya-vivah",cat:"mahila",annual:0,oneTime:5000,route:"daftar",type:"cash",
+ name:{hi:"मुख्यमंत्री कन्या विवाह योजना (बिहार)",en:"Mukhyamantri Kanya Vivah Yojana (Bihar)"},
+ benefit:{hi:"बेटी के पंजीकृत विवाह पर लगभग ₹5,000 एकमुश्त सहायता — official portal पर confirm करें",en:"One-time assistance of about ₹5,000 on daughter's registered marriage — confirm on official portal"},
+ rules:{states:["BR"],kanyaVivah:true,incomeMax:1},
+ selfCheck:{hi:["दुल्हन 18+ और दूल्हा 21+ हो, परिवार BPL हो या आय लगभग ₹60,000 सालाना तक हो","विवाह का पंजीकरण (registration) ज़रूरी बताया गया है"],en:["Bride 18+ and groom 21+, family BPL or income about up to ₹60,000/year","Marriage registration is stated as required"]},
+ docs:["aadhaar","bank","income","age","marriage","photo"],
+ where:{hi:"ब्लॉक RTPS / कल्याण कार्यालय",en:"Block RTPS / welfare office"},
+ steps:{hi:["विवाह का पंजीकरण कराएँ और प्रमाण पत्र लें","ब्लॉक कार्यालय में आय/BPL प्रमाण के साथ आवेदन करें","मंज़ूरी के बाद राशि DBT से आती है"],en:["Register the marriage and take the certificate","Apply at block office with income/BPL proof","After approval, amount comes by DBT"]},
+ mistake:{hi:"बिना विवाह पंजीकरण के सहायता नहीं मिलती — पहले registration कराएँ।",en:"Assistance is not given without marriage registration — register first."},
+ status:{hi:"राशि की ताज़ा जानकारी official portal/ब्लॉक कार्यालय से confirm करें (Dec 2026)।",en:"Confirm latest amount from official portal/block office (Dec 2026)."},
+ url:"https://www.myscheme.gov.in"}
+);
+
+
+/* ---- Correctness round (Dec 2026): UP pension top-up cards (kul rakam, kendra
+   hissa isime shamil — total me pension group ki sabse badi ek hi gini jati hai)
+   + Namo Shetkari (MH), Rythu Bima (TS), Swasthya Sathi (WB) Tier-B honesty. ---- */
+SCHEMES.push(
+{id:"up-widow-pension",cat:"pension",annual:12000,route:"online",type:"cash",
+ name:{hi:"UP निराश्रित महिला पेंशन (केंद्र + UP मिलाकर)",en:"UP Nirashrit Mahila Pension (centre + UP together)"},
+ benefit:{hi:"UP में विधवा महिलाओं को कुल ₹1,000/माह पेंशन (केंद्र के ₹300 समेत) — 40 साल से कम उम्र पर भी UP पेंशन मिल सकती है",en:"Widowed women in UP get total pension of ₹1,000/month (including centre's ₹300) — UP pension can be given even below age 40"},
+ rules:{states:["UP"],gender:"f",widow:true,age:[18,100],incomeMax:2},
+ selfCheck:{hi:["आय सीमा गाँव/शहर के हिसाब से अलग बताई गई है — sspy-up.gov.in पर confirm करें","पुनर्विवाह पर पेंशन बंद हो जाती है"],en:["Income limit is stated differently for village/city — confirm on sspy-up.gov.in","Pension stops on remarriage"]},
+ docs:["aadhaar","bank","widow","income","photo","residence"],
+ where:{hi:"sspy-up.gov.in पर online या CSC centre / ब्लॉक कार्यालय",en:"Online at sspy-up.gov.in or CSC centre / block office"},
+ steps:{hi:["sspy-up.gov.in पर online आवेदन करें या CSC जाएँ","पति का मृत्यु प्रमाण पत्र ज़रूरी है","मंज़ूरी के बाद हर महीने ₹1,000 पेंशन account में आएगी"],en:["Apply online at sspy-up.gov.in or visit CSC","Husband's death certificate is required","After approval, pension of ₹1,000/month comes to account"]},
+ mistake:{hi:"पति का मृत्यु प्रमाण पत्र न हो तो आवेदन आगे नहीं बढ़ता — पहले नगर पालिका/पंचायत से बनवाएँ।",en:"Without husband's death certificate application does not move — get it made first from municipality/Panchayat."},
+ status:{hi:"अभी ₹1,000/माह मिल रहा है; ₹1,500 की बात घोषणा है (Dec 2026)।",en:"Currently ₹1,000/month is given; ₹1,500 is an announcement (Dec 2026)."},
+ url:"https://sspy-up.gov.in"},
+{id:"up-oldage-pension",cat:"pension",annual:12000,route:"online",type:"cash",
+ name:{hi:"UP वृद्धावस्था पेंशन (केंद्र + UP मिलाकर)",en:"UP Old Age Pension (centre + UP together)"},
+ benefit:{hi:"UP में 60 साल से ऊपर के बुज़ुर्गों को कुल ₹1,000/माह पेंशन (केंद्र के ₹200 समेत)",en:"Elders above 60 in UP get total pension of ₹1,000/month (including centre's ₹200)"},
+ rules:{states:["UP"],age:[60,100],incomeMax:1},
+ selfCheck:{hi:["आय सीमा गाँव/शहर के हिसाब से अलग बताई गई है — sspy-up.gov.in पर confirm करें"],en:["Income limit is stated differently for village/city — confirm on sspy-up.gov.in"]},
+ docs:["aadhaar","bank","income","age","photo","residence"],
+ where:{hi:"sspy-up.gov.in पर online या CSC centre",en:"Online at sspy-up.gov.in or CSC centre"},
+ steps:{hi:["sspy-up.gov.in पर आवेदन करें या CSC centre जाएँ","उम्र का प्रमाण और आय प्रमाण पत्र लगेगा","पेंशन हर महीने bank account में आएगी"],en:["Apply at sspy-up.gov.in or visit CSC centre","Age proof and income certificate are needed","Pension comes to bank account every month"]},
+ mistake:{hi:"उम्र का प्रमाण कमज़ोर हो तो आवेदन रुकता है — Aadhaar में जन्म तारीख़ सही कराएँ।",en:"Weak age proof stalls application — correct date of birth in Aadhaar."},
+ status:{hi:"अभी ₹1,000/माह मिल रहा है; ₹1,500 की बात घोषणा है (Dec 2026)।",en:"Currently ₹1,000/month is given; ₹1,500 is an announcement (Dec 2026)."},
+ url:"https://sspy-up.gov.in"},
+{id:"up-divyang-pension",cat:"divyang",annual:12000,route:"online",type:"cash",
+ name:{hi:"UP दिव्यांग पेंशन (केंद्र + UP मिलाकर)",en:"UP Divyang Pension (centre + UP together)"},
+ benefit:{hi:"UP में दिव्यांगजनों को कुल ₹1,000/माह पेंशन (केंद्र के हिस्से समेत)",en:"Persons with disability in UP get total pension of ₹1,000/month (including centre's share)"},
+ rules:{states:["UP"],disability:true,age:[18,100],incomeMax:0.6},
+ selfCheck:{hi:["दिव्यांगता 40% या ज़्यादा का प्रमाण (UDID card) चाहिए","आय सीमा sspy-up.gov.in पर confirm करें"],en:["Disability proof of 40% or more (UDID card) is needed","Confirm income limit on sspy-up.gov.in"]},
+ docs:["aadhaar","bank","disability","income","photo"],
+ where:{hi:"sspy-up.gov.in पर online या CSC centre",en:"Online at sspy-up.gov.in or CSC centre"},
+ steps:{hi:["पहले UDID दिव्यांग card बनवाएँ (सरकारी अस्पताल से)","sspy-up.gov.in पर पेंशन के लिए आवेदन करें","पेंशन हर महीने account में आएगी"],en:["First get a UDID disability card (from government hospital)","Apply for pension at sspy-up.gov.in","Pension comes to account every month"]},
+ mistake:{hi:"UDID card न हो तो पेंशन नहीं मिलती — पहले सरकारी अस्पताल से दिव्यांग प्रमाण पत्र बनवाएँ।",en:"Without UDID card pension is not given — first get disability certificate from government hospital."},
+ status:{hi:"अभी ₹1,000/माह मिल रहा है (Dec 2026)।",en:"Currently ₹1,000/month is given (Dec 2026)."},
+ url:"https://sspy-up.gov.in"},
+{id:"namo-shetkari-mh",cat:"kisan",annual:6000,route:"online",type:"cash",
+ name:{hi:"नमो शेतकरी महासन्मान निधि (महाराष्ट्र)",en:"Namo Shetkari Mahasanman Nidhi (Maharashtra)"},
+ benefit:{hi:"लगभग ₹6,000/साल और — PM-KISAN के ₹6,000 के ऊपर महाराष्ट्र सरकार की ओर से, यानी कुल लगभग ₹12,000/साल (official portal पर confirm करें)",en:"About ₹6,000/year more — from Maharashtra government over PM-KISAN's ₹6,000, i.e. total about ₹12,000/year (confirm on official portal)"},
+ rules:{states:["MH"],occ:["kisan"],land:"own"},
+ selfCheck:{hi:["PM-KISAN के लाभार्थी होना और e-KYC पूरा होना ज़रूरी बताया गया है","AgriStack/farmer ID की शर्त कृषि कार्यालय से confirm करें"],en:["Being a PM-KISAN beneficiary with complete e-KYC is stated as required","Confirm AgriStack/farmer ID condition from agriculture office"]},
+ docs:["aadhaar","bank","land","mobile"],
+ where:{hi:"कृषि कार्यालय / CSC centre — portal का सही पता महाराष्ट्र सरकार की website पर देखें",en:"Agriculture office / CSC centre — see correct portal address on Maharashtra government website"},
+ steps:{hi:["PM-KISAN का e-KYC और bank seeding पूरा रखें","कृषि कार्यालय/CSC पर Namo Shetkari सूची में नाम check करें","किस्तें PM-KISAN की किस्तों के आस-पास account में आती हैं"],en:["Keep PM-KISAN e-KYC and bank seeding complete","Check your name in the Namo Shetkari list at agriculture office/CSC","Instalments come to account around PM-KISAN instalments"]},
+ mistake:{hi:"PM-KISAN की किस्त रुकती है तो यह राशि भी रुक जाती है — पहले e-KYC ठीक कराएँ।",en:"If PM-KISAN instalment stops, this amount also stops — fix e-KYC first."},
+ status:{hi:"राशि और शर्तें official portal पर confirm करें (Dec 2026)।",en:"Confirm amount and conditions on official portal (Dec 2026)."},
+ url:"https://www.myscheme.gov.in"},
+{id:"rythu-bima-ts",cat:"kisan",annual:0,route:"daftar",type:"insurance",cover:500000,
+ name:{hi:"रैयतु बीमा (तेलंगाना) — किसान जीवन बीमा",en:"Rythu Bima (Telangana) — Farmer Life Insurance"},
+ benefit:{hi:"लगभग ₹5 लाख का जीवन बीमा, premium सरकार देती है — किसान की मृत्यु पर परिवार को राशि मिलती है (official जानकारी confirm करें)",en:"Life insurance of about ₹5 lakh, premium paid by government — family gets the amount on farmer's death (confirm official details)"},
+ rules:{states:["TS"],occ:["kisan"],land:"own",age:[18,59]},
+ selfCheck:{hi:["उम्र सीमा (लगभग 18–59) और नामांकन की तारीख़ कृषि अधिकारी से confirm करें","Nominee (वारिस) का नाम सही दर्ज होना सबसे ज़रूरी है"],en:["Confirm age limit (about 18–59) and enrolment date from agriculture officer","Nominee name recorded correctly is most important"]},
+ docs:["aadhaar","bank","land","photo"],
+ where:{hi:"कृषि अधिकारी / Rythu Vedika",en:"Agriculture officer / Rythu Vedika"},
+ steps:{hi:["कृषि अधिकारी से नामांकन की तारीख़ और शर्तें confirm करें","Nominee का नाम और bank जानकारी सही दर्ज कराएँ","मृत्यु होने पर परिवार कृषि अधिकारी के ज़रिए claim करे"],en:["Confirm enrolment date and conditions from agriculture officer","Get nominee name and bank details recorded correctly","On death, family should claim through the agriculture officer"]},
+ mistake:{hi:"Nominee का नाम ग़लत/पुराना होने से claim अटक जाता है — समय पर सुधार कराएँ।",en:"Wrong/old nominee name stalls the claim — get it corrected in time."},
+ status:{hi:"राशि और शर्तें कृषि विभाग से confirm करें (Dec 2026)।",en:"Confirm amount and conditions from agriculture department (Dec 2026)."},
+ url:"https://www.myscheme.gov.in"},
+{id:"swasthya-sathi-wb",cat:"swasthya",annual:0,route:"daftar",type:"insurance",cover:500000,household:true,
+ name:{hi:"स्वास्थ्य साथी (पश्चिम बंगाल)",en:"Swasthya Sathi (West Bengal)"},
+ benefit:{hi:"लगभग ₹5 लाख/परिवार/साल तक cashless इलाज सूचीबद्ध अस्पतालों में; card घर की महिला मुखिया के नाम बनता है (official portal पर confirm करें)",en:"Cashless treatment of about ₹5 lakh/family/year in listed hospitals; card is made in the name of the woman head of the family (confirm on official portal)"},
+ rules:{states:["WB"]},
+ selfCheck:{hi:["जो परिवार पहले से किसी सरकारी स्वास्थ्य योजना/बीमा में हैं, वे पात्र नहीं बताए गए हैं","Card महिला मुखिया के नाम बनता है — परिवार के सभी सदस्यों के नाम जुड़े हों"],en:["Families already in a government health scheme/insurance are stated as not eligible","Card is made in woman head's name — all family members' names should be included"]},
+ docs:["aadhaar","ration","photo","mobile"],
+ where:{hi:"BDO/SDO कार्यालय या राज्य का official portal (confirm करें)",en:"BDO/SDO office or state official portal (confirm)"},
+ steps:{hi:["परिवार के सभी सदस्यों के Aadhaar/photo तैयार रखें","BDO/SDO कार्यालय या camp में card के लिए आवेदन करें","इलाज सिर्फ़ सूचीबद्ध अस्पतालों में cashless है — पहले अस्पताल से पूछें"],en:["Keep Aadhaar/photo of all family members ready","Apply for the card at BDO/SDO office or camp","Cashless treatment only in listed hospitals — ask hospital first"]},
+ mistake:{hi:"Card में परिवार के किसी सदस्य का नाम छूटा हो तो उसका इलाज cashless नहीं होगा — नाम जुड़वाएँ।",en:"If a family member's name is missing in the card, their treatment will not be cashless — get the name added."},
+ status:{hi:"Cover और शर्तें official portal पर confirm करें (Dec 2026)।",en:"Confirm cover and conditions on official portal (Dec 2026)."},
+ url:"https://www.myscheme.gov.in"}
 );
 
 /* Route / helpline / status / common-mistake metadata (Dec 2026 research).
@@ -1394,42 +1773,42 @@ var META = {
  "pmjay":M("aspatal","Card बनने के बाद भी इलाज सिर्फ़ सूचीबद्ध अस्पतालों में मुफ़्त है — पहले अस्पताल से पूछ लें कि वह Ayushman में है या नहीं।","Even after card, free treatment is only in listed hospitals — first ask the hospital if it is in Ayushman.",null,null,"14555"),
  "pmayg":M("panchayat","नाम survey list में होना ज़रूरी है — सिर्फ़ आवेदन करने से घर नहीं मिलता।","Name must be in the survey list — just applying does not get a house.","आवास survey की स्थिति राज्य के हिसाब से बदलती है — पंचायत से ताज़ा जानकारी लें (Dec 2026)।","Housing survey status varies by state — take latest information from Panchayat (Dec 2026)."),
  "pmayu":M("daftar","परिवार में पहले से पक्का घर है तो सहायता नहीं मिलती।","If family already has a pucca house, assistance is not given."),
- "ujjwala":M("agency","घर में किसी के नाम पहले से LPG connection है तो नया नहीं मिलेगा।","If anyone in the house already has an LPG connection, a new one will not be given.","Refill subsidy की सीमा बदलती रहती है — gas agency से ताज़ा जानकारी लें (Dec 2026)।","Refill subsidy limit keeps changing — take latest information from gas agency (Dec 2026)."),
+ "ujjwala":M("agency","घर में किसी के नाम पहले से LPG connection है तो नया नहीं मिलेगा।","If anyone in the house already has an LPG connection, a new one will not be given.","Subsidy साल के पहले 4 refill पर ₹300 प्रति cylinder है। 1 Oct 2026 से subsidised refill booking के लिए biometric Aadhaar ज़रूरी है (Dec 2026)।","Subsidy is ₹300 per cylinder on the first 4 refills of the year. From 1 Oct 2026, biometric Aadhaar is compulsory for subsidised refill booking (Dec 2026)."),
  "jandhan":M("bank","Account खुलने के बाद Aadhaar seeding कराना न भूलें, वरना सरकारी पैसा नहीं आएगा।","After opening account, do not forget Aadhaar seeding, else government money will not come."),
  "atal":M("bank","Income-tax देने वाले Atal Pension नहीं ले सकते। Account में पैसा न हो तो किस्त कट नहीं पाएगी और जुर्माना लगेगा।","Income-tax payers cannot take Atal Pension. If account has no money, instalment will fail and penalty applies."),
  "sukanya":M("postoffice","बेटी के 10 साल पूरे होने के बाद खाता नहीं खुलता — समय पर खोलें।","Account cannot be opened after daughter turns 10 — open in time."),
  "vishwakarma":M("csc","Registration में अपने असली काम (कारीगरी) का सही चुनाव करें — बाद में बदलना मुश्किल होता है।","Choose your actual trade correctly in registration — changing later is difficult."),
  "svanidhi":M("bank","नगर पालिका का vendor certificate न हो तो loan अटक जाता है।","Without municipality vendor certificate, loan gets stuck."),
  "mudra":M("bank","बिना business plan के bank जाने से loan मंज़ूर नहीं होता — छोटा-सा plan लिखकर ले जाएँ।","Going to bank without a business plan gets loan rejected — carry a small written plan."),
- "fasal":M("bank","फसल खराब होने पर 72 घंटे के अंदर सूचना न दी तो claim नहीं मिलता।","If crop damage is not reported within 72 hours, claim is not given."),
- "mgnrega":M("panchayat","e-KYC और Aadhaar seeding अधूरा हो तो मज़दूरी अटक जाती है।","If e-KYC and Aadhaar seeding are incomplete, wages get stuck.","मनरेगा की जगह अब VB-G RAM G कानून लागू है — 125 दिन काम। अपने राज्य की मज़दूरी दर पंचायत से confirm करें (Dec 2026)।","VB-G RAM G law now replaces MGNREGA — 125 days work. Confirm your state's wage rate from Panchayat (Dec 2026)."),
+ "fasal":M("bank","फसल खराब होने पर 72 घंटे के अंदर सूचना न दी तो claim नहीं मिलता।","If crop damage is not reported within 72 hours, claim is not given.","रबी season का नामांकन 31 Dec 2026 तक है — समय पर बीमा कराएँ। बिहार भी योजना में शामिल हो गया है (Dec 2026)।","Rabi season enrolment is open till 31 Dec 2026 — insure in time. Bihar has also joined the scheme (Dec 2026).","14447"),
+ "mgnrega":M("panchayat","e-KYC और Aadhaar seeding अधूरा हो तो मज़दूरी अटक जाती है।","If e-KYC and Aadhaar seeding are incomplete, wages get stuck.","मनरेगा से VB-G RAM G का बदलाव 31 Dec 2026 तक पूरा होगा — 125 दिन काम। तब तक पुराना job card चलेगा; नए card बनने तक काम और मज़दूरी उसी से मिलेगी। अपने राज्य की मज़दूरी दर पंचायत से confirm करें।","Transition from MGNREGA to VB-G RAM G completes by 31 Dec 2026 — 125 days work. Till then the old job card works; work and wages continue on it until new cards are made. Confirm your state's wage rate from Panchayat."),
  "nsp":M("online","Form भरकर छोड़ देने से नहीं होता — school/college से verify कराना सबसे ज़रूरी कदम है।","Just filling the form is not enough — verification by school/college is the most important step."),
  "pmkvy":M("camp","Training मुफ़्त है, लेकिन course के बाद नौकरी की guarantee नहीं होती — certificate ज़रूर लें।","Training is free, but job after course is not guaranteed — do take the certificate."),
  "eshram":M("csc","PF/ESI कटने वाले कर्मचारी e-Shram के पात्र नहीं हैं। यह card है, हर महीने पैसा नहीं आता।","Employees with PF/ESI are not eligible for e-Shram. This is a card, monthly money does not come.",null,null,"14434"),
  "kanya-sumangala":M("online","हर stage पर अलग आवेदन करना पड़ता है — एक बार भरने से सारी किस्तें नहीं आतीं।","Separate application at every stage — filling once does not bring all instalments.","राशि और नियम mksy.up.gov.in पर confirm कर लें (Dec 2026)।","Confirm amount and rules on mksy.up.gov.in (Dec 2026)."),
- "up-scholarship":M("online","Bank account Aadhaar से जुड़ा न हो तो scholarship अटक जाती है।","If bank account is not Aadhaar-linked, scholarship gets stuck.","आय सीमा category के हिसाब से अलग है — scholarship.up.gov.in पर ताज़ा नियम देखें (Dec 2026)।","Income limit differs by category — see latest rules on scholarship.up.gov.in (Dec 2026)."),
+ "up-scholarship":M("online","Bank account Aadhaar से जुड़ा न हो तो scholarship अटक जाती है।","If bank account is not Aadhaar-linked, scholarship gets stuck.","2026-27 के आवेदन Oct 2026 में बंद हो चुके हैं; payment Dec 2026 में आने की जानकारी है। आय सीमा category के हिसाब से अलग है — अगले साल के form के लिए scholarship.up.gov.in देखते रहें।","Applications for 2026-27 closed in Oct 2026; payment is expected in Dec 2026. Income limit differs by category — keep watching scholarship.up.gov.in for next year's form."),
  "ladli-behna":M("anganwadi","Bank account महिला के अपने नाम का और Aadhaar से जुड़ा (DBT) होना चाहिए — joint account से पैसा अटकता है।","Bank account must be in woman's own name and Aadhaar-linked (DBT) — joint account stalls money.","नए registration अभी बंद हैं — सिर्फ़ status/e-KYC check करें। ₹3,000 की बात घोषणा है, अभी ₹1,500 ही मिल रहा है (Dec 2026)।","New registration is closed now — only check status/e-KYC. ₹3,000 is an announcement; currently ₹1,500 is given (Dec 2026)."),
  "ladli-laxmi":M("anganwadi","बेटी का आँगनवाड़ी में registration समय पर न कराया तो योजना छूट जाती है।","If daughter's Anganwadi registration is not done in time, scheme is missed."),
  "kanya-utthan":M("college","Inter/graduation की किस्त के लिए पढ़ाई के समय अविवाहित होना शर्त है।","For Inter/graduation instalment, being unmarried at result time is a condition.","किस्तों की राशि medhasoft.bihar.gov.in पर confirm करें (Dec 2026)।","Confirm instalment amounts on medhasoft.bihar.gov.in (Dec 2026)."),
  "samuhik-vivah":M("daftar","विवाह के बाद आवेदन करने से सहायता नहीं मिलती — पहले आवेदन करें।","Applying after marriage does not get assistance — apply before.","₹1 लाख की सहायता सरकारी घोषणा के अनुसार है — ब्लॉक कार्यालय से ताज़ा नियम confirm करें (Dec 2026)।","₹1 lakh assistance is as per government announcement — confirm latest rules from block office (Dec 2026)."),
- "widow-pension":M("online","पति का मृत्यु प्रमाण पत्र न हो तो आवेदन आगे नहीं बढ़ता — पहले नगर पालिका/पंचायत से बनवाएँ।","Without husband's death certificate application does not move — get it made first from municipality/Panchayat.","Oct 2026 से केंद्र की योजना का नाम PM विधवा पेंशन है। ₹1,500 की बात घोषणा है, अभी UP में ₹1,000 मिल रहा है (Dec 2026)।","From Oct 2026 central scheme is named PM Vidhawa Pension. ₹1,500 is an announcement; currently UP gives ₹1,000 (Dec 2026)."),
- "oldage-pension":M("online","उम्र का प्रमाण कमज़ोर हो तो आवेदन रुकता है — Aadhaar में जन्म तारीख़ सही कराएँ।","Weak age proof stalls application — correct date of birth in Aadhaar.","Oct 2026 से केंद्र की योजना का नाम PM वृद्धावस्था पेंशन है। ₹1,500 की बात घोषणा है, अभी UP में ₹1,000 मिल रहा है (Dec 2026)।","From Oct 2026 central scheme is named PM Vridhavastha Pension. ₹1,500 is an announcement; currently UP gives ₹1,000 (Dec 2026)."),
- "divyang-pension":M("online","UDID card न हो तो पेंशन नहीं मिलती — पहले सरकारी अस्पताल से दिव्यांग प्रमाण पत्र बनवाएँ।","Without UDID card pension is not given — first get disability certificate from government hospital.","Oct 2026 से केंद्र की योजना PM दिव्यांगजन पेंशन है — 40% दिव्यांगता पर भी पात्रता है (Dec 2026)।","From Oct 2026 central scheme is PM Divyangjan Pension — eligible even at 40% disability (Dec 2026)."),
+ "widow-pension":M("daftar","पति का मृत्यु प्रमाण पत्र न हो तो आवेदन आगे नहीं बढ़ता — पहले नगर पालिका/पंचायत से बनवाएँ।","Without husband's death certificate application does not move — get it made first from municipality/Panchayat.","Oct 2026 से केंद्र की पेंशन PM समाजिक सहायता के तहत 'PM विधवा पेंशन' है — केंद्र से ₹300/माह (40–79 साल), 80 साल से ऊपर ₹500। राज्य top-up मिलाकर कुल राशि राज्य के हिसाब से अलग है (Dec 2026)।","From Oct 2026 the central pension is 'PM Vidhawa Pension' under PM Samajik Sahayata — centre gives ₹300/month (age 40–79), ₹500 above age 80. With state top-up, total differs by state (Dec 2026)."),
+ "oldage-pension":M("daftar","उम्र का प्रमाण कमज़ोर हो तो आवेदन रुकता है — Aadhaar में जन्म तारीख़ सही कराएँ।","Weak age proof stalls application — correct date of birth in Aadhaar.","Oct 2026 से केंद्र की पेंशन PM समाजिक सहायता के तहत 'PM वृद्धावस्था पेंशन' है — केंद्र से ₹200/माह (60–79 साल), 80 साल से ऊपर ₹500। राज्य top-up मिलाकर कुल राशि राज्य के हिसाब से अलग है (Dec 2026)।","From Oct 2026 the central pension is 'PM Vridhavastha Pension' under PM Samajik Sahayata — centre gives ₹200/month (age 60–79), ₹500 above age 80. With state top-up, total differs by state (Dec 2026)."),
+ "divyang-pension":M("daftar","UDID card न हो तो पेंशन नहीं मिलती — पहले सरकारी अस्पताल से दिव्यांग प्रमाण पत्र बनवाएँ।","Without UDID card pension is not given — first get disability certificate from government hospital.","Oct 2026 से केंद्र की पेंशन PM समाजिक सहायता के तहत 'PM दिव्यांगजन पेंशन' है — 40% दिव्यांगता पर भी पात्रता, केंद्र से ₹375/माह (80 साल से ऊपर ₹625) मंज़ूर है; नए guidelines Jan 2027 के आस-पास आने की उम्मीद है (Dec 2026)।","From Oct 2026 the central pension is 'PM Divyangjan Pension' under PM Samajik Sahayata — eligible even at 40% disability; centre has approved ₹375/month (₹625 above age 80); new guidelines are expected around Jan 2027 (Dec 2026)."),
  "matru-vandana":M("anganwadi","गर्भावस्था का registration देर से कराने पर किस्त छूट जाती है।","Late pregnancy registration makes instalment get missed.","पात्रता category के हिसाब से है (SC/ST, BPL/NFSA, e-Shram आदि) — आँगनवाड़ी से confirm करें (Dec 2026)।","Eligibility is by category (SC/ST, BPL/NFSA, e-Shram etc.) — confirm from Anganwadi (Dec 2026)."),
  "janani":M("aspatal","Delivery घर पर हो तो पूरी सहायता नहीं मिलती — सरकारी अस्पताल में ही कराएँ।","If delivery is at home, full assistance is not given — deliver in government hospital."),
  "gkay":M("ration","Ration card में परिवार के सभी सदस्यों के नाम और Aadhaar जुड़े होने चाहिए, वरना अनाज कम मिलता है।","All family members' names and Aadhaar must be linked in ration card, else grain is less."),
  "pmsby":M("bank","हर साल auto-debit के समय account में ₹20 न हों तो बीमा बंद हो जाता है।","If account lacks ₹20 at yearly auto-debit, insurance stops."),
  "pmjjby":M("bank","हर साल ₹436 कटने के समय account में पैसा रखें, वरना बीमा बंद हो जाएगा।","Keep money in account when ₹436 debits yearly, else insurance will stop."),
- "standup":M("bank","यह पहली बार business शुरू करने वालों (greenfield) के लिए है — पुराने business पर नहीं मिलता।","This is for first-time (greenfield) business — not for existing business."),
+ "standup":M("bank","यह पहली बार business शुरू करने वालों (greenfield) के लिए है — पुराने business पर नहीं मिलता।","This is for first-time (greenfield) business — not for existing business.","योजना 31 Mar 2031 तक बढ़ाई गई है; loan की अधिकतम सीमा ₹1 करोड़ है (Dec 2026)।","Scheme extended till 31 Mar 2031; maximum loan limit is ₹1 crore (Dec 2026)."),
  "pmegp":M("online","Project report कमज़ोर हो तो bank loan मंज़ूर नहीं करता — ज़िला उद्योग केंद्र से मदद लें।","Weak project report gets bank loan rejected — take help from District Industries Centre."),
- "suryaghar":M("online","सिर्फ़ पंजीकृत vendor से ही solar लगवाएँ — बाहर से लगवाने पर subsidy नहीं मिलती।","Get solar only from a registered vendor — subsidy is not given for outside installation."),
+ "suryaghar":M("online","सिर्फ़ पंजीकृत vendor से ही solar लगवाएँ — बाहर से लगवाने पर subsidy नहीं मिलती।","Get solar only from a registered vendor — subsidy is not given for outside installation.","Dec 2026 में अधूरे/inactive आवेदन archive किए जा रहे हैं — अपना आवेदन portal पर पूरा करें। Installation की आखिरी तारीख़ 31 Mar 2027 है।","Incomplete/inactive applications are being archived in Dec 2026 — complete your application on the portal. Last date for installation is 31 Mar 2027."),
  "nal-se-jal":M("panchayat","यह गाँव-स्तर की योजना है — घर तक नल का समय पंचायत से पता करें।","This is a village-level scheme — ask Panchayat for tap timeline to your home.","जल जीवन मिशन 2.0 Dec 2028 तक चलेगा (Dec 2026)।","Jal Jeevan Mission 2.0 will run till Dec 2028 (Dec 2026)."),
  "kcc":M("bank","4% ब्याज सिर्फ़ ₹3 लाख तक के फसल loan पर और समय पर चुकाने पर है — ₹5 लाख पूरी limit पर नहीं।","4% interest is only on crop loan up to ₹3 lakh and on timely repayment — not on full ₹5 lakh limit."),
  "kisan-maandhan":M("csc","PM-KISAN की किस्त से भी अंशदान कट सकता है — CSC पर सही option चुनें।","Contribution can also be deducted from PM-KISAN instalment — choose correct option at CSC."),
  "shram-maandhan":M("csc","PF/ESI कटता हो या income-tax देते हों तो पात्र नहीं हैं।","If PF/ESI is deducted or you pay income-tax, you are not eligible."),
- "ladki-bahin":M("online","e-KYC अधूरा रहने से किस्त रुक गई है — पहले e-KYC पूरा करें।","Instalment stopped due to incomplete e-KYC — complete e-KYC first.","नए आवेदन बंद हैं, e-KYC re-verification चल रहा है — portal पर status check करें (Dec 2026)।","New applications closed, e-KYC re-verification going on — check status on portal (Dec 2026)."),
+ "ladki-bahin":M("online","e-KYC छूट गया तो payment रुक गई है — अभी नई e-KYC खिड़की नहीं खुली है, किसी को पैसे देकर e-KYC कराने का झाँसा न खाएँ।","If e-KYC was missed, payment has stopped — no fresh e-KYC window is open yet; do not fall for anyone offering e-KYC for money.","नए आवेदन और e-KYC दोनों बंद हैं — 11 Dec 2026 तक नई खिड़की नहीं आई। Portal पर status check करें; घोषणा हो तो वहीं से पता चलेगा।","New applications and e-KYC are both closed — no fresh window as of 11 Dec 2026. Check status on the portal; any announcement will appear there."),
  "maiya-samman":M("anganwadi","Bank account सिर्फ़ महिला के अपने नाम का होना चाहिए — joint account से पैसा अटकता है।","Bank account must be only in woman's own name — joint account stalls money.","राशि और नियम mmmsy.jharkhand.gov.in पर confirm करें (Dec 2026)।","Confirm amount and rules on mmmsy.jharkhand.gov.in (Dec 2026)."),
- "pm-internship":M("online","पूरे समय की पढ़ाई या नौकरी चल रही हो तो पात्र नहीं हैं।","If full-time study or job is going on, you are not eligible.","आवेदन round के हिसाब से खुलता है — portal पर ताज़ा round देखें (Dec 2026)।","Applications open round-wise — see latest round on portal (Dec 2026)."),
+ "pm-internship":M("online","पूरे समय की पढ़ाई या नौकरी चल रही हो तो पात्र नहीं हैं।","If full-time study or job is going on, you are not eligible.","यह pilot Dec 2026 तक है; stipend ₹9,000/माह, उम्र 18–25 साल। आवेदन round के हिसाब से खुलता है — portal पर ताज़ा round देखें (Dec 2026)।","This pilot runs till Dec 2026; stipend ₹9,000/month, age 18–25 years. Applications open round-wise — see latest round on portal (Dec 2026)."),
  "pragati":M("college","एक परिवार से ज़्यादा से ज़्यादा 2 लड़कियों को ही मिलती है।","Maximum 2 girls from one family get it."),
  "saksham":M("college","UDID card और दिव्यांग प्रमाण पत्र दोनों तैयार रखें।","Keep both UDID card and disability certificate ready."),
  "yasasvi":M("online","जाति प्रमाण पत्र में category सही लिखी होनी चाहिए, वरना form reject होता है।","Category must be correct in caste certificate, else form is rejected."),
@@ -1463,73 +1842,86 @@ function opt(v,hi,en,sub){ return {v:v,label:{hi:hi,en:en},sub:sub||null}; }
 var YESNO = [opt("yes","हाँ","Yes"), opt("no","नहीं","No")];
 
 var QUESTIONS = [
- {id:"age",q:{hi:"आपकी उम्र कितनी है?",en:"What is your age?"},options:[
+ {id:"age",why:{hi:"कई योजनाएँ उम्र से तय होती हैं — जैसे 60 साल से ऊपर पेंशन, 18–25 पर internship।",en:"Many schemes depend on age — like pension above 60, internship at 18–25."},q:{hi:"आपकी उम्र कितनी है?",en:"What is your age?"},options:[
    opt("u18","18 साल से कम","Below 18 years"),opt("18-25","18 – 25 साल","18 – 25 years"),
    opt("26-40","26 – 40 साल","26 – 40 years"),opt("41-50","41 – 50 साल","41 – 50 years"),
    opt("51-59","51 – 59 साल","51 – 59 years"),opt("60-69","60 – 69 साल","60 – 69 years"),
-   opt("70plus","70 साल या उससे ज़्यादा","70 years or more")]},
- {id:"gender",q:{hi:"आप महिला हैं या पुरुष?",en:"Are you a woman or a man?"},options:[
+   opt("70-79","70 – 79 साल","70 – 79 years"),opt("80plus","80 साल या उससे ज़्यादा","80 years or more")]},
+ {id:"gender",why:{hi:"महिलाओं के लिए अलग योजनाएँ हैं — लाड़ली बहना, उज्ज्वला जैसी।",en:"There are separate schemes for women — like Ladli Behna, Ujjwala."},q:{hi:"आप महिला हैं या पुरुष?",en:"Are you a woman or a man?"},options:[
    opt("f","महिला","Woman"),opt("m","पुरुष","Man"),opt("o","अन्य","Other")]},
- {id:"state",type:"select",q:{hi:"आप किस राज्य में रहते हैं?",en:"Which state do you live in?"}},
- {id:"area",q:{hi:"आप गाँव में रहते हैं या शहर में?",en:"Do you live in a village or a city?"},options:[
+ {id:"state",why:{hi:"हर राज्य की अपनी योजनाएँ हैं — सही राज्य से सही list मिलेगी।",en:"Every state has its own schemes — the right state gives the right list."},type:"select",q:{hi:"आप किस राज्य में रहते हैं?",en:"Which state do you live in?"}},
+ {id:"area",why:{hi:"गाँव और शहर की योजनाएँ अलग हैं — आवास, रोज़गार, नल-जल।",en:"Village and city schemes are different — housing, employment, tap water."},q:{hi:"आप गाँव में रहते हैं या शहर में?",en:"Do you live in a village or a city?"},options:[
    opt("gaon","गाँव","Village"),opt("shahar","शहर / कस्बा","City / town")]},
- {id:"occ",q:{hi:"आप क्या काम करते हैं?",en:"What work do you do?"},options:Object.keys(OCC).map(function(k){return {v:k,label:OCC[k]};})},
- {id:"income",q:{hi:"पूरे परिवार की सालाना आय कितनी है?",en:"What is your whole family's yearly income?"},hint:{hi:"अंदाज़ा चलेगा — सही-सही बताना ज़रूरी नहीं।",en:"An estimate is fine — exact figure not needed."},options:[
+ {id:"occ",why:{hi:"किसान, मज़दूर, student — काम के हिसाब से योजनाएँ बदल जाती हैं।",en:"Farmer, labourer, student — schemes change with your work."},q:{hi:"आप क्या काम करते हैं?",en:"What work do you do?"},options:Object.keys(OCC).map(function(k){return {v:k,label:OCC[k]};})},
+ {id:"income",why:{hi:"ज़्यादातर योजनाओं में आय की सीमा है — अंदाज़ा ही काफ़ी है।",en:"Most schemes have an income limit — an estimate is enough."},q:{hi:"पूरे परिवार की सालाना आय कितनी है?",en:"What is your whole family's yearly income?"},hint:{hi:"अंदाज़ा चलेगा — सही-सही बताना ज़रूरी नहीं।",en:"An estimate is fine — exact figure not needed."},options:[
    opt("u1","₹1 लाख से कम","Less than ₹1 lakh"),opt("1-2.5","₹1 – 2.5 लाख","₹1 – 2.5 lakh"),
    opt("2.5-5","₹2.5 – 5 लाख","₹2.5 – 5 lakh"),opt("5-8","₹5 – 8 लाख","₹5 – 8 lakh"),
    opt("8plus","₹8 लाख से ज़्यादा","More than ₹8 lakh")]},
- {id:"category",q:{hi:"आपकी category कौन-सी है?",en:"What is your category?"},options:[
+ {id:"category",why:{hi:"कुछ scholarship और loan category से जुड़े हैं।",en:"Some scholarships and loans are linked to category."},q:{hi:"आपकी category कौन-सी है?",en:"What is your category?"},options:[
    opt("general","General","General"),opt("obc","OBC","OBC"),opt("sc","SC","SC"),
    opt("st","ST","ST"),opt("ews","EWS","EWS"),opt("na","पता नहीं","Don't know")]},
- {id:"land",showIf:function(a){return a.occ==="kisan";},
+ {id:"land",why:{hi:"PM-KISAN और फसल बीमा ज़मीन वालों के लिए हैं।",en:"PM-KISAN and crop insurance are for land owners."},showIf:function(a){return a.occ==="kisan";},
   q:{hi:"क्या आपके नाम ज़मीन है?",en:"Do you have land in your name?"},options:[
    opt("own","हाँ, अपनी ज़मीन है","Yes, I own land"),opt("lease","बटाई / किराए पर खेती करता हूँ","I farm on lease/share"),opt("none","ज़मीन नहीं है","No land")]},
- {id:"ration",q:{hi:"आपके पास ration card कौन-सा है?",en:"Which ration card do you have?"},options:[
+ {id:"ration",why:{hi:"Ration card गरीब परिवार की पहचान है — कई योजनाएँ इसी से खुलती हैं।",en:"Ration card identifies a poor family — many schemes open through it."},q:{hi:"आपके पास ration card कौन-सा है?",en:"Which ration card do you have?"},options:[
    opt("aay","अंत्योदय (AAY) — सबसे गरीब परिवार","Antyodaya (AAY) — poorest families"),
    opt("phh","पात्र गृहस्थी (PHH)","Priority household (PHH)"),
    opt("none","Ration card नहीं है","No ration card"),opt("na","पता नहीं","Don't know")]},
- {id:"bank",q:{hi:"क्या आपका bank account है?",en:"Do you have a bank account?"},options:YESNO},
- {id:"house",q:{hi:"क्या आपका अपना घर है?",en:"Do you have your own house?"},options:[
+ {id:"bank",why:{hi:"सरकारी पैसा bank account में आता है — account न हो तो Jan Dhan से शुरुआत होगी।",en:"Government money comes to a bank account — if you have none, Jan Dhan is the start."},q:{hi:"क्या आपका bank account है?",en:"Do you have a bank account?"},options:YESNO},
+ {id:"house",why:{hi:"अपना घर हो तो छत पर solar, न हो तो आवास योजना — दोनों रास्ते अलग हैं।",en:"Own house means rooftop solar; no house means housing scheme — different paths."},q:{hi:"क्या आपका अपना घर है?",en:"Do you have your own house?"},options:[
    opt("own","हाँ, अपना घर है","Yes, own house"),opt("rent","किराए पर / दूसरे के घर में","Rented / someone else's house")]},
- {id:"girl",q:{hi:"क्या परिवार में बेटी है?",en:"Is there a daughter in the family?"},options:[
+ {id:"businessIntent",why:{hi:"Business loan वाली योजनाएँ सिर्फ़ तभी दिखाएँगे जब आप सच में अपना काम शुरू/बढ़ाना चाहते हों — वरना list में बेकार की योजनाएँ नहीं आएंगी।",en:"Business loan schemes are shown only if you really want to start/grow your own work — otherwise they will not clutter your list."},showIf:function(a){return a.age!=="u18";},
+  q:{hi:"क्या आप अपना काम/business शुरू या बढ़ाना चाहते हैं?",en:"Do you want to start or grow your own work/business?"},options:[
+   opt("yes","हाँ, अपना काम शुरू/बढ़ाना है","Yes, I want to start/grow my own work"),opt("no","नहीं, अभी नहीं","No, not now")]},
+ {id:"girl",why:{hi:"बेटियों के लिए सुकन्या, कन्या सुमंगला जैसी अलग योजनाएँ हैं।",en:"Daughters have separate schemes like Sukanya, Kanya Sumangala."},q:{hi:"क्या परिवार में बेटी है?",en:"Is there a daughter in the family?"},options:[
    opt("no","नहीं","No"),opt("0-1","हाँ, 1 साल से छोटी","Yes, below 1 year"),
    opt("1-5","हाँ, 1 – 5 साल की","Yes, 1 – 5 years"),opt("6-10","हाँ, 6 – 10 साल की","Yes, 6 – 10 years"),
    opt("11-18","हाँ, 11 – 18 साल की","Yes, 11 – 18 years")]},
- {id:"married",showIf:function(a){return a.gender==="f" && a.age!=="u18";},
+ {id:"married",why:{hi:"शादीशुदा महिलाओं के लिए लाड़ली बहना जैसी योजनाएँ हैं।",en:"Married women have schemes like Ladli Behna."},showIf:function(a){return a.gender==="f" && a.age!=="u18";},
   q:{hi:"क्या आपकी शादी हो गई है?",en:"Are you married?"},options:[
    opt("yes","हाँ, शादीशुदा हूँ","Yes, married"),opt("no","नहीं","No")]},
- {id:"pregnant",showIf:function(a){return a.gender==="f" && (a.age==="18-25"||a.age==="26-40");},
+ {id:"pregnant",why:{hi:"गर्भवती/नई माँ के लिए मातृ वंदना जैसी सहायता है।",en:"Pregnant women / new mothers get assistance like Matru Vandana."},showIf:function(a){return a.gender==="f" && (a.age==="18-25"||a.age==="26-40");},
   q:{hi:"क्या आप गर्भवती हैं या हाल में माँ बनी हैं?",en:"Are you pregnant or a new mother?"},options:YESNO},
- {id:"widow",showIf:function(a){return a.gender==="f" && a.age!=="u18" && a.occ!=="vidhwa";},
+ {id:"widow",why:{hi:"विधवा पेंशन जैसी योजनाएँ सिर्फ़ इसी स्थिति में मिलती हैं।",en:"Schemes like widow pension are only for this situation."},showIf:function(a){return a.gender==="f" && a.age!=="u18" && a.occ!=="vidhwa";},
   q:{hi:"क्या आप विधवा हैं?",en:"Are you a widow?"},options:YESNO},
- {id:"disability",showIf:function(a){return a.occ!=="divyang";},
+ {id:"disability",why:{hi:"दिव्यांग पेंशन और उपकरण योजनाएँ इसी से जुड़ी हैं।",en:"Disability pension and device schemes are linked to this."},showIf:function(a){return a.occ!=="divyang";},
   q:{hi:"क्या आपको कोई दिव्यांगता है?",en:"Do you have any disability?"},options:YESNO},
- {id:"level",showIf:function(a){return a.occ==="student";},
+ {id:"level",why:{hi:"Scholarship class/course के हिसाब से अलग-अलग हैं।",en:"Scholarships differ by class/course."},showIf:function(a){return a.occ==="student";},
   q:{hi:"आप किस class/course में पढ़ रहे हैं?",en:"Which class/course are you studying in?"},options:[
    opt("class8","Class 8 या उससे नीचे (सरकारी school)","Class 8 or below (government school)"),
    opt("school912","Class 9 – 12","Class 9 – 12"),
    opt("college","College (BA/BSc/BCom आदि)","College (BA/BSc/BCom etc.)"),
    opt("technical","Technical course (ITI / Polytechnic / BTech)","Technical course (ITI / Polytechnic / BTech)")]},
- {id:"rationHead",showIf:function(a){return a.gender==="f" && (a.state==="Karnataka"||a.state==="Tamil Nadu");},
+ {id:"rationHead",why:{hi:"कर्नाटक/तमिलनाडु में पैसा ration card की मुखिया महिला को मिलता है।",en:"In Karnataka/Tamil Nadu, money goes to the woman head on the ration card."},showIf:function(a){return a.gender==="f" && (a.state==="Karnataka"||a.state==="Tamil Nadu");},
   q:{hi:"क्या ration card पर घर की मुखिया आप हैं?",en:"Are you the head of family on the ration card?"},options:[
    opt("yes","हाँ, मुखिया मैं हूँ","Yes, I am the head"),opt("no","नहीं, कोई और है","No, someone else is"),opt("na","पता नहीं","Don't know")]},
- {id:"taxGovt",showIf:function(a){return a.gender==="f" && ["West Bengal","Punjab","Odisha","Karnataka","Tamil Nadu"].indexOf(a.state)>=0;},
+ {id:"taxGovt",why:{hi:"ये महिला योजनाएँ income-tax/सरकारी नौकरी वालों के लिए नहीं हैं।",en:"These women schemes are not for income-tax payers / government employees."},showIf:function(a){return a.gender==="f" && ["West Bengal","Punjab","Odisha","Karnataka","Tamil Nadu"].indexOf(a.state)>=0;},
   q:{hi:"क्या आप income-tax भरती हैं या सरकारी नौकरी/पेंशन है?",en:"Do you pay income-tax or have a government job/pension?"},options:YESNO},
- {id:"onlyDaughters",showIf:function(a){return a.state==="Haryana" && ["41-50","51-59","60-69"].indexOf(a.age)>=0;},
+ {id:"onlyDaughters",why:{hi:"हरियाणा में सिर्फ़ बेटियों वाले माता-पिता के लिए अलग भत्ता है।",en:"Haryana has a separate allowance for parents with only daughters."},showIf:function(a){return a.state==="Haryana" && ["41-50","51-59","60-69"].indexOf(a.age)>=0;},
   q:{hi:"क्या आपके सिर्फ़ बेटियाँ हैं, बेटा नहीं है?",en:"Do you have only daughters, no son?"},options:YESNO},
- {id:"drip",showIf:function(a){return a.occ==="kisan" && a.land==="own";},
+ {id:"drip",why:{hi:"Drip सिंचाई पर सरकार subsidy देती है — रुचि हो तभी दिखाएँगे।",en:"Government gives subsidy on drip irrigation — shown only if you are interested."},showIf:function(a){return a.occ==="kisan" && a.land==="own";},
   q:{hi:"क्या आप खेत में drip/sprinkler (टपक सिंचाई) लगाना चाहते हैं?",en:"Do you want to install drip/sprinkler irrigation in your farm?"},options:YESNO},
- {id:"orphan",
+ {id:"orphan",why:{hi:"माता-पिता खो चुके बच्चों के लिए अलग सहायता है।",en:"Children who lost a parent have separate assistance."},
   q:{hi:"क्या परिवार में 18 साल से छोटा ऐसा बच्चा है जिसने माँ या पिता को खोया है?",en:"Is there a child below 18 in the family who has lost mother or father?"},options:YESNO},
- {id:"covidOrphan",showIf:function(a){return a.orphan==="yes";},
+ {id:"covidOrphan",why:{hi:"COVID में माता-पिता खोने वाले बच्चों के लिए विशेष सहायता है।",en:"Children who lost parents to COVID have special assistance."},showIf:function(a){return a.orphan==="yes";},
   q:{hi:"क्या बच्चे के माता-पिता/अभिभावक की मृत्यु COVID से हुई थी?",en:"Did the child's parent/guardian die of COVID?"},options:YESNO},
- {id:"existing",type:"multi",
+ {id:"migrant",why:{hi:"दूसरे शहर में भी ration मिल सकता है — One Nation One Ration Card।",en:"Ration can be taken in another city too — One Nation One Ration Card."},showIf:function(a){return a.ration==="aay"||a.ration==="phh";},
+  q:{hi:"क्या आप काम के लिए घर से दूर दूसरे शहर/राज्य में रहते या जाते हैं?",en:"Do you live in or go to another city/state for work, away from home?"},
+  hint:{hi:"हाँ हो तो ration का अपना हिस्सा वहीं भी मिल सकता है।",en:"If yes, your ration share can be taken there too."},options:YESNO},
+ {id:"schoolChild",why:{hi:"सरकारी school के बच्चों को mid-day meal (PM POSHAN) मिलता है।",en:"Government school children get mid-day meal (PM POSHAN)."},showIf:function(a){return a.age!=="u18";},
+  q:{hi:"क्या परिवार में सरकारी school में Balvatika से Class 8 तक पढ़ने वाला बच्चा है?",en:"Is there a child in the family studying Balvatika to Class 8 in a government school?"},options:YESNO},
+ {id:"toilet",why:{hi:"शौचालय न हो तो बनाने के लिए सरकारी सहायता मिलती है।",en:"If there is no toilet, government assistance is given to build one."},showIf:function(a){return a.area==="gaon";},
+  q:{hi:"क्या आपके घर में शौचालय है?",en:"Does your house have a toilet?"},options:[
+   opt("yes","हाँ, शौचालय है","Yes, there is a toilet"),opt("no","नहीं, शौचालय नहीं है","No, there is no toilet")]},
+ {id:"shg",why:{hi:"SHG से जुड़ी महिलाओं को सस्ता loan और सहायता मिलती है।",en:"Women in an SHG get cheaper loans and assistance."},showIf:function(a){return a.gender==="f" && a.area==="gaon";},
+  q:{hi:"क्या आप महिला स्वयं सहायता समूह (SHG) से जुड़ी हैं या जुड़ना चाहती हैं?",en:"Are you in a women self-help group (SHG) or want to join one?"},options:YESNO},
+ {id:"existing",why:{hi:"जो पहले से मिल रहा है, उसे दोबारा नहीं दिखाएँगे।",en:"What you already get will not be shown again."},type:"multi",
   q:{hi:"इनमें से क्या आपको पहले से मिल रहा है?",en:"Which of these do you already receive?"},options:[
    opt("pmkisan","PM किसान की किस्त","PM-KISAN instalment"),opt("pmjay","आयुष्मान card","Ayushman card"),
    opt("ujjwala","उज्ज्वला gas connection","Ujjwala gas connection"),opt("gkay","मुफ़्त राशन","Free ration"),
    opt("ladli-behna","लाड़ली बहना के पैसे","Ladli Behna money"),opt("none","इनमें से कुछ नहीं","None of these")]}
 ];
-var AGE_RANGE = {"u18":[0,17],"18-25":[18,25],"26-40":[26,40],"41-50":[41,50],"51-59":[51,59],"60-69":[60,69],"70plus":[70,100],"60plus":[60,100]};
+var AGE_RANGE = {"u18":[0,17],"18-25":[18,25],"26-40":[26,40],"41-50":[41,50],"51-59":[51,59],"60-69":[60,69],"70-79":[70,79],"80plus":[80,100],"70plus":[70,100],"60plus":[60,100]};
 var INC_RANGE = {"u1":[0,1],"1-2.5":[1,2.5],"2.5-5":[2.5,5],"5-8":[5,8],"8plus":[8,999]};
 var GIRL_MAX = {"0-1":1,"1-5":5,"6-10":10,"11-18":18};
 
@@ -1539,7 +1931,7 @@ function evaluate(s, a){
   function fail(){ return null; }
   var isWidow = a.widow==="yes" || a.occ==="vidhwa";
   var isDivyang = a.disability==="yes" || a.occ==="divyang";
-  var vay = r.vayVandana && a.age==="70plus";
+  var vay = r.vayVandana && (a.age==="70-79" || a.age==="80plus" || a.age==="70plus");
   if(vay){
     reasons.push({hi:"आपकी उम्र 70 साल से ऊपर है — Ayushman Vay Vandana में सभी बुज़ुर्ग पात्र हैं, आय कुछ भी हो",en:"You are above 70 — in Ayushman Vay Vandana all elders are eligible, whatever the income"});
     score += 3;
@@ -1555,7 +1947,9 @@ function evaluate(s, a){
   }
   if(r.age){
     var ar = AGE_RANGE[a.age] || [0,100];
-    if(ar[1] < r.age[0] || ar[0] > r.age[1]) return fail();
+    /* Band ka pehla saal hi scheme ki max umr ho to band ke zyadatar log bahar
+       hain (jaise 70-79 band me PMSBY max 70) — caution nahi, hard fail. */
+    if(ar[1] < r.age[0] || ar[0] > r.age[1] || (ar[0]===r.age[1] && ar[1]>r.age[1]) || (ar[1]===r.age[0] && ar[0]<r.age[0])) return fail();
     if(ar[0] < r.age[0] || ar[1] > r.age[1]) caution = true;
     reasons.push({hi:"आपकी उम्र इस योजना की सीमा ("+(r.age[1]>=100?r.age[0]+" साल से ऊपर":r.age[0]+"–"+r.age[1]+" साल")+") में आती है",
                   en:"Your age is within this scheme's limit ("+(r.age[1]>=100?"above "+r.age[0]+" years":r.age[0]+"–"+r.age[1]+" years")+")"});
@@ -1620,6 +2014,15 @@ function evaluate(s, a){
     reasons.push({hi:"परिवार में बेटी है — यह योजना बेटियों के लिए है",en:"There is a daughter in the family — this scheme is for daughters"});
     score += 3;
   }
+  if(r.girlOrSelf){
+    var daughterGS = a.girl && a.girl!=="no";
+    var selfGS = a.gender==="f" && (a.age==="u18" || (a.age==="18-25" && a.occ==="student"));
+    if(!daughterGS && !selfGS) return fail();
+    reasons.push(selfGS && !daughterGS
+      ? {hi:"आप खुद बेटी हैं और पढ़ाई की उम्र में हैं — यह योजना आपके लिए भी है",en:"You are yourself a daughter of studying age — this scheme is for you too"}
+      : {hi:"परिवार में बेटी है — यह योजना बेटियों के लिए है",en:"There is a daughter in the family — this scheme is for daughters"});
+    score += 3;
+  }
   if(r.pregnant){
     if(a.pregnant!=="yes") return fail();
     reasons.push({hi:"आप गर्भवती / नई माँ हैं",en:"You are pregnant / a new mother"}); score += 3;
@@ -1648,6 +2051,16 @@ function evaluate(s, a){
   if(r.house){
     if(a.house!=="own") return fail();
     reasons.push({hi:"आपका अपना घर है — छत पर solar लग सकता है",en:"You have your own house — solar can be installed on the roof"});
+    score += 2;
+  }
+  if(r.noOwnHouse){
+    if(a.house==="own") return fail();
+    reasons.push({hi:"आपके पास अपना पक्का घर नहीं है — आवास सहायता ऐसे ही परिवारों के लिए है",en:"You do not have your own pucca house — housing assistance is for such families"});
+    score += 2;
+  }
+  if(r.businessIntent){
+    if(a.businessIntent!=="yes") return fail();
+    reasons.push({hi:"आप अपना काम/business शुरू या बढ़ाना चाहते हैं — यह loan उसी के लिए है",en:"You want to start or grow your own work/business — this loan is for that"});
     score += 2;
   }
   if(r.genderIn){
@@ -1705,22 +2118,159 @@ function evaluate(s, a){
     reasons.push({hi:"आप सेवना पेंशन की श्रेणी (बुज़ुर्ग/विधवा/दिव्यांग/50+ अविवाहित महिला/कृषि मज़दूर) में आते हैं",en:"You are in a Sevana pension category (elderly/widow/disabled/unmarried woman 50+/agricultural labourer)"});
     score += 2;
   }
+  if(r.statesNot){
+    if(r.statesNot.indexOf(stateCode(a.state))>=0) return fail();
+  }
+  if(r.migrant){
+    if(a.migrant!=="yes") return fail();
+    reasons.push({hi:"आप काम के लिए घर से दूर रहते/जाते हैं — ration का हिस्सा वहीं ले सकते हैं",en:"You live/go away from home for work — you can take your ration share there"});
+    score += 3;
+  }
+  if(r.poshan){
+    var selfSchool = a.occ==="student" && a.level==="class8";
+    if(a.schoolChild!=="yes" && !selfSchool) return fail();
+    reasons.push({hi:"परिवार का बच्चा सरकारी school में Balvatika–Class 8 में पढ़ता है",en:"Family child studies in Balvatika–Class 8 in a government school"});
+    score += 3;
+  }
+  if(r.noToilet){
+    if(a.toilet!=="no") return fail();
+    reasons.push({hi:"आपके घर में शौचालय नहीं है और आप गाँव में रहते हैं",en:"Your house has no toilet and you live in a village"});
+    score += 3;
+  }
+  if(r.shg){
+    if(a.shg!=="yes") return fail();
+    reasons.push({hi:"आप महिला स्वयं सहायता समूह से जुड़ी हैं / जुड़ना चाहती हैं",en:"You are in / want to join a women self-help group"});
+    score += 3;
+  }
+  if(r.niradhar){
+    if(!(isWidow || isDivyang || a.gender==="o")) return fail();
+    reasons.push({hi:"आप निराधार श्रेणी (विधवा/दिव्यांग/अन्य) में आते हैं",en:"You are in a Niradhar category (widow/disability/other)"});
+    score += 3;
+  }
+  if(r.kanyaVivah){
+    var brideSoon = a.girl==="11-18";
+    var brideSelf = a.gender==="f" && a.married==="yes" && a.age==="18-25";
+    if(!brideSoon && !brideSelf) return fail();
+    reasons.push({hi:"परिवार में विवाह योग्य बेटी है / आपका हाल में विवाह हुआ है",en:"There is a marriage-age daughter in the family / you were recently married"});
+    score += 3;
+  }
   if(caution) score -= 2;
   return {scheme:s, reasons:reasons, score:score, caution:caution};
 }
+function typeRank(s){
+  if(s.type==="cash") return 0;
+  if(s.type==="seva") return 1;
+  if(s.type==="insurance") return 2;
+  if(s.type==="subsidy") return 3;
+  if(s.type==="loan") return 4;
+  return 1;
+}
 function matchAll(a){
   var existing = a.existing || [];
-  var matched = [], already = [];
+  var matched = [], already = [], sabke = [];
   SCHEMES.forEach(function(s){
     var m = evaluate(s,a);
     if(!m) return;
+    if(s.sabkeLiye){ sabke.push(m); return; }
     if(existing.indexOf(s.id)>=0) already.push(m); else matched.push(m);
   });
-  matched.sort(function(x,y){ return y.score-x.score; });
-  return {matched:matched, already:already};
+  /* Nakad/pension pehle, loan sabse baad me — paisa pehle dikhe, karz baad me */
+  matched.sort(function(x,y){
+    var d = typeRank(x.scheme) - typeRank(y.scheme);
+    return d!==0 ? d : y.score-x.score;
+  });
+  return {matched:matched, already:already, sabke:sabke};
+}
+/* Live counter: schemes not ruled out by answers given so far.
+   Mirrors evaluate() fail conditions, but only for answers already given,
+   so the count starts at all schemes and narrows to the final result. */
+function stillPossible(s, a){
+  var r = s.rules;
+  var vay = r.vayVandana && (a.age==="70-79" || a.age==="80plus" || a.age==="70plus");
+  var knownNotWidow = (a.widow==="no" || (a.gender && a.gender!=="f") || a.age==="u18") && a.occ && a.occ!=="vidhwa";
+  var knownNotDivyang = a.disability==="no" && a.occ && a.occ!=="divyang";
+  if(r.states && a.state && r.states.indexOf(stateCode(a.state))<0) return false;
+  if(r.statesNot && a.state && r.statesNot.indexOf(stateCode(a.state))>=0) return false;
+  if(r.gender && a.gender && a.gender!==r.gender) return false;
+  if(r.genderIn && a.gender && r.genderIn.indexOf(a.gender)<0) return false;
+  if(r.age && a.age){
+    var ar = AGE_RANGE[a.age] || [0,100];
+    if(ar[1] < r.age[0] || ar[0] > r.age[1] || (ar[0]===r.age[1] && ar[1]>r.age[1]) || (ar[1]===r.age[0] && ar[0]<r.age[0])) return false;
+  }
+  if(r.occ && a.occ && r.occ.indexOf(a.occ)<0) return false;
+  if(r.area && a.area && a.area!==r.area) return false;
+  if(r.incomeMax && !vay && a.income){
+    var ir = INC_RANGE[a.income] || [0,999];
+    if(ir[0] >= r.incomeMax) return false;
+  }
+  if(r.catIn && a.category && r.catIn.indexOf(a.category)<0) return false;
+  if(r.levelIn && a.level && r.levelIn.indexOf(a.level)<0) return false;
+  if(r.orphan && a.orphan && a.orphan!=="yes") return false;
+  if(r.catOrGender && a.gender && a.gender!=="f" && a.category && a.category!=="sc" && a.category!=="st") return false;
+  if(r.ration && !vay && a.ration && r.ration.indexOf(a.ration)<0) return false;
+  if(r.land && a.land && a.land!=="own") return false;
+  if(r.landAny && a.land && a.land!=="own" && a.land!=="lease") return false;
+  if(r.girl && a.girl){
+    if(a.girl==="no") return false;
+    if(r.girl==="u10" && GIRL_MAX[a.girl]>10) return false;
+    if(r.girlBand && r.girlBand.indexOf(a.girl)<0) return false;
+  }
+  if(r.pregnant && ((a.pregnant && a.pregnant!=="yes") || (a.gender && a.gender!=="f") ||
+     (a.age && a.age!=="18-25" && a.age!=="26-40"))) return false;
+  if(r.widow && knownNotWidow) return false;
+  if(r.disability && knownNotDivyang) return false;
+  if(r.married!==undefined && a.married && (a.married==="yes")!==r.married) return false;
+  if(r.married===true && !a.married && ((a.gender && a.gender!=="f") || a.age==="u18")) return false;
+  if(r.noBank && a.bank && a.bank!=="no") return false;
+  if(r.bank && a.bank && a.bank!=="yes") return false;
+  if(r.house && a.house && a.house!=="own") return false;
+  if(r.noOwnHouse && a.house==="own") return false;
+  if(r.businessIntent && ((a.businessIntent && a.businessIntent!=="yes") || a.age==="u18")) return false;
+  if(r.girlOrSelf && a.girl==="no"){
+    var selfPossible = (!a.gender || a.gender==="f") &&
+      (!a.age || a.age==="u18" || (a.age==="18-25" && (!a.occ || a.occ==="student")));
+    if(!selfPossible) return false;
+  }
+  if(r.noTaxGovt && a.taxGovt==="yes") return false;
+  if(r.rationHead && a.rationHead==="no") return false;
+  if(r.rationOrIncome && a.ration && a.ration!=="aay" && a.ration!=="phh" && a.income){
+    var ir2 = INC_RANGE[a.income] || [0,999];
+    if(ir2[0] >= r.rationOrIncome) return false;
+  }
+  if(r.marriedOrWidow && a.married==="no" && knownNotWidow) return false;
+  if(r.onlyDaughters && ((a.onlyDaughters && a.onlyDaughters!=="yes") ||
+     (a.age && ["41-50","51-59","60-69"].indexOf(a.age)<0))) return false;
+  if(r.drip && a.drip && a.drip!=="yes") return false;
+  if(r.covidOrphan && ((a.covidOrphan && a.covidOrphan!=="yes") || a.orphan==="no")) return false;
+  if(r.kanyashree && a.girl && a.girl!=="11-18"){
+    var selfGirlPossible = (!a.gender || a.gender==="f") && (!a.age || a.age==="u18") && (!a.occ || a.occ==="student");
+    if(!selfGirlPossible) return false;
+  }
+  if(r.sevana){
+    var agePossible = !a.age || (AGE_RANGE[a.age] || [0,100])[1]>=60;
+    var unmarried50Possible = (!a.gender || a.gender==="f") && a.married!=="yes" &&
+      (!a.age || (AGE_RANGE[a.age] || [0,100])[1]>=50);
+    var mazdoorPossible = !a.occ || a.occ==="mazdoor";
+    if(!agePossible && knownNotWidow && knownNotDivyang && !unmarried50Possible && !mazdoorPossible) return false;
+  }
+  if(r.migrant && ((a.migrant && a.migrant!=="yes") || (a.ration && a.ration!=="aay" && a.ration!=="phh"))) return false;
+  if(r.poshan && (a.schoolChild==="no" || a.age==="u18") && ((a.occ && a.occ!=="student") || (a.level && a.level!=="class8"))) return false;
+  if(r.noToilet && ((a.toilet && a.toilet!=="no") || (a.area && a.area!=="gaon"))) return false;
+  if(r.shg && ((a.shg && a.shg!=="yes") || (a.gender && a.gender!=="f") || (a.area && a.area!=="gaon"))) return false;
+  if(r.niradhar && knownNotWidow && knownNotDivyang && a.gender && a.gender!=="o") return false;
+  if(r.kanyaVivah && a.girl && a.girl!=="11-18"){
+    var brideSelfPossible = (!a.gender || a.gender==="f") && a.married!=="no" && (!a.age || a.age==="18-25");
+    if(!brideSelfPossible) return false;
+  }
+  return true;
+}
+function possibleCount(a){
+  var n = 0;
+  SCHEMES.forEach(function(s){ if(!s.sabkeLiye && stillPossible(s,a)) n++; });
+  return n;
 }
 function fmtINR(n){ return n.toLocaleString("en-IN"); }
-var AGE_NEXT = {"u18":"18-25","18-25":"26-40","26-40":"41-50","41-50":"51-59","51-59":"60-69","60-69":"70plus"};
+var AGE_NEXT = {"u18":"18-25","18-25":"26-40","26-40":"41-50","41-50":"51-59","51-59":"60-69","60-69":"70-79","70-79":"80plus"};
 function nearMiss(a, matchedIds){
   var tweaks = [
     {key:"income", val:"u1", fix:function(s){
@@ -1747,6 +2297,7 @@ function nearMiss(a, matchedIds){
   ];
   var out = [];
   SCHEMES.forEach(function(s){
+    if(s.sabkeLiye) return;
     if(matchedIds.indexOf(s.id)>=0) return;
     for(var i=0;i<tweaks.length;i++){
       var tw = tweaks[i], val = tw.val;
@@ -1775,13 +2326,13 @@ function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
 var PERSONAS = [
  {name:{hi:"रमेश — UP के किसान",en:"Ramesh — farmer from UP"},color:"#2e7d32",initial:"र",
   desc:{hi:"उम्र 45, 2 एकड़ ज़मीन, गाँव में रहते हैं, बेटी 8 साल की",en:"Age 45, 2 acres land, lives in village, daughter aged 8"},
-  answers:{age:"41-50",gender:"m",state:"Uttar Pradesh",area:"gaon",occ:"kisan",income:"1-2.5",category:"obc",land:"own",ration:"phh",bank:"yes",house:"own",girl:"6-10",disability:"no",orphan:"no",existing:["gkay"]}},
+  answers:{age:"41-50",gender:"m",state:"Uttar Pradesh",area:"gaon",occ:"kisan",income:"1-2.5",category:"obc",land:"own",ration:"phh",bank:"yes",house:"own",girl:"6-10",businessIntent:"no",disability:"no",orphan:"no",migrant:"no",schoolChild:"no",toilet:"yes",drip:"no",existing:["gkay"]}},
  {name:{hi:"सुनीता — MP की गृहिणी",en:"Sunita — homemaker from MP"},color:"#b03060",initial:"सु",
   desc:{hi:"उम्र 32, शादीशुदा, बेटी 3 साल की, अंत्योदय ration card",en:"Age 32, married, daughter aged 3, Antyodaya ration card"},
-  answers:{age:"26-40",gender:"f",state:"Madhya Pradesh",area:"gaon",occ:"grihini",income:"u1",category:"obc",ration:"aay",bank:"yes",house:"own",girl:"1-5",married:"yes",pregnant:"no",widow:"no",disability:"no",orphan:"no",existing:["none"]}},
+  answers:{age:"26-40",gender:"f",state:"Madhya Pradesh",area:"gaon",occ:"grihini",income:"u1",category:"obc",ration:"aay",bank:"yes",house:"own",girl:"1-5",businessIntent:"no",married:"yes",pregnant:"no",widow:"no",disability:"no",orphan:"no",migrant:"no",schoolChild:"no",toilet:"yes",shg:"no",existing:["none"]}},
  {name:{hi:"प्रिया — student लड़की",en:"Priya — student girl"},color:"#5b4bc4",initial:"प्रि",
   desc:{hi:"उम्र 19, UP के शहर में BSc की पढ़ाई, SC category",en:"Age 19, studying BSc in a UP city, SC category"},
-  answers:{age:"18-25",gender:"f",state:"Uttar Pradesh",area:"shahar",occ:"student",income:"1-2.5",category:"sc",ration:"none",bank:"yes",house:"rent",girl:"no",married:"no",pregnant:"no",widow:"no",disability:"no",level:"college",orphan:"no",existing:["none"]}}
+  answers:{age:"18-25",gender:"f",state:"Uttar Pradesh",area:"shahar",occ:"student",income:"1-2.5",category:"sc",ration:"none",bank:"yes",house:"rent",girl:"no",businessIntent:"no",married:"no",pregnant:"no",widow:"no",disability:"no",level:"college",orphan:"no",schoolChild:"no",existing:["none"]}}
 ];
 
 function showView(v){
@@ -1791,6 +2342,11 @@ function showView(v){
   $("navHome").setAttribute("aria-current", v==="home"?"page":"false");
   $("navBrowse").setAttribute("aria-current", v==="browse"?"page":"false");
   window.scrollTo({top:0});
+}
+function announce(msg){
+  var el = $("liveRegion"); if(!el) return;
+  el.textContent = "";
+  setTimeout(function(){ el.textContent = msg; }, 60);
 }
 function toast(msg){
   var el = $("toast"); el.textContent = msg; el.classList.add("show");
@@ -1840,6 +2396,9 @@ function renderHome(){
   $("browseTeaserBtn").textContent = t(UI.browseTeaserBtn);
   $("disclaimer").textContent = t(UI.disclaimer);
   $("footerLine").textContent = t(UI.footerLine)+" • "+UI.footerCount(SCHEMES.length);
+  var eraseBtnEl = $("eraseBtn"); if(eraseBtnEl) eraseBtnEl.textContent = t(UI.eraseBtn);
+  var eraseBoxEl = $("eraseBox"); if(eraseBoxEl) eraseBoxEl.innerHTML = "";
+  $("sheetClose").setAttribute("aria-label", LANG==="hi" ? "बंद करो" : "Close");
 }
 
 function docGuideHTML(){
@@ -1853,6 +2412,10 @@ function activeQuestions(){
   return QUESTIONS.filter(function(q){ return !q.showIf || q.showIf(answers); });
 }
 function startWizard(){ answers = {}; wizIndex = 0; showView("wizard"); renderQuestion(); }
+function updateMatchBar(){
+  var el = $("matchBar"); if(!el) return;
+  el.innerHTML = esc(UI.liveMatch(possibleCount(answers))) + ' <span class="matchsub">' + esc(t(UI.liveMatchSub)) + '</span>';
+}
 function renderQuestion(){
   var qs = activeQuestions();
   if(wizIndex >= qs.length){ showResults(); return; }
@@ -1862,6 +2425,7 @@ function renderQuestion(){
   $("wizPct").textContent = pct+"%";
   $("wizBar").style.width = pct+"%";
   $("wizProgress").setAttribute("aria-valuenow", pct);
+  updateMatchBar();
   $("wizBack").textContent = t(UI.back);
   $("wizBack").disabled = wizIndex===0;
   var isLast = wizIndex===qs.length-1;
@@ -1869,11 +2433,12 @@ function renderQuestion(){
   var hint = q.hint ? t(q.hint) : (q.type==="multi" ? t(UI.pickMany) : t(UI.pickOne));
   var speakQ = t(q.q) + " " + hint + (q.options ? " " + q.options.map(function(o){ return t(o.label); }).join(". ") : "");
   var html = '<h2>'+esc(t(q.q))+'</h2><p class="hint">'+esc(hint)+'</p>'+
+    (q.why ? '<p class="whyline"><b>'+esc(t(UI.whyAskLabel))+'</b> '+esc(t(q.why))+'</p>' : '')+
     '<div class="q-tools">'+sunoBtnHTML(speakQ)+
     (micSupported() ? '<button class="btn" id="micBtn">🎙 '+esc(t(UI.micBtn))+'</button>' : '')+
     '</div>'+(micSupported() ? '<p class="mic-note">'+esc(t(UI.micNote))+'</p><div class="micbox" id="micBox"></div>' : '');
   if(q.type==="select"){
-    html += '<label class="hidden" for="stateSel">'+esc(t(q.q))+'</label><select class="bigsel" id="stateSel">'+
+    html += '<label class="sr-only" for="stateSel">'+esc(t(q.q))+'</label><select class="bigsel" id="stateSel">'+
       '<option value="">'+(LANG==="hi"?"— राज्य चुनो —":"— Choose state —")+'</option>'+
       STATES.map(function(s){ return '<option value="'+esc(s)+'"'+(answers.state===s?" selected":"")+'>'+esc(s)+'</option>'; }).join("")+
       '</select>';
@@ -1890,7 +2455,7 @@ function renderQuestion(){
   if(micBtn) micBtn.addEventListener("click", function(){ startMic(q); });
   updateNextState(q);
   if(q.type==="select"){
-    $("stateSel").addEventListener("change", function(e){ answers.state = e.target.value; updateNextState(q); });
+    $("stateSel").addEventListener("change", function(e){ answers.state = e.target.value; updateNextState(q); updateMatchBar(); });
   } else {
     Array.prototype.forEach.call($("qcard").querySelectorAll(".opt"), function(btn){
       btn.addEventListener("click", function(){
@@ -1939,7 +2504,7 @@ function schemeCardHTML(m, opts){
   opts = opts || {};
   var s = m.scheme || m;
   var html = '<article class="scheme"><div class="scheme-top">'+catIcon(s.cat)+
-    '<div><h3>'+esc(t(s.name))+'</h3><div class="en-name">'+esc(LANG==="hi"?s.name.en:s.name.hi)+' • '+esc(t(CATS[s.cat]))+'</div></div></div>'+
+    '<div><h3>'+esc(t(s.name))+'</h3><div class="en-name"><span lang="'+(LANG==="hi"?"en":"hi")+'">'+esc(LANG==="hi"?s.name.en:s.name.hi)+'</span> • '+esc(t(CATS[s.cat]))+'</div></div></div>'+
     '<div class="benefit">'+esc(t(s.benefit))+'</div>'+
     (m.reasons ? '<span class="verdict '+verdictOf(m)+'">'+esc(verdictOf(m)==="pakka" ? t(UI.verdictPakka) : t(UI.verdictShayad))+'</span>' : '')+
     '<div class="badges">'+
@@ -2012,6 +2577,14 @@ function showResults(){
   renderResults();
   showView("results");
 }
+function postGuidesHTML(){
+  return '<h3 style="margin:26px 0 0">' + esc(t(UI.postGuideTitle)) + '</h3>' +
+    UI.postGuides.map(function(g){
+      return '<div class="postguide"><h3>' + esc(t(g.t)) + '</h3><ol>' +
+        (g.d[LANG] || g.d.hi).map(function(step){ return '<li>' + esc(step) + '</li>'; }).join("") +
+        '</ol></div>';
+    }).join("");
+}
 function renderResults(){
   if(!lastResult) return;
   var matched = lastResult.matched, already = lastResult.already;
@@ -2020,9 +2593,12 @@ function renderResults(){
   var html = '<div class="result-head"><h2>'+esc(t(UI.resultTitle))+'</h2>'+
     '<p>'+esc(UI.resultCount(matched.length))+' '+esc(t(UI.resultNote))+'</p>';
   html += '<div class="summarygrid">';
-  if(sum.cashPakka>0 || sum.cashShayad>0)
-    html += '<div class="sumcard"><b>'+esc(UI.cashPakka(fmtINR(sum.cashPakka)))+'</b><span>'+esc(t(UI.cashPakkaLabel))+
-      (sum.cashShayad>0 ? '<br />'+esc(UI.cashShayad(fmtINR(sum.cashShayad))) : '')+'</span></div>';
+  if(sum.cashPakka>0 || sum.cashShayad>0){
+    var headAmt = sum.cashPakka>0 ? sum.cashPakka : sum.cashShayad;
+    html += '<div class="sumcard"><b>'+esc(UI.cashPakka(fmtINR(headAmt)))+'</b><span>'+
+      esc(sum.cashPakka>0 ? t(UI.cashPakkaLabel) : t(UI.cashShayadLabel))+
+      (sum.cashPakka>0 && sum.cashShayad>0 ? '<br />'+esc(UI.cashShayad(fmtINR(sum.cashShayad))) : '')+'</span></div>';
+  }
   if(sum.cover>0)
     html += '<div class="sumcard"><b>'+esc(UI.coverLabel(fmtINR(sum.cover)))+'</b><span>'+esc(t(UI.coverSub))+'</span></div>';
   if(sum.loans.length)
@@ -2032,7 +2608,13 @@ function renderResults(){
     html += '<div class="sumcard"><b>'+esc(t(UI.subsidyLabel))+'</b><ul>'+
       sum.subsidies.map(function(s){ return '<li>'+esc(t(s.name))+'</li>'; }).join("")+
       (sum.seva>0 ? '<li>'+esc(UI.sevaLabel(sum.seva))+'</li>' : '')+'</ul></div>';
-  html += '</div></div>';
+  if(sum.perAcre.length)
+    html += '<div class="sumcard"><b>'+esc(t(UI.perAcreLabel))+'</b><ul>'+
+      sum.perAcre.map(function(s){ return '<li>'+esc(t(s.name))+' — '+esc(UI.perAcreAmt(fmtINR(s.perAcre)))+'</li>'; }).join("")+'</ul></div>';
+  if(sum.oneTime.length)
+    html += '<div class="sumcard"><b>'+esc(t(UI.oneTimeLabel))+'</b><ul>'+
+      sum.oneTime.map(function(s){ return '<li>'+esc(t(s.name))+' — '+esc(UI.oneTimeAmt(fmtINR(s.oneTime)))+'</li>'; }).join("")+'</ul></div>';
+  html += '</div><p class="totalpolicy">'+esc(t(UI.totalPolicy))+'</p></div>';
   html += '<div class="trust">'+t(UI.trust)+'</div>';
   html += '<div class="result-actions">'+
     '<button class="btn wa" id="shareAllBtn">'+esc(t(UI.shareAll))+'</button>'+
@@ -2043,6 +2625,18 @@ function renderResults(){
     html += '<div class="empty"><p>'+esc(t(UI.noResult))+'</p><button class="btn primary" id="emptyBrowse">'+esc(t(UI.browseTeaserBtn))+'</button></div>';
   }
   html += matched.map(function(m){ return schemeCardHTML(m, {results:true}); }).join("");
+  var sabke = lastResult.sabke || [];
+  if(sabke.length){
+    html += '<div class="sabke"><h3>'+esc(t(UI.sabkeTitle))+'</h3><p class="sub">'+esc(t(UI.sabkeSub))+'</p>'+
+      sabke.map(function(m){
+        var s = m.scheme;
+        return '<div class="sabke-item"><b>'+esc(t(s.name))+'</b><p>'+esc(t(s.benefit))+'</p>'+
+          '<p class="where"><b>'+esc(t(UI.whereLabel))+'</b> '+esc(t(s.where))+'</p>'+
+          '<div class="scheme-actions">'+sunoBtnHTML(t(s.name)+". "+t(s.benefit)+". "+t(UI.whereLabel)+" "+t(s.where))+
+          '<a class="btn primary" href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(t(UI.officialBtn))+'</a>'+
+          '<button class="btn wa" data-share="'+esc(s.id)+'">'+esc(t(UI.shareBtn))+'</button></div></div>';
+      }).join("")+'</div>';
+  }
   var cal = calendarData(matched);
   if(cal.length){
     var monthNames = LANG==="hi" ? MONTHS_HI : MONTHS_EN;
@@ -2096,7 +2690,9 @@ function renderResults(){
       });
     }, 0);
   }
+  if(matched.length) html += postGuidesHTML();
   $("view-results").innerHTML = html;
+  announce(UI.resultCount(matched.length));
   bindDocChecks($("view-results"));
   bindShareButtons($("view-results"));
   bindCardExtras($("view-results"));
@@ -2158,6 +2754,8 @@ function renderBrowse(){
       '<span class="more">'+esc(t(UI.more))+'</span></button>';
   }).join("");
   $("browseEmpty").classList.toggle("hidden", list.length>0);
+  $("searchBox").setAttribute("aria-label", t(UI.searchPh));
+  announce(LANG==="hi" ? (list.length+" योजनाएँ दिखाई जा रही हैं") : (list.length+" schemes shown"));
   Array.prototype.forEach.call($("browseGrid").querySelectorAll("[data-scheme]"), function(btn){
     btn.addEventListener("click", function(){ openDetail(btn.getAttribute("data-scheme")); });
   });
@@ -2169,6 +2767,7 @@ function openDetail(id){
   bindDocChecks($("sheetBody"));
   bindShareButtons($("sheetBody"));
   bindCardExtras($("sheetBody"));
+  $("overlay").setAttribute("aria-label", t(s.name));
   $("overlay").classList.add("open");
   $("sheetClose").focus();
 }
@@ -2197,18 +2796,20 @@ var SCHEME_EXTRA = {
   "standup":{type:"loan",loan:{max:10000000,def:1000000,rate:11,label:{hi:"₹10 लाख – ₹1 करोड़",en:"₹10 lakh – ₹1 crore"}}},
   "pmegp":{type:"subsidy"}, "suryaghar":{type:"subsidy",household:true}, "vishwakarma":{type:"subsidy"},
   "pmayg":{type:"subsidy",household:true,selfCheck:{hi:["क्या आपका नाम आवास survey list में है? पंचायत से confirm करें — सिर्फ़ आवेदन से घर नहीं मिलता"],en:["Is your name in the housing survey list? Confirm from Panchayat — just applying does not get a house"]}},
-  "pmayu":{type:"subsidy",household:true},
   "ujjwala":{type:"seva",household:true,selfCheck:{hi:["क्या घर में किसी के नाम पहले से LPG connection है? है तो नया नहीं मिलेगा"],en:["Does anyone in the house already have an LPG connection? If yes, a new one will not be given"]}},
   "gkay":{type:"seva",household:true}, "nal-se-jal":{type:"seva",household:true},
-  "jan-aushadhi":{type:"seva"}, "jandhan":{type:"seva"}, "eshram":{type:"seva"}, "pmkvy":{type:"seva"},
+   "jan-aushadhi":{type:"seva"}, "jandhan":{type:"seva"}, "pmkvy":{type:"seva"},
+  "eshram":{type:"seva",selfCheck:{hi:["यह card असंगठित कामगारों के लिए है — घरेलू कामगार (domestic worker), मज़दूर, रेहड़ी-पटरी, कारीगर आदि। PF/ESI कटता हो तो पात्र नहीं हैं"],en:["This card is for unorganised workers — domestic workers, labourers, street vendors, artisans etc. If PF/ESI is deducted, you are not eligible"]}},
+  "pmayu":{type:"subsidy",household:true,selfCheck:{hi:["परिवार में पहले से पक्का घर नहीं होना चाहिए — नगर पालिका से confirm करें"],en:["Family should not already own a pucca house — confirm from municipality"]}},
+  "kanya-sumangala":{type:"cash",household:true,selfCheck:{hi:["हर stage पर अलग आवेदन होता है; पहले के stages में registration हुआ था तो अगली किस्त के लिए आवेदन करें — mksy.up.gov.in पर status check करें"],en:["Separate application at each stage; if registered in earlier stages, apply for the next instalment — check status on mksy.up.gov.in"]}},
   "matru-vandana":{type:"cash",selfCheck:{hi:["यह सहायता पहले बच्चे पर है (दूसरी बेटी पर ₹6,000) — आँगनवाड़ी से अपनी स्थिति confirm करें"],en:["This assistance is for first child (₹6,000 for second girl) — confirm your situation at Anganwadi"]}},
   "ladli-behna":{type:"cash",monthly:1500,selfCheck:{hi:["नए registration अभी बंद हैं — अगर पहले से पंजीकृत हैं तभी किस्त आएगी, status check करें"],en:["New registration is closed — instalment only if already registered, check status"]}},
   "ladki-bahin":{type:"cash",monthly:1500,selfCheck:{hi:["नए आवेदन बंद हैं — पहले से पंजीकृत हैं तो e-KYC पूरा करें"],en:["New applications closed — if already registered, complete e-KYC"]}},
   "maiya-samman":{type:"cash",monthly:2500},
-  "widow-pension":{type:"cash",monthly:1000}, "oldage-pension":{type:"cash",monthly:1000},
-  "divyang-pension":{type:"cash",monthly:1000}, "bal-seva":{type:"cash",monthly:2500},
-  "kanya-sumangala":{type:"cash",household:true}, "ladli-laxmi":{type:"cash",household:true},
-  "sukanya":{type:"cash",household:true}
+  "widow-pension":{type:"cash",monthly:300}, "oldage-pension":{type:"cash",monthly:200},
+  "divyang-pension":{type:"cash",monthly:375}, "bal-seva":{type:"cash",monthly:2500},
+  "ladli-laxmi":{type:"cash",household:true},
+  "sukanya":{type:"seva",household:true}
 };
 SCHEMES.forEach(function(s){
   var x = SCHEME_EXTRA[s.id];
@@ -2226,42 +2827,92 @@ function verdictOf(m){
   if(m.caution || s.selfCheck) return "shayad";
   return "pakka";
 }
+/* Saal ke total ki ek hi policy: sirf type=cash ki har-saal rakam.
+   Pension group, scholarship group aur baccha-sahayata group me se
+   sirf sabse badi EK rakam gini jati hai (ek samay par ek hi milti hai;
+   UP card ki kul rakam me kendra hissa shamil hai). Ek-baari rakam
+   (oneTime), prati-ekad (perAcre), loan aur subsidy total me nahi. */
+var CASH_GROUPS = [
+  ["widow-pension","oldage-pension","divyang-pension","up-widow-pension","up-oldage-pension",
+   "up-divyang-pension","bihar-vridhjan","gj-ganga-swarupa","sevana-kl","mh-niradhar","ladli-hr","mahtari-cg"],
+  ["nsp","up-scholarship","postmatric","csss","pragati","saksham","yasasvi","ishan-uday","nmms"],
+  ["bal-seva","mission-vatsalya","palanhar-rj"]
+];
 function cashTotals(matched){
-  var pakka = 0, shayad = 0, ids = {};
+  var pakka = 0, shayad = 0, byId = {}, excluded = {};
+  matched.forEach(function(m){ byId[m.scheme.id] = m; });
+  CASH_GROUPS.forEach(function(group){
+    var present = group.filter(function(id){ return byId[id] && (byId[id].scheme.annual||0)>0; });
+    if(present.length<2) return;
+    present.sort(function(x,y){
+      var d = (byId[y].scheme.annual||0) - (byId[x].scheme.annual||0);
+      if(d!==0) return d;
+      return verdictOf(byId[x])==="pakka" ? -1 : 1;
+    });
+    present.slice(1).forEach(function(id){ excluded[id] = true; });
+  });
   matched.forEach(function(m){
-    ids[m.scheme.id] = true;
-    if(verdictOf(m)==="pakka") pakka += (m.scheme.annual||0);
-    else shayad += (m.scheme.annual||0);
+    var s = m.scheme;
+    if(excluded[s.id]) return;
+    if(s.type && s.type!=="cash") return;
+    if(verdictOf(m)==="pakka") pakka += (s.annual||0);
+    else shayad += (s.annual||0);
   });
   /* AP Annadata ke ₹20,000 me PM-KISAN ke ₹6,000 shamil hain — do baar na ginein */
-  if(ids["annadata-ap"] && ids["pmkisan"]){
+  if(byId["annadata-ap"] && byId["pmkisan"]){
     if(pakka>=6000) pakka -= 6000; else shayad = Math.max(0, shayad-6000);
   }
   return {pakka:pakka, shayad:shayad};
 }
 function benefitSummary(matched){
-  var cash = cashTotals(matched), cover = 0, loans = [], subsidies = [], seva = 0;
+  var cash = cashTotals(matched), healthCover = 0, otherCover = 0;
+  var loans = [], subsidies = [], seva = 0, perAcre = [], oneTime = [];
   matched.forEach(function(m){
     var s = m.scheme;
-    if(s.type==="insurance" && s.cover) cover += s.cover;
+    if(s.type==="insurance" && s.cover){
+      /* Ilaaj cover ek hi baar — PM-JAY / MAA / Swasthya Sathi me sabse bada ek */
+      if(["pmjay","maa-rj","swasthya-sathi-wb"].indexOf(s.id)>=0) healthCover = Math.max(healthCover, s.cover);
+      else otherCover += s.cover;
+    }
     else if(s.type==="loan") loans.push(s);
     else if(s.type==="subsidy") subsidies.push(s);
     else if(s.type==="seva") seva++;
+    if(s.perAcre) perAcre.push(s);
+    if(s.oneTime) oneTime.push(s);
   });
-  return {cashPakka:cash.pakka, cashShayad:cash.shayad, cover:cover, loans:loans, subsidies:subsidies, seva:seva};
+  return {cashPakka:cash.pakka, cashShayad:cash.shayad, cover:healthCover+otherCover,
+          loans:loans, subsidies:subsidies, seva:seva, perAcre:perAcre, oneTime:oneTime};
 }
 var CONFLICTS = [
   {a:"annadata-ap",b:"pmkisan",msg:{hi:"अन्नदाता के ₹20,000 में PM-KISAN के ₹6,000 शामिल हैं — कुल सहायता में दोनों अलग-अलग नहीं जुड़ेंगे।",en:"Annadata's ₹20,000 includes PM-KISAN's ₹6,000 — both will not add separately in total."}},
+  {a:"pmjay",b:"swasthya-sathi-wb",msg:{hi:"Ayushman (PM-JAY) और स्वास्थ्य साथी दोनों इलाज cover हैं — अस्पताल में कौन-सा card चलेगा, वहाँ confirm करें। कुल cover में सबसे बड़ा एक ही गिना गया है।",en:"Ayushman (PM-JAY) and Swasthya Sathi are both treatment covers — confirm at hospital which card works. Only the biggest one is counted in total cover."}},
+  {a:"namo-shetkari-mh",b:"mh-karjmafi-2026",msg:{hi:"फसल ऋण माफ़ी लेने पर नमो शेतकरी की राशि एक साल रुकने की बात है — bank से लिखित में confirm करके ही फैसला लें।",en:"On taking crop loan waiver, Namo Shetkari amount may pause for a year — decide only after confirming in writing from the bank."}},
   {a:"pmjay",b:"maa-rj",msg:{hi:"Ayushman (PM-JAY) और राजस्थान MAA दोनों इलाज cover हैं — अस्पताल में कौन-सा card चलेगा, वहाँ confirm करें।",en:"Ayushman (PM-JAY) and Rajasthan MAA are both treatment covers — confirm at hospital which card works."}},
-  {a:"ladli-hr",b:"oldage-pension",msg:{hi:"लाडली भत्ता 45 साल से 15 साल तक है, उसके बाद वृद्धावस्था पेंशन शुरू होती है — दोनों एक साथ नहीं मिलते।",en:"Ladli allowance is for 15 years from age 45, then old-age pension starts — both are not given together."}},
-  {a:"sevana-kl",b:"oldage-pension",msg:{hi:"केरल सेवना पेंशन और दूसरी वृद्धावस्था पेंशन एक साथ मिलेगी या नहीं — पंचायत कार्यालय से confirm करें।",en:"Whether Kerala Sevana pension and another old-age pension come together — confirm from Panchayat office."}},
-  {a:"sevana-kl",b:"widow-pension",msg:{hi:"केरल सेवना पेंशन और विधवा पेंशन एक साथ मिलेगी या नहीं — पंचायत कार्यालय से confirm करें।",en:"Whether Kerala Sevana pension and widow pension come together — confirm from Panchayat office."}},
-  {a:"mahtari-cg",b:"widow-pension",msg:{hi:"महतारी वंदन में अगर पेंशन ₹1,000 से कम है तो सिर्फ़ अंतर की राशि मिलती है — कुल ₹1,000 होता है।",en:"In Mahtari Vandan, if pension is below ₹1,000 only the balance is paid — total becomes ₹1,000."}},
-  {a:"subhadra-od",b:"widow-pension",msg:{hi:"सुभद्रा में ₹1,500/माह या ज़्यादा पेंशन होने पर पात्रता नहीं रहती — अपनी पेंशन राशि check करें।",en:"In Subhadra, pension of ₹1,500/month or more removes eligibility — check your pension amount."}}
+  {a:"subhadra-od",b:"widow-pension",msg:{hi:"सुभद्रा में ₹1,500/माह या ज़्यादा पेंशन होने पर पात्रता नहीं रहती — अपनी पेंशन राशि check करें।",en:"In Subhadra, pension of ₹1,500/month or more removes eligibility — check your pension amount."}},
+  {a:"aay",b:"gkay",msg:{hi:"अंत्योदय (AAY) का 35 किलो अनाज वही मुफ़्त राशन है — PM गरीब कल्याण के ऊपर अलग से अतिरिक्त अनाज नहीं जुड़ता।",en:"Antyodaya (AAY) 35 kg grain is the same free ration — it does not add extra grain over PM Garib Kalyan."}},
+  {a:"onorc",b:"gkay",msg:{hi:"ONORC से वही राशन दूसरी जगह मिलता है — कुल अनाज बढ़ता नहीं है, परिवार का हिस्सा घर पर मिलता रहेगा।",en:"ONORC gives the same ration at another place — total grain does not increase; family's share continues at home."}},
+  {a:"mission-vatsalya",b:"bal-seva",msg:{hi:"मिशन वात्सल्य और UP बाल सेवा दोनों बच्चे की सहायता हैं — दोनों एक साथ मिलेगी या नहीं, ज़िला बाल संरक्षण इकाई से confirm करें।",en:"Mission Vatsalya and UP Bal Seva are both child assistance — confirm from District Child Protection Unit whether both come together."}},
+  {a:"mission-vatsalya",b:"palanhar-rj",msg:{hi:"मिशन वात्सल्य और राजस्थान पालनहार दोनों बच्चे की सहायता हैं — दोनों एक साथ मिलेगी या नहीं, ज़िला कार्यालय से confirm करें।",en:"Mission Vatsalya and Rajasthan Palanhar are both child assistance — confirm from district office whether both come together."}}
+];
+var CONFLICT_GROUPS = [
+  {ids:["nsp","up-scholarship","postmatric","csss","pragati","saksham","yasasvi","ishan-uday"],
+   msg:{hi:"ये scholarship एक ही पढ़ाई/fees के लिए हैं — सब एक साथ नहीं मिलतीं, जो सबसे ज़्यादा फायदेमंद हो वही एक चुनें। साल के कुल में सबसे बड़ी एक ही गिनी गई है।",
+        en:"These scholarships are for the same studies/fees — all do not come together; choose the one most beneficial. Only the biggest one is counted in the yearly total."}},
+  {ids:["widow-pension","oldage-pension","divyang-pension","bihar-vridhjan","gj-ganga-swarupa","sevana-kl","mh-niradhar","ladli-hr","mahtari-cg"],
+   msg:{hi:"एक समय पर एक ही सामाजिक सुरक्षा पेंशन मिलती है — विधवा/वृद्धावस्था/दिव्यांग/राज्य पेंशन में से जो लागू हो, वही एक चुनें। साल के कुल में सबसे बड़ी एक ही गिनी गई है।",
+        en:"Only one social security pension is given at a time — choose the one that applies among widow/old-age/disability/state pension. Only the biggest one is counted in the yearly total."}},
+  {ids:["atal","shram-maandhan","kisan-maandhan","nps-traders"],
+   msg:{hi:"अटल पेंशन और मानधन योजनाओं में से एक ही चुनें — PM श्रम योगी मानधन NPS सदस्यों को नहीं मिलता, और दो मानधन योजनाएँ साथ नहीं चलतीं।",
+        en:"Choose only one among Atal Pension and Maandhan schemes — PM Shram Yogi Maandhan is not for NPS members, and two Maandhan schemes do not run together."}}
 ];
 function conflictWarnings(matched){
   var ids = {}; matched.forEach(function(m){ ids[m.scheme.id]=true; });
-  return CONFLICTS.filter(function(c){ return ids[c.a] && ids[c.b]; });
+  var out = CONFLICTS.filter(function(c){ return ids[c.a] && ids[c.b]; });
+  CONFLICT_GROUPS.forEach(function(g){
+    var n = g.ids.filter(function(id){ return ids[id]; }).length;
+    if(n>=2) out.push({msg:g.msg});
+  });
+  return out;
 }
 function emiCalc(principal, annualRatePct, months){
   if(principal<=0 || months<=0) return 0;
@@ -2279,6 +2930,7 @@ function calendarData(matched){
     if(s.monthly) rows.push({scheme:s, months:[0,1,2,3,4,5,6,7,8,9,10,11], note:{hi:"हर महीने लगभग ₹"+fmtINR(s.monthly),en:"about ₹"+fmtINR(s.monthly)+" every month"}});
     else if(s.id==="pmkisan") rows.push({scheme:s, months:[3,7,11], note:{hi:"साल में 3 किस्तें (अप्रैल–जुलाई, अगस्त–नवंबर, दिसंबर–मार्च अवधि)",en:"3 instalments a year (Apr–Jul, Aug–Nov, Dec–Mar periods)"}});
     else if(s.id==="subhadra-od") rows.push({scheme:s, months:[2,7], note:{hi:"₹5,000 महिला दिवस (मार्च) + ₹5,000 राखी पूर्णिमा (अगस्त) के आसपास",en:"₹5,000 around Women's Day (Mar) + ₹5,000 around Rakhi Purnima (Aug)"}});
+    else if(s.id==="namo-shetkari-mh") rows.push({scheme:s, months:[3,7,11], note:{hi:"साल में 3 किस्तें, PM-KISAN की किस्तों के आस-पास (लगभग)",en:"3 instalments a year, around PM-KISAN instalments (approx.)"}});
     else if(s.id==="annadata-ap") rows.push({scheme:s, months:[], note:{hi:"साल में 3 किस्तें — तारीख़ portal पर देखें",en:"3 instalments a year — see dates on portal"}});
   });
   return rows;
@@ -2430,7 +3082,7 @@ function matchVoice(transcript, q){
   var numMatch = text.match(/\d+/);
   if(q.id==="age" && numMatch){
     var age = +numMatch[0];
-    return age<18?"u18":age<=25?"18-25":age<=40?"26-40":age<=50?"41-50":age<=59?"51-59":age<=69?"60-69":"70plus";
+    return age<18?"u18":age<=25?"18-25":age<=40?"26-40":age<=50?"41-50":age<=59?"51-59":age<=69?"60-69":age<=79?"70-79":"80plus";
   }
   if(q.id==="income" && numMatch){
     var lakh = +numMatch[0];
@@ -2488,7 +3140,7 @@ function checkScam(raw){
   var low = " " + text.toLowerCase() + " ";
   var reasons = [], score = 0;
   function flag(points, hi, en){ score += points; reasons.push({hi:hi, en:en}); }
-  var urls = text.match(/https?:\/\/[^\s]+|www\.[^\s]+|[a-z0-9-]+\.[a-z]{2,}(?:\/[^\s]*)?/gi) || [];
+  var urls = text.match(/https?:\/\/[^\s]+|www\.[^\s]+|[a-z][a-z0-9-]*(?:\.[a-z][a-z0-9-]*)*\.[a-z]{2,}(?:\/[^\s]*)?/gi) || [];
   var hasGovLink = false, hasBadLink = false;
   urls.forEach(function(u){
     var host = u.toLowerCase().replace(/^https?:\/\//,"").replace(/^www\./,"").split("/")[0];
@@ -2523,7 +3175,7 @@ function checkScam(raw){
 }
 function scamHTML(prefix){
   return '<div class="scam"><h3>🛡 '+esc(t(UI.scamTitle))+'</h3><p class="sub">'+esc(t(UI.scamSub))+'</p>'+
-    '<label class="hidden" for="'+prefix+'Text">'+esc(t(UI.scamTitle))+'</label>'+
+    '<label class="sr-only" for="'+prefix+'Text">'+esc(t(UI.scamTitle))+'</label>'+
     '<textarea id="'+prefix+'Text" rows="4" placeholder="'+esc(t(UI.scamPh))+'"></textarea>'+
     '<div class="result-actions"><button class="btn primary" id="'+prefix+'Btn">'+esc(t(UI.scamCheck))+'</button>'+
     '<button class="btn" id="'+prefix+'Example">'+esc(t(UI.scamExample))+'</button></div>'+
@@ -2556,6 +3208,7 @@ var SYNONYMS = {
   vidhwa:["widow-pension","orunodoi-as","sevana-kl"], widow:["widow-pension"],
   budhapa:["oldage-pension","vayoshri","sevana-kl","ladli-hr"], bujurg:["oldage-pension","vayoshri","pmjay"],
   pension:["widow-pension","oldage-pension","divyang-pension","ladli-hr","sevana-kl","atal","kisan-maandhan","shram-maandhan"],
+  samajik:["widow-pension","oldage-pension","divyang-pension"], sahayata:["widow-pension","oldage-pension","divyang-pension"],
   beti:["sukanya","kanya-sumangala","ladli-laxmi","kanya-utthan","kanyashree-wb","lado-rj","vahli-dikri-gj","pragati","kalyana-ts"],
   ladki:["sukanya","kanya-sumangala","kanyashree-wb","pragati","ladli-laxmi"],
   batai:["kcc","krishak-durghatna-up","annadata-ap"], kisan:["pmkisan","kcc","fasal","annadata-ap","rythu-bharosa-ts","pdmc","kisan-maandhan"],
@@ -2575,6 +3228,29 @@ var SYNONYMS = {
   mahila:["annapurna-wb","gruha-lakshmi-ka","mawan-dhian-pb","subhadra-od","magalir-tn","mahtari-cg","ladli-behna","ladki-bahin","maiya-samman","shakti-ka","orunodoi-as"],
   baccha:["bal-seva","palanhar-rj","pmcares-children","lado-rj"], anath:["bal-seva","palanhar-rj","pmcares-children"]
 };
+[["vidhwa",["gj-ganga-swarupa","mh-niradhar"]],["widow",["gj-ganga-swarupa"]],
+ ["budhapa",["bihar-vridhjan"]],["bujurg",["bihar-vridhjan"]],
+ ["pension",["bihar-vridhjan","gj-ganga-swarupa","mh-niradhar","nps-traders"]],
+ ["beti",["bihar-kanya-vivah"]],["shadi",["bihar-kanya-vivah"]],["vivah",["bihar-kanya-vivah"]],
+ ["ration",["aay","onorc"]],["antyodaya",["aay","onorc"]],["khana",["pm-poshan"]],
+ ["poshan",["pm-poshan"]],["midday",["pm-poshan"]],["bus",["delhi-pink-bus"]],
+ ["shauchalay",["sbm-ihhl"]],["toilet",["sbm-ihhl"]],["samooh",["day-nrlm"]],["shg",["day-nrlm"]],
+ ["karz",["mh-karjmafi-2026","pm-vidyalaxmi","bihar-bscc","up-yuva-udyami"]],
+ ["karjmafi",["mh-karjmafi-2026"]],["mafi",["mh-karjmafi-2026"]],
+ ["loan",["pm-vidyalaxmi","bihar-bscc","up-yuva-udyami"]],
+ ["scholarship",["csss"]],["padhai",["csss","pm-vidyalaxmi","bihar-bscc"]],
+ ["dukaan",["nps-traders","up-yuva-udyami"]],["vyapari",["nps-traders"]],
+ ["business",["up-yuva-udyami"]],["berozgar",["up-yuva-udyami"]],
+ ["anath",["mission-vatsalya"]],["baccha",["mission-vatsalya","pm-poshan"]],
+ ["mahila",["delhi-pink-bus","day-nrlm","gj-ganga-swarupa"]],
+ ["pension",["up-widow-pension","up-oldage-pension","up-divyang-pension"]],
+ ["vidhwa",["up-widow-pension"]],["budhapa",["up-oldage-pension"]],["divyang",["up-divyang-pension"]],
+ ["namo",["namo-shetkari-mh"]],["shetkari",["namo-shetkari-mh"]],["kisan",["namo-shetkari-mh","rythu-bima-ts"]],
+ ["rythu",["rythu-bima-ts","rythu-bharosa-ts"]],["bima",["rythu-bima-ts"]],
+ ["swasthya",["swasthya-sathi-wb"]],["sathi",["swasthya-sathi-wb"]],["ilaaj",["swasthya-sathi-wb"]]
+].forEach(function(pair){
+  SYNONYMS[pair[0]] = (SYNONYMS[pair[0]]||[]).concat(pair[1]);
+});
 function schemeMatchesQuery(s, q){
   if(!q) return true;
   var hay = (s.name.hi+" "+s.name.en+" "+s.benefit.hi+" "+s.benefit.en+" "+t(CATS[s.cat])+" "+CATS[s.cat].en).toLowerCase();
@@ -2602,32 +3278,31 @@ function familySummary(){
   var mainIds = {}, mainCash = 0;
   if(lastResult){
     lastResult.matched.forEach(function(m){ mainIds[m.scheme.id]=true; });
-    mainCash = cashTotals(lastResult.matched).pakka;
+    var mc = cashTotals(lastResult.matched);
+    mainCash = mc.pakka + mc.shayad;
   }
   var seen = {}, total = mainCash, perMember = [], allDocs = {};
   if(lastResult) lastResult.matched.forEach(function(m){ m.scheme.docs.forEach(function(d){ allDocs[d]=true; }); });
   familyMembers.forEach(function(m){
     var res = matchAll(memberAnswers(m));
-    var cash = 0, names = [];
+    var kept = [];
     res.matched.forEach(function(x){
       var s = x.scheme;
-      names.push(s);
       s.docs.forEach(function(d){ allDocs[d]=true; });
+      /* Ghar ki yojana pure parivar me ek hi baar */
       if(HOUSEHOLD_IDS[s.id] && (mainIds[s.id] || seen[s.id])) return;
-      if(seen[s.id] && HOUSEHOLD_IDS[s.id]) return;
       seen[s.id] = true;
-      if(verdictOf(x)==="pakka") cash += (s.annual||0);
+      kept.push(x);
     });
-    /* Annadata + PM-KISAN double count rokna (parivar star par) */
-    var ids = {}; res.matched.forEach(function(x){ ids[x.scheme.id]=true; });
-    if(ids["annadata-ap"] && (ids["pmkisan"] || mainIds["pmkisan"]) && cash>=6000) cash -= 6000;
+    var ct = cashTotals(kept);
+    var cash = ct.pakka + ct.shayad;
     total += cash;
-    perMember.push({member:m, schemes:names, cash:cash});
+    perMember.push({member:m, schemes:kept.map(function(x){ return x.scheme; }), cash:cash});
   });
   return {perMember:perMember, total:total, docs:Object.keys(allDocs)};
 }
 function familyHTML(){
-  var ageOpts = [["u18","18 से कम / Below 18"],["18-25","18–25"],["26-40","26–40"],["41-50","41–50"],["51-59","51–59"],["60-69","60–69"],["70plus","70+"]];
+  var ageOpts = [["u18","18 से कम / Below 18"],["18-25","18–25"],["26-40","26–40"],["41-50","41–50"],["51-59","51–59"],["60-69","60–69"],["70-79","70–79"],["80plus","80+"]];
   var relOpts = [["spouse",t(UI.relSpouse)],["parent",t(UI.relParent)],["child",t(UI.relChild)],["other",t(UI.relOther)]];
   var html = '<div class="family"><h3>👨‍👩‍👧 '+esc(t(UI.familyTitle))+'</h3><p class="sub">'+esc(t(UI.familySub))+'</p>'+
     '<div class="family-form">'+
@@ -2812,6 +3487,32 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-font]"), function(
   b.addEventListener("click", function(){ setFontScale(+b.getAttribute("data-font")); });
 });
 $("posterBtn").addEventListener("click", function(){ enterPrintMode("poster"); });
+/* ---------- Erase my data ---------- */
+function eraseMyData(){
+  try{
+    var keys = [];
+    for(var i=0;i<localStorage.length;i++){
+      var k = localStorage.key(i);
+      if(k && k.indexOf("sarkarisaathi")===0) keys.push(k);
+    }
+    keys.forEach(function(k){ localStorage.removeItem(k); });
+  }catch(e){}
+  answers = {}; haveDocs = {}; lastResult = null;
+  document.documentElement.style.setProperty("--fs", 1);
+  Array.prototype.forEach.call(document.querySelectorAll("[data-font]"), function(b){
+    b.setAttribute("aria-pressed", String(+b.getAttribute("data-font")===1));
+  });
+  $("eraseBox").innerHTML = "";
+  if(currentView==="wizard" || currentView==="results") showView("home");
+  toast(t(UI.eraseDone));
+}
+$("eraseBtn").addEventListener("click", function(){
+  $("eraseBox").innerHTML = '<span class="eraseask">'+esc(t(UI.eraseAsk))+'</span> '+
+    '<button class="btn erasebtn" id="eraseYes" type="button">'+esc(t(UI.eraseYes))+'</button> '+
+    '<button class="btn erasebtn" id="eraseNo" type="button">'+esc(t(UI.eraseNo))+'</button>';
+  $("eraseYes").addEventListener("click", eraseMyData);
+  $("eraseNo").addEventListener("click", function(){ $("eraseBox").innerHTML = ""; });
+});
 initFont();
 initPWA();
 renderHome();

@@ -7,11 +7,11 @@
 
 ![SarkariSaathi home screen](screenshot.png)
 
-Crores of Indians miss government welfare schemes simply because they don't know the schemes exist, or can't understand eligibility rules written in complex English. Even for Ayushman Bharat, only 62% of eligible families had heard of it (11,618-household study, *Health Policy and Planning*, 2019–20 data). myScheme lists 5,270+ schemes but asks 9+ profile fields and gives no match reasons. SarkariSaathi fixes that in Hindi, in two minutes.
+Crores of Indians miss government welfare schemes simply because they don't know the schemes exist, or can't understand eligibility rules written in complex English. Even for Ayushman Bharat, only 62% of eligible families had heard of it (11,618-household study, *Health Policy and Planning*, 2019–20 data). myScheme lists 4,700+ schemes but asks 9+ profile fields and gives no match reasons. SarkariSaathi fixes that in Hindi, in two minutes.
 
 ## What it does
 
-Answer simple questions — age, gender, state, occupation, income, family — in a friendly step-by-step wizard (type, tap, or **speak in Hindi**), and SarkariSaathi matches you against **74 real government schemes** (central + state) using a rule-based eligibility engine. For every matched scheme you get:
+Answer simple questions — age, gender, state, occupation, income, family — in a friendly step-by-step wizard (type, tap, or **speak in Hindi**), and SarkariSaathi matches you against **98 real government schemes** (central + state) using a rule-based eligibility engine. For every matched scheme you get:
 
 - The benefit in clear, big text (e.g. PM-KISAN ₹6,000/year, Ladli Behna ₹1,500/month, Ayushman ₹5 lakh cover)
 - **"Aap kyun eligible hain"** — the exact answers that matched you, with honest **Pakka milega / Shayad milega** verdicts
@@ -27,13 +27,13 @@ Answer simple questions — age, gender, state, occupation, income, family — i
 - **Scam checker** — paste an SMS/WhatsApp message; flags OTP/fee asks, .apk links and fake domains; fraud helpline 1930
 - **Offline PWA** — installable, works without internet after first load; no login, answers never leave the phone
 - Font-size toggle (A−/A/A+/A++), Hinglish search ("vidhwa", "budhapa", "beti"), big tap targets, mobile-first
-- **Honesty by design:** amounts verified against official sources (230+ pages researched: scheme portals, PIB, myScheme, competitor audit); unverified figures are softened with "official portal par confirm karein"; every card shows last-checked date; clear Hindi disclaimer. This is not a government website.
+- **Honesty by design:** amounts verified against official sources (500+ pages and repos researched: scheme portals, PIB, myScheme, competitor audit); unverified figures are softened with "official portal par confirm karein"; every card shows last-checked date; clear Hindi disclaimer. This is not a government website.
 
 ## How it works
 
 ```mermaid
 flowchart LR
-    A[Hindi wizard<br/>tap / type / voice] --> B[Rule engine<br/>74 schemes, rules as data]
+    A[Hindi wizard<br/>tap / type / voice] --> B[Rule engine<br/>98 schemes, rules as data]
     B --> C[Matched schemes<br/>why-you-match reasons]
     B --> D[Near-miss<br/>one condition to fix]
     C --> E[Documents readiness<br/>+ unlock ranking]
