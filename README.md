@@ -43,8 +43,25 @@ flowchart LR
 
 Single self-contained HTML file, vanilla JavaScript, zero backend, zero login, no CDN libraries. Deployed on GitHub Pages with a network-first service worker so scheme data never goes stale.
 
+## How to run locally
+
+SarkariSaathi is a single-file PWA — the whole app lives in `index.html`, with `manifest.json` and `sw.js` alongside it for offline install. No build step, no dependencies, no backend.
+
+1. **Quickest:** open `index.html` in a browser (double-click it, or drag it into a browser window).
+2. **Serve the folder** with any static server — for example:
+
+   ```bash
+   npx serve .
+   ```
+
+   Then open the URL it prints (usually http://localhost:3000). Prefer this route when testing the service worker and offline install, since browsers only register service workers on `localhost` or HTTPS.
+
 ## Data & verification
 
 Scheme amounts, eligibility, documents and helplines were verified scheme-by-scheme against official sources (myscheme.gov.in, ministry/state portals, PIB) in Dec 2026 — including corrections like PMJJBY ₹436 / PMSBY ₹20 premiums, Mudra Tarun Plus ₹20 lakh, SVANidhi ₹15k/25k/50k tiers, Ayushman for all 70+ (helpline 14555), and VB-G RAM G replacing MGNREGA. Engine boundary tests (age 59 vs 60, income at cap, state-only triggers, double-count guards) pass in CI-style Node tests during development.
 
 *Guidance only — always confirm on the official .gov.in website or at a CSC centre before applying. Never share OTP, PIN or money with anyone claiming to help with a scheme.*
+
+---
+
+Built during **Rack It Up 2026** · Live demo: https://abhiyadavj2006-del.github.io/sarkarisaathi/
