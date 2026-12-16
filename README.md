@@ -35,7 +35,7 @@ Answer simple questions — age, gender, state, occupation, income, family — i
 
 ```mermaid
 flowchart LR
-    A[Hindi wizard<br/>tap / type / voice] --> B[Rule engine<br/>98 schemes, rules as data]
+    A[Hindi wizard<br/>tap / type / voice] --> B[Rule engine<br/>118 schemes, rules as data]
     B --> C[Matched schemes<br/>why-you-match reasons]
     B --> D[Near-miss<br/>one condition to fix]
     C --> E[Documents readiness<br/>+ unlock ranking]
@@ -57,4 +57,4 @@ Scheme amounts, eligibility, documents and helplines were verified scheme-by-sch
 - New: In-app "Semi-final me kya naya hai" changelog + semi-finalist badge
 - Improved: Parser hardened against negation/relative-fact mistakes (37-case regression suite, personas unchanged)
 - Improved: Scheme data re-checked against official sources; unverified figures remain softened
-- Not changed: 98 schemes, no login, offline PWA, family mode, scam checker, tap/type answers stay on the phone (voice uses browser speech service)
+- Coverage: 118 schemes (62 central/all-India + 56 state, 30 states/UT), no login, offline PWA, family mode, scam checker, tap/type answers stay on the phone (voice uses browser speech service)

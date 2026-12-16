@@ -1,6 +1,6 @@
 // SarkariSaathi service worker: network-first so scheme data never goes stale,
 // cache fallback so the app works offline after first load.
-const CACHE = 'sarkarisaathi-v5-semifinal';
+const CACHE = 'sarkarisaathi-v6-118schemes';
 const CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {

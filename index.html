@@ -785,10 +785,12 @@ var UI = {
   whatsNewTitle:{hi:"Semi-final में क्या नया है? (16 Dec 2026)",en:"What is new in the semi-final version? (16 Dec 2026)"},
   whatsNew:{hi:["नया: \u201Cअपनी बात अपने शब्दों में लिखो\u201D — Hinglish/Hindi में लिखो, app जवाब समझकर भरेगा, आप confirm करोगे, फिर सिर्फ़ बचे सवाल पूछे जाएँगे।",
                 "नया: बड़ी योजनाओं पर official website की असली line (quote) और उसका source link — ताकि आप खुद check कर सको कि जानकारी कहाँ से आई।",
+                "नया: 20 और चल रही योजनाएँ जुड़ीं — अब कुल 118 योजनाएँ (PM-JANMAN, निक्षय पोषण, UDID card, NAMASTE, apprenticeship, Tele-MANAS, हरियाणा लाड़ो लक्ष्मी, दिल्ली लक्ष्मी समेत), हर एक official source से checked।",
                 "सुधार: जानकारी फिर से official sources से check की गई; जो verify नहीं हुआ, वह \u201Cलगभग — official portal पर confirm करें\u201D ही रहेगा।",
                 "वही पुराना भरोसा: कोई login नहीं, tap/type करके दिए जवाब phone पर ही रहते हैं (बोलकर जवाब देने पर आवाज़ browser की speech service से जाती है), बिना internet भी चलता है, OTP/PIN/पैसा कभी नहीं माँगते।"],
             en:["New: \u201CTell us in your own words\u201D — write in Hinglish/Hindi/English, the app understands and fills answers, you confirm, then only remaining questions are asked.",
                 "New: real lines (quotes) from official websites on major schemes, with source links — so you can check where information came from.",
+                "New: 20 more running schemes added — now 118 schemes in total (including PM-JANMAN, Nikshay Poshan, UDID card, NAMASTE, apprenticeship, Tele-MANAS, Haryana Lado Lakshmi, Delhi Lakshmi), each checked against official sources.",
                 "Improved: information re-checked against official sources; anything unverified stays marked \u201Capprox. — confirm on official portal\u201D.",
                 "Same old trust: no login, tap/type answers stay on the phone (voice answers use the browser speech service), works offline, never asks OTP/PIN/money."]}
 };
@@ -866,7 +868,7 @@ var SCHEMES = [
 {id:"pmkisan",cat:"kisan",annual:6000,
  name:{hi:"PM किसान सम्मान निधि",en:"PM-KISAN Samman Nidhi"},
  benefit:{hi:"हर साल ₹6,000 — ₹2,000 की 3 किस्तें सीधे bank account में",en:"₹6,000 every year — 3 instalments of ₹2,000 directly in bank account"},
- rules:{occ:["kisan"],land:true},
+ rules:{occ:["kisan"],land:true,age:[18,100]},
  docs:["aadhaar","bank","land","mobile"],
  where:{hi:"CSC centre, कृषि विभाग कार्यालय या pmkisan.gov.in",en:"CSC centre, agriculture office or pmkisan.gov.in"},
  steps:{hi:["Aadhaar, bank passbook और ज़मीन के कागज़ लेकर CSC centre जाएँ","e-KYC ज़रूर कराएँ — बिना e-KYC किस्त रुक जाती है","Registration के बाद किस्त सीधे account में आती है"],en:["Take Aadhaar, bank passbook and land papers to a CSC centre","Complete e-KYC — instalments stop without it","After registration, instalments come directly to your account"]},
@@ -954,7 +956,7 @@ var SCHEMES = [
 {id:"fasal",cat:"kisan",annual:0,
  name:{hi:"PM फसल बीमा योजना",en:"PM Fasal Bima Yojana"},
  benefit:{hi:"फसल खराब होने पर बीमा का पैसा — किसान premium: खरीफ 2%, रबी 1.5%, व्यावसायिक/बागवानी फसल 5% तक",en:"Insurance money if crop is damaged — farmer premium: kharif 2%, rabi 1.5%, commercial/horticultural crops up to 5%"},
- rules:{occ:["kisan"],land:true},
+ rules:{occ:["kisan"],land:true,age:[18,100]},
  docs:["aadhaar","bank","land"],
  where:{hi:"Bank, CSC centre या pmfby.gov.in",en:"Bank, CSC centre or pmfby.gov.in"},
  steps:{hi:["बुवाई के समय bank/CSC पर फसल का बीमा कराएँ — ज़्यादातर राज्यों में रबी नामांकन 31 Dec 2026 तक है, पर Maharashtra/Odisha/Himachal/West Bengal में 15 Dec 2026 को बंद हो चुका है और Bihar में 15 Jan 2027 तक है — अपने राज्य/फसल की तारीख़ confirm करें","खरीफ पर 2%, रबी पर 1.5% premium लगता है","फसल खराब हो तो 72 घंटे के अंदर सूचना दें और दावा (claim) करें, पैसा account में आएगा — मदद के लिए helpline 14447"],en:["Insure your crop at bank/CSC at sowing time — rabi enrolment is till 31 Dec 2026 in most states, but closed on 15 Dec 2026 in Maharashtra/Odisha/Himachal/West Bengal and open till 15 Jan 2027 in Bihar — confirm your state/crop date","Premium is 2% for kharif, 1.5% for rabi","If crop is damaged, inform within 72 hours and file a claim — money comes to your account; helpline 14447 for help"]},
@@ -1814,6 +1816,212 @@ SCHEMES.push(
  mistake:{hi:"Card में परिवार के किसी सदस्य का नाम छूटा हो तो उसका इलाज cashless नहीं होगा — नाम जुड़वाएँ।",en:"If a family member's name is missing in the card, their treatment will not be cashless — get the name added."},
  status:{hi:"Cover और शर्तें official portal पर confirm करें (Dec 2026)।",en:"Confirm cover and conditions on official portal (Dec 2026)."},
  url:"https://www.myscheme.gov.in"}
+);
+
+/* ===== Expansion 16 Dec 2026: verified running schemes added (user: sab yojna rakho).
+   Har scheme official source se checked 16 Dec 2026; band/merged schemes nahi jodi gayin. ===== */
+SCHEMES.push(
+{id:"pm-janman",cat:"awas",annual:0,route:"daftar",type:"seva",household:true,
+ name:{hi:"PM-JANMAN — PVTG जनजाति परिवारों के लिए",en:"PM-JANMAN — for PVTG tribal families"},
+ benefit:{hi:"75 विशेष रूप से कमज़ोर जनजाति समूहों (PVTG) के परिवारों को पक्का घर, नल-जल, बिजली, सड़क, आँगनवाड़ी और रोज़गार जैसी 11 सुविधाएँ एक साथ",en:"11 facilities together for families of 75 Particularly Vulnerable Tribal Groups (PVTG) — pucca house, tap water, electricity, roads, Anganwadi and livelihood"},
+ rules:{catIn:["st"],area:"gaon"},
+ selfCheck:{hi:["सिर्फ़ 75 PVTG समूहों के परिवार पात्र हैं — सामान्य ST होना काफ़ी नहीं है, ज़िला जनजाति कल्याण कार्यालय से confirm करें","अलग से कोई form/पैसा नहीं है — सुविधाएँ बस्ती (habitation) के हिसाब से मिलती हैं"],en:["Only families of the 75 PVTG groups are eligible — being ST alone is not enough; confirm from district tribal welfare office","No separate form/money — facilities are given habitation-wise"]},
+ docs:["aadhaar","caste","ration","bank","photo"],
+ where:{hi:"ज़िला जनजाति कल्याण कार्यालय / ब्लॉक कार्यालय",en:"District tribal welfare office / Block office"},
+ steps:{hi:["ब्लॉक/ज़िला जनजाति कल्याण कार्यालय में अपनी बस्ती का नाम PM-JANMAN सूची में check करें","Aadhaar, जाति प्रमाण पत्र और ration card तैयार रखें","घर/नल/बिजली जैसी सुविधाएँ बस्ती के survey के हिसाब से मिलेंगी"],en:["Check your habitation name in the PM-JANMAN list at block/district tribal welfare office","Keep Aadhaar, caste certificate and ration card ready","House/water/electricity facilities come as per habitation survey"]},
+ mistake:{hi:"कोई agent PM-JANMAN के नाम पर पैसे माँगे तो न दें — इसमें अलग से आवेदन शुल्क नहीं है।",en:"If any agent asks money in PM-JANMAN's name, do not pay — there is no application fee."},
+ status:{hi:"मिशन 2026-27 में भी funded है; अपने राज्य की स्थिति कार्यालय से confirm करें (16 Dec 2026)।",en:"Mission is funded in 2026-27 too; confirm your state's position from the office (16 Dec 2026)."},
+ url:"https://tribal.nic.in"},
+{id:"nikshay-poshan",cat:"swasthya",annual:0,sabkeLiye:true,route:"aspatal",type:"seva",helpline:"1800-11-6666",
+ name:{hi:"निक्षय पोषण योजना — TB मरीज़ों को ₹1,000/माह",en:"Nikshay Poshan Yojana — ₹1,000/month for TB patients"},
+ benefit:{hi:"TB (तपेदिक) का इलाज चल रहा हो तो खाने के लिए हर महीने ₹1,000 सीधे bank account में, इलाज मुफ़्त",en:"If TB treatment is going on, ₹1,000 every month directly in bank account for food; treatment is free"},
+ rules:{age:[0,100]},
+ docs:["aadhaar","bank","mobile"],
+ where:{hi:"सरकारी अस्पताल / TB केंद्र जहाँ इलाज चल रहा है",en:"Government hospital / TB centre where treatment is going on"},
+ steps:{hi:["TB का इलाज सरकारी या पंजीकृत अस्पताल से शुरू कराएँ — नाम Ni-kshay portal पर दर्ज होगा","Bank account की जानकारी इलाज केंद्र को दें","इलाज चलने तक हर महीने ₹1,000 account में आएगा"],en:["Start TB treatment from government or registered hospital — name will be entered on Ni-kshay portal","Give bank account details to the treatment centre","₹1,000 will come to account every month till treatment continues"]},
+ mistake:{hi:"इलाज बीच में छोड़ने से पैसा और सेहत दोनों रुक जाते हैं — दवाई पूरी अवधि तक लें।",en:"Stopping treatment midway stops both money and health — take medicines for the full period."},
+ url:"https://nikshay.in"},
+{id:"jssk",cat:"mahila",annual:0,route:"aspatal",type:"seva",helpline:"102",
+ name:{hi:"जननी शिशु सुरक्षा कार्यक्रम (JSSK) — मुफ़्त delivery",en:"Janani Shishu Suraksha Karyakram (JSSK) — Free Delivery"},
+ benefit:{hi:"सरकारी अस्पताल में delivery (cesarean समेत), दवाई, जाँच, खाना और ambulance — सब मुफ़्त, कोई खर्च नहीं",en:"Delivery in government hospital (including caesarean), medicines, tests, food and ambulance — all free, zero expense"},
+ rules:{gender:"f",pregnant:true},
+ docs:["aadhaar","mcp","mobile"],
+ where:{hi:"सरकारी अस्पताल / PHC / CHC",en:"Government hospital / PHC / CHC"},
+ steps:{hi:["गर्भावस्था का registration आँगनवाड़ी/PHC में कराएँ और MCP card बनवाएँ","Delivery के लिए सरकारी अस्पताल जाएँ — वहाँ कोई पैसा नहीं लगना चाहिए","Ambulance के लिए 102 पर call करें"],en:["Register pregnancy at Anganwadi/PHC and get MCP card made","Go to government hospital for delivery — no money should be charged there","Call 102 for ambulance"]},
+ mistake:{hi:"सरकारी अस्पताल में delivery के नाम पर कोई पैसा माँगे तो 104 helpline पर शिकायत करें।",en:"If anyone asks money for delivery in government hospital, complain on 104 helpline."},
+ url:"https://nhm.gov.in"},
+{id:"udid-card",cat:"divyang",annual:0,route:"online",type:"seva",
+ name:{hi:"UDID दिव्यांग card (स्वावलंबन card)",en:"UDID Disability Card (Swavlamban Card)"},
+ benefit:{hi:"मुफ़्त दिव्यांग पहचान card — पेंशन, scholarship, नौकरी आरक्षण और यात्रा सुविधा के लिए यही card लगता है",en:"Free disability identity card — this card is needed for pension, scholarship, job reservation and travel facilities"},
+ rules:{disability:true},
+ docs:["aadhaar","photo","mobile","residence"],
+ where:{hi:"swavlambancard.gov.in पर online या सरकारी अस्पताल",en:"Online at swavlambancard.gov.in or government hospital"},
+ steps:{hi:["swavlambancard.gov.in पर आवेदन करें और जाँच के लिए सरकारी अस्पताल चुनें","अस्पताल में medical जाँच होगी — दिव्यांगता का % तय होगा","Card घर पर speed post से आएगा, e-card download भी होगा"],en:["Apply on swavlambancard.gov.in and choose a government hospital for assessment","Medical assessment at hospital — disability % will be decided","Card comes home by speed post; e-card can also be downloaded"]},
+ mistake:{hi:"40% से कम दिव्यांगता पर ज़्यादातर लाभ नहीं मिलते — जाँच में सही जानकारी दें, agent को पैसे न दें, card मुफ़्त है।",en:"Below 40% disability most benefits do not apply — give correct information in assessment; do not pay agents, card is free."},
+ url:"https://swavlambancard.gov.in"},
+{id:"namaste",cat:"rozgar",annual:0,route:"daftar",type:"seva",helpline:"14473",
+ name:{hi:"NAMASTE — सफ़ाई कर्मचारियों के लिए",en:"NAMASTE — for Sanitation Workers"},
+ benefit:{hi:"सीवर/सेप्टिक टैंक सफ़ाई कर्मचारी और कूड़ा बीनने वालों को safety kit (PPE), मुफ़्त training, ₹5 लाख तक स्वास्थ्य बीमा और मशीन के लिए ₹7.5 लाख तक subsidy",en:"Sewer/septic tank workers and waste pickers get safety kit (PPE), free training, health insurance up to ₹5 lakh and subsidy up to ₹7.5 lakh for machines"},
+ rules:{occ:["mazdoor"],area:"shahar",age:[18,100]},
+ selfCheck:{hi:["सिर्फ़ सीवर/सेप्टिक टैंक सफ़ाई कर्मचारी और कूड़ा बीनने वाले पात्र हैं — नगर पालिका की profiling सूची में नाम होना चाहिए"],en:["Only sewer/septic tank workers and waste pickers are eligible — name must be in municipality profiling list"]},
+ docs:["aadhaar","bank","photo","mobile"],
+ where:{hi:"नगर पालिका / नगर निगम कार्यालय",en:"Municipality / Municipal Corporation office"},
+ steps:{hi:["नगर पालिका में NAMASTE profiling camp की जानकारी लें और नाम दर्ज कराएँ","नाम validate होने पर PPE kit, training और स्वास्थ्य card मिलेगा","मशीन खरीदने की subsidy के लिए नगर पालिका से आवेदन करें"],en:["Ask municipality about NAMASTE profiling camp and get your name registered","After validation you get PPE kit, training and health card","Apply through municipality for machine purchase subsidy"]},
+ mistake:{hi:"बिना profiling/validation के लाभ नहीं मिलता — पहले नगर पालिका सूची में नाम जुड़वाएँ।",en:"Benefits do not come without profiling/validation — first get your name in the municipality list."},
+ url:"https://bmsnamaste.dosje.gov.in"},
+{id:"agri-infra-fund",cat:"kisan",annual:0,route:"bank",type:"loan",
+ name:{hi:"कृषि अवसंरचना कोष (Agriculture Infrastructure Fund)",en:"Agriculture Infrastructure Fund"},
+ benefit:{hi:"गोदाम, cold storage, processing जैसी सुविधा के लिए ₹2 करोड़ तक के loan पर 3% ब्याज छूट (7 साल तक)",en:"3% interest subvention on loans up to ₹2 crore for warehouse, cold storage, processing facilities (up to 7 years)"},
+ rules:{occ:["kisan"],age:[18,100],businessIntent:true},
+ docs:["aadhaar","bank","land","business"],
+ where:{hi:"agriinfra.dac.gov.in पर online या bank",en:"Online at agriinfra.dac.gov.in or bank"},
+ steps:{hi:["Project की छोटी report (DPR) बनाकर agriinfra.dac.gov.in पर आवेदन करें","Bank loan मंज़ूर होने पर ब्याज में 3% छूट सरकार देगी","छोटे किसान समूह/FPO बनाकर भी आवेदन कर सकते हैं"],en:["Make a small project report (DPR) and apply on agriinfra.dac.gov.in","On bank loan approval, government gives 3% interest subvention","Small farmers can also apply as a group/FPO"]},
+ mistake:{hi:"यह loan है, मुफ़्त पैसा नहीं — किस्त समय पर भरनी होगी, वरना ब्याज छूट रुक जाएगी।",en:"This is a loan, not free money — instalments must be paid on time, else interest subvention stops."},
+ status:{hi:"Loan खिड़की की ताज़ा तारीख़ portal/bank से confirm करें (16 Dec 2026)।",en:"Confirm the latest loan window date from portal/bank (16 Dec 2026)."},
+ url:"https://agriinfra.dac.gov.in"},
+{id:"naps-apprenticeship",cat:"rozgar",annual:0,route:"online",type:"seva",
+ name:{hi:"Apprenticeship (NAPS) — काम सीखो, stipend पाओ",en:"Apprenticeship (NAPS) — Learn Work, Get Stipend"},
+ benefit:{hi:"Company में काम सीखने पर हर महीने stipend — पढ़ाई के हिसाब से कम से कम ₹6,800 से ₹12,300 तक",en:"Monthly stipend while learning work in a company — minimum ₹6,800 to ₹12,300 depending on qualification"},
+ rules:{occ:["berozgar"],age:[18,40]},
+ docs:["aadhaar","bank","school","photo","mobile"],
+ where:{hi:"apprenticeshipindia.gov.in पर online",en:"Online at apprenticeshipindia.gov.in"},
+ steps:{hi:["apprenticeshipindia.gov.in पर candidate registration करें (मुफ़्त है)","अपने काम/शहर की apprenticeship खोजकर आवेदन करें","चयन होने पर company में training और हर महीने stipend मिलेगा"],en:["Register as candidate on apprenticeshipindia.gov.in (it is free)","Search apprenticeship for your trade/city and apply","On selection, training in company and monthly stipend"]},
+ mistake:{hi:"Registration के नाम पर कोई पैसे माँगे तो न दें — portal पर सब मुफ़्त है।",en:"If anyone asks money for registration, do not pay — everything on portal is free."},
+ status:{hi:"Stipend की ताज़ा दर और आवेदन portal पर confirm करें (16 Dec 2026)।",en:"Confirm latest stipend rate and application on portal (16 Dec 2026)."},
+ url:"https://www.apprenticeshipindia.gov.in"},
+{id:"scss",cat:"bachat",annual:0,route:"postoffice",type:"seva",
+ name:{hi:"वरिष्ठ नागरिक बचत योजना (SCSS)",en:"Senior Citizens Savings Scheme (SCSS)"},
+ benefit:{hi:"60 साल से ऊपर के लिए post office/bank में जमा पर 8.2% सालाना ब्याज (Oct–Dec 2026 दर), हर 3 महीने में ब्याज account में",en:"For age above 60, 8.2% yearly interest on deposit in post office/bank (Oct–Dec 2026 rate), interest in account every 3 months"},
+ rules:{age:[60,100],bank:true},
+ selfCheck:{hi:["यह जमा योजना है — पैसा आपका ही जमा होगा, सरकार मुफ़्त पैसा नहीं देती","ब्याज पर tax लगता है"],en:["This is a deposit scheme — money deposited is your own; government does not give free money","Tax applies on interest"]},
+ docs:["aadhaar","bank","age","photo"],
+ where:{hi:"Post office या bank",en:"Post office or bank"},
+ steps:{hi:["Aadhaar और उम्र प्रमाण लेकर post office/bank जाएँ","₹1,000 से ₹30 लाख तक जमा कर सकते हैं, अवधि 5 साल","ब्याज हर 3 महीने में account में आएगा"],en:["Take Aadhaar and age proof to post office/bank","Deposit ₹1,000 to ₹30 lakh, period 5 years","Interest comes to account every 3 months"]},
+ mistake:{hi:"ब्याज दर हर तिमाही बदल सकती है — जमा करते समय ताज़ा दर पूछ लें।",en:"Interest rate can change every quarter — ask the latest rate while depositing."},
+ url:"https://www.indiapost.gov.in"},
+{id:"pm-edrive",cat:"rozgar",annual:0,route:"daftar",type:"subsidy",oneTime:12500,
+ name:{hi:"PM E-DRIVE — e-rickshaw/e-cart पर छूट",en:"PM E-DRIVE — Discount on E-rickshaw/E-cart"},
+ benefit:{hi:"नई e-rickshaw/e-cart खरीदने पर ₹12,500 तक की छूट, showroom पर ही कीमत में कम हो जाती है (electric scooter/bike वाली छूट 31 Jul 2026 को बंद हो चुकी है)",en:"Discount up to ₹12,500 on buying a new e-rickshaw/e-cart, reduced in price at the showroom itself (the electric scooter/bike discount closed on 31 Jul 2026)"},
+ rules:{occ:["dukaan","mazdoor","berozgar","karigar"],age:[18,60]},
+ selfCheck:{hi:["सिर्फ़ पात्र e-rickshaw/e-cart models पर है — showroom पर पहले confirm करें","Electric scooter/bike (e-2W) की छूट 31 Jul 2026 को बंद हो चुकी है; योजना के बाकी हिस्से 31 Mar 2028 तक हैं"],en:["Only on eligible e-rickshaw/e-cart models — confirm at showroom first","The electric scooter/bike (e-2W) discount closed on 31 Jul 2026; other parts of the scheme run till 31 Mar 2028"]},
+ docs:["aadhaar","bank","mobile"],
+ where:{hi:"Electric वाहन का showroom/dealer",en:"Electric vehicle showroom/dealer"},
+ steps:{hi:["Showroom पर पूछें कि model PM E-DRIVE में पात्र है या नहीं","Aadhaar e-KYC से e-voucher बनेगा, छूट कीमत में ही कम होगी","अलग से कोई form या fees नहीं है"],en:["Ask at showroom whether the model is eligible in PM E-DRIVE","E-voucher is made with Aadhaar e-KYC; discount is reduced in price itself","No separate form or fees"]},
+ mistake:{hi:"गाड़ी खरीदने के बाद छूट नहीं मिलती — खरीदते समय ही dealer से e-voucher बनवाएँ।",en:"Discount does not come after buying — get e-voucher made by dealer at purchase time itself."},
+ url:"https://pmedrive.heavyindustries.gov.in"},
+{id:"tele-manas",cat:"swasthya",annual:0,sabkeLiye:true,route:"aspatal",type:"seva",helpline:"14416",
+ name:{hi:"Tele-MANAS — मानसिक स्वास्थ्य helpline 14416",en:"Tele-MANAS — Mental Health Helpline 14416"},
+ benefit:{hi:"तनाव, चिंता, नींद या मन की परेशानी के लिए मुफ़्त सलाह, 24 घंटे, हिंदी समेत कई भाषाओं में — नाम बताना ज़रूरी नहीं",en:"Free counselling for stress, anxiety, sleep or mental trouble, 24 hours, in Hindi and many languages — name need not be told"},
+ rules:{age:[0,100]},
+ docs:["mobile"],
+ where:{hi:"Phone से 14416 पर call करें (मुफ़्त)",en:"Call 14416 from phone (free)"},
+ steps:{hi:["14416 पर call करें और अपनी भाषा चुनें","Trained counsellor से बात होगी, जानकारी गोपनीय रहती है","ज़रूरत हो तो नज़दीकी अस्पताल/doctor के पास भेजा जाएगा"],en:["Call 14416 and choose your language","You will talk to a trained counsellor; information stays confidential","If needed, you will be referred to nearby hospital/doctor"]},
+ mistake:{hi:"तुरंत ख़तरा हो तो 112 पर भी call करें — यह helpline ambulance नहीं है।",en:"If there is immediate danger, also call 112 — this helpline is not an ambulance."},
+ url:"https://telemanas.mohfw.gov.in"},
+{id:"pyari-behna-hp",cat:"mahila",annual:18000,monthly:1500,route:"daftar",type:"cash",
+ name:{hi:"इंदिरा गांधी प्यारी बहना सुख सम्मान निधि (हिमाचल)",en:"Indira Gandhi Pyari Behna Sukh Samman Nidhi (Himachal)"},
+ benefit:{hi:"हिमाचल की महिलाओं को हर महीने ₹1,500 सीधे bank account में",en:"Women of Himachal get ₹1,500 every month directly in bank account"},
+ rules:{states:["HP"],gender:"f",age:[18,59],noTaxGovt:true},
+ selfCheck:{hi:["योजना चरणों (phases) में लागू हो रही है — आपका नाम किस चरण में आएगा, तहसील कल्याण कार्यालय से confirm करें","परिवार में सरकारी कर्मचारी/pensioner या income-tax देने वाला हो तो पात्र नहीं हैं"],en:["Scheme is being implemented in phases — confirm from Tehsil Welfare Office in which phase your name will come","Not eligible if family has government employee/pensioner or income-tax payer"]},
+ docs:["aadhaar","bank","residence","photo","income"],
+ where:{hi:"तहसील कल्याण कार्यालय / esomsa.hp.gov.in",en:"Tehsil Welfare Office / esomsa.hp.gov.in"},
+ steps:{hi:["तहसील कल्याण कार्यालय में आवेदन और चरण की जानकारी लें","Bank account अपने नाम का और Aadhaar से जुड़ा रखें","मंज़ूरी के बाद हर महीने ₹1,500 account में आएगा"],en:["Apply at Tehsil Welfare Office and ask about the phase","Keep bank account in your own name, Aadhaar-linked","After approval, ₹1,500 comes to account every month"]},
+ mistake:{hi:"Joint account से पैसा अटकता है — account सिर्फ़ अपने नाम का रखें।",en:"Joint account stalls money — keep account only in your own name."},
+ status:{hi:"राशि ₹1,500/माह है; चरण और आय शर्त कार्यालय से confirm करें (16 Dec 2026)।",en:"Amount is ₹1,500/month; confirm phase and income condition from office (16 Dec 2026)."},
+ url:"https://esomsa.hp.gov.in"},
+{id:"sukh-ashray-hp",cat:"bal",annual:0,route:"daftar",type:"cash",household:true,
+ name:{hi:"मुख्यमंत्री सुख आश्रय योजना (हिमाचल)",en:"Mukhyamantri Sukh Ashray Yojana (Himachal)"},
+ benefit:{hi:"अनाथ/बेसहारा बच्चों को हर महीने सहायता, मुफ़्त पढ़ाई, coaching/hostel, घर और शादी तक की मदद — सरकार बच्चे की अभिभावक बनती है",en:"Orphan/destitute children get monthly assistance, free education, coaching/hostel, house and marriage help — government becomes the child's guardian"},
+ rules:{states:["HP"],orphan:true},
+ selfCheck:{hi:["बच्चे को Child Welfare Committee से 'Child of State' प्रमाणित होना चाहिए"],en:["Child must be certified 'Child of State' by Child Welfare Committee"]},
+ docs:["aadhaar","bank","photo","residence","school"],
+ where:{hi:"ज़िला बाल संरक्षण इकाई / महिला एवं बाल विकास कार्यालय",en:"District Child Protection Unit / Women & Child Development office"},
+ steps:{hi:["ज़िला बाल संरक्षण इकाई में बच्चे की जानकारी दें","Committee जाँच के बाद बच्चे को योजना में शामिल करेगी","मासिक सहायता और पढ़ाई की मदद शुरू होगी"],en:["Give child's information at District Child Protection Unit","Committee will include the child after inquiry","Monthly assistance and education help will start"]},
+ mistake:{hi:"बिना Committee प्रमाण के लाभ शुरू नहीं होता — पहले ज़िला इकाई से संपर्क करें।",en:"Benefits do not start without Committee certification — first contact district unit."},
+ url:"https://wcd.hp.gov.in"},
+{id:"ladli-beti-jk",cat:"mahila",annual:0,route:"daftar",type:"cash",
+ name:{hi:"लाड़ली बेटी योजना (J&K)",en:"Ladli Beti Yojana (J&K)"},
+ benefit:{hi:"बेटी के नाम सरकार हर महीने ₹1,000 जमा करती है (14 साल तक) — 21 साल की उम्र पर बड़ी राशि मिलती है",en:"Government deposits ₹1,000 every month in daughter's name (for 14 years) — a large amount is received at age 21"},
+ rules:{states:["JK"],girl:"any",incomeMax:0.75},
+ selfCheck:{hi:["सिर्फ़ 8 ज़िलों में है — श्रीनगर, अनंतनाग, बडगाम, पुलवामा, जम्मू, कठुआ, सांबा, किश्तवाड़","बेटी का जन्म 1 Apr 2015 या बाद का और परिवार आय ₹75,000/साल से कम होनी चाहिए"],en:["Only in 8 districts — Srinagar, Anantnag, Budgam, Pulwama, Jammu, Kathua, Samba, Kishtwar","Daughter must be born on/after 1 Apr 2015 and family income below ₹75,000/year"]},
+ docs:["aadhaar","bank","girlbirth","income","residence"],
+ where:{hi:"समाज कल्याण कार्यालय / jansugam.jk.gov.in",en:"Social Welfare office / jansugam.jk.gov.in"},
+ steps:{hi:["समाज कल्याण कार्यालय में बेटी के जन्म प्रमाण पत्र के साथ आवेदन करें","J&K Bank में बेटी का खाता खुलेगा","सरकार हर महीने ₹1,000 जमा करेगी"],en:["Apply at Social Welfare office with daughter's birth certificate","Daughter's account will open in J&K Bank","Government will deposit ₹1,000 every month"]},
+ mistake:{hi:"आय प्रमाण पत्र सही न हो तो आवेदन रुकता है — पहले आय प्रमाण बनवाएँ।",en:"Wrong income certificate stalls application — get income certificate made first."},
+ url:"https://jansugam.jk.gov.in"},
+{id:"griha-aadhar-ga",cat:"mahila",annual:24000,monthly:2000,route:"online",type:"cash",
+ name:{hi:"गृह आधार योजना (गोवा)",en:"Griha Aadhar Yojana (Goa)"},
+ benefit:{hi:"गोवा की गृहिणियों को हर महीने ₹2,000 (Dec 2026 से बढ़ी हुई राशि)",en:"Homemakers of Goa get ₹2,000 every month (increased amount from Dec 2026)"},
+ rules:{states:["GA"],gender:"f",age:[18,100],marriedOrWidow:true,incomeMax:5},
+ selfCheck:{hi:["गोवा में 15 साल का निवास चाहिए","परिवार की कुल आय ₹5 लाख/साल से ज़्यादा न हो (Dec 2026 नियम)"],en:["15 years residence in Goa is needed","Total family income should not be more than ₹5 lakh/year (Dec 2026 rule)"]},
+ docs:["aadhaar","bank","residence","income","marriage","photo"],
+ where:{hi:"goaonline.gov.in पर online या महिला एवं बाल विकास कार्यालय",en:"Online at goaonline.gov.in or Women & Child Development office"},
+ steps:{hi:["goaonline.gov.in पर Griha Aadhar के लिए आवेदन करें","निवास और आय के प्रमाण तैयार रखें","मंज़ूरी के बाद हर महीने ₹2,000 account में आएगा"],en:["Apply for Griha Aadhar on goaonline.gov.in","Keep residence and income proofs ready","After approval, ₹2,000 comes to account every month"]},
+ mistake:{hi:"पुरानी जानकारी में ₹1,500 लिखा मिल सकता है — Dec 2026 से राशि ₹2,000 है, कार्यालय से confirm करें।",en:"Old information may show ₹1,500 — amount is ₹2,000 from Dec 2026; confirm from office."},
+ status:{hi:"₹2,000/माह Dec 2026 Gazette से; आय सीमा ₹5 लाख (16 Dec 2026)।",en:"₹2,000/month from Dec 2026 Gazette; income limit ₹5 lakh (16 Dec 2026)."},
+ url:"https://goaonline.gov.in"},
+{id:"nanda-gaura-uk",cat:"mahila",annual:0,route:"online",type:"cash",
+ name:{hi:"नंदा गौरा योजना (उत्तराखंड)",en:"Nanda Gaura Yojana (Uttarakhand)"},
+ benefit:{hi:"बेटी के जन्म पर ₹11,000 और Class 12 पास करने पर ₹51,000 — कुल ₹62,000 तक",en:"₹11,000 at daughter's birth and ₹51,000 after passing Class 12 — total up to ₹62,000"},
+ rules:{states:["UK"],girl:"any",incomeMax:2.5},
+ selfCheck:{hi:["परिवार आय ₹6,000/माह से कम या BPL परिवार होना चाहिए — आय प्रमाण से confirm होगा","जन्म वाली किस्त के लिए 6 महीने के अंदर आवेदन करना होता है"],en:["Family income should be below ₹6,000/month or BPL family — confirmed by income certificate","For birth instalment, apply within 6 months"]},
+ docs:["aadhaar","bank","girlbirth","income","residence"],
+ where:{hi:"nandagaurauk.in पर online या आँगनवाड़ी",en:"Online at nandagaurauk.in or Anganwadi"},
+ steps:{hi:["बेटी के जन्म के 6 महीने के अंदर nandagaurauk.in पर आवेदन करें","Class 12 पास करके आगे पढ़ाई में admission लेने पर दूसरी किस्त के लिए फिर आवेदन करें","पैसा सीधे bank account में आएगा"],en:["Apply on nandagaurauk.in within 6 months of daughter's birth","After passing Class 12 and taking admission for further study, apply again for second instalment","Money comes directly to bank account"]},
+ mistake:{hi:"देर से आवेदन करने पर जन्म वाली किस्त छूट जाती है — समय पर भरें।",en:"Late application misses the birth instalment — fill in time."},
+ url:"https://nandagaurauk.in"},
+{id:"kasp-kl",cat:"swasthya",annual:0,route:"aspatal",type:"insurance",cover:500000,household:true,
+ name:{hi:"करुण्या आरोग्य सुरक्षा (KASP, केरल)",en:"Karunya Arogya Suraksha (KASP, Kerala)"},
+ benefit:{hi:"सूचीबद्ध अस्पतालों में हर साल ₹5 लाख तक cashless इलाज, पूरे परिवार के लिए",en:"Cashless treatment up to ₹5 lakh every year in listed hospitals, for the whole family"},
+ rules:{states:["KL"],ration:["aay","phh"]},
+ selfCheck:{hi:["सिर्फ़ KASP सूची में शामिल परिवार पात्र हैं — नया आवेदन सबके लिए खुला नहीं है, अस्पताल के KASP counter पर नाम check करें"],en:["Only families in KASP list are eligible — new application is not open for everyone; check name at hospital KASP counter"]},
+ docs:["aadhaar","ration","mobile"],
+ where:{hi:"सूचीबद्ध अस्पताल का KASP counter",en:"KASP counter of listed hospital"},
+ steps:{hi:["Ration card और Aadhaar लेकर अस्पताल के KASP counter पर नाम check करें","नाम सूची में हो तो card से cashless इलाज मिलेगा","इलाज से पहले अस्पताल से पूछें कि वह KASP में है या नहीं"],en:["Take ration card and Aadhaar and check name at hospital KASP counter","If name is in list, cashless treatment with card","Before treatment, ask hospital whether it is in KASP"]},
+ mistake:{hi:"सूची में नाम न हो तो cashless इलाज नहीं मिलेगा — पहले नाम check करें।",en:"If name is not in list, cashless treatment will not be given — check name first."},
+ url:"https://sha.kerala.gov.in"},
+{id:"mmua-as",cat:"mahila",annual:0,route:"panchayat",type:"subsidy",oneTime:10000,
+ name:{hi:"मुख्यमंत्री महिला उद्यमिता अभियान (असम)",en:"Mukhyamantri Mahila Udyamita Abhiyan (Assam)"},
+ benefit:{hi:"SHG महिलाओं को अपना काम शुरू करने के लिए पहले साल ₹10,000, आगे चलकर ₹25,000 और ₹50,000 तक सहायता",en:"SHG women get ₹10,000 in first year to start their own work, later assistance up to ₹25,000 and ₹50,000"},
+ rules:{states:["AS"],gender:"f",age:[18,60],shg:true},
+ selfCheck:{hi:["महिला स्वयं सहायता समूह (SHG) की सक्रिय सदस्य होना ज़रूरी है","बच्चों की संख्या और school जाने वाली बेटी जैसी शर्तें हैं — SHG/ब्लॉक से confirm करें"],en:["Being an active member of women self-help group (SHG) is necessary","Conditions like number of children and school-going daughter apply — confirm from SHG/block"]},
+ docs:["aadhaar","bank","photo","business"],
+ where:{hi:"अपना SHG समूह / ब्लॉक कार्यालय",en:"Your SHG group / Block office"},
+ steps:{hi:["अपने SHG समूह में योजना की जानकारी और आवेदन की तारीख़ पूछें","छोटा-सा business plan बनाकर आवेदन करें","मंज़ूरी पर ₹10,000 account में आएगा"],en:["Ask in your SHG group about scheme information and application date","Apply with a small business plan","On approval, ₹10,000 comes to account"]},
+ mistake:{hi:"SHG का loan बकाया (defaulter) हो तो सहायता नहीं मिलती — पहले बकाया साफ़ करें।",en:"If SHG loan is pending (defaulter), assistance is not given — clear dues first."},
+ url:"https://mmua.in"},
+{id:"cm-kisan-od",cat:"kisan",annual:4000,route:"online",type:"cash",
+ name:{hi:"CM किसान योजना (ओडिशा, पुरानी KALIA)",en:"CM Kisan Yojana (Odisha, earlier KALIA)"},
+ benefit:{hi:"छोटे/सीमांत किसानों को हर साल ₹4,000 (₹2,000 की 2 किस्तें) सीधे account में",en:"Small/marginal farmers get ₹4,000 every year (2 instalments of ₹2,000) directly in account"},
+ rules:{states:["OD"],occ:["kisan"],land:true,age:[18,100]},
+ selfCheck:{hi:["ज़मीन 2 hectare से कम होनी चाहिए","e-KYC और Farmer ID ज़रूरी बताया गया है — कृषि कार्यालय से confirm करें"],en:["Land should be less than 2 hectares","e-KYC and Farmer ID are stated as necessary — confirm from agriculture office"]},
+ docs:["aadhaar","bank","land","mobile"],
+ where:{hi:"cmkisan.odisha.gov.in या कृषि कार्यालय/CSC",en:"cmkisan.odisha.gov.in or agriculture office/CSC"},
+ steps:{hi:["cmkisan.odisha.gov.in पर नाम और e-KYC स्थिति check करें","ज़मीन के कागज़ और bank जानकारी सही रखें","किस्तें सीधे account में आएंगी"],en:["Check name and e-KYC status on cmkisan.odisha.gov.in","Keep land papers and bank details correct","Instalments come directly to account"]},
+ mistake:{hi:"e-KYC अधूरा रहने से किस्त रुक जाती है — CSC से पूरा कराएँ।",en:"Incomplete e-KYC stops instalment — complete it from CSC."},
+ url:"https://cmkisan.odisha.gov.in"},
+{id:"delhi-lakshmi",cat:"mahila",annual:30000,monthly:2500,route:"online",type:"cash",
+ name:{hi:"दिल्ली लक्ष्मी योजना (दिल्ली)",en:"Delhi Lakshmi Yojana (Delhi)"},
+ benefit:{hi:"दिल्ली की महिलाओं को हर महीने ₹2,500 सहायता (कुछ हिस्सा जमा खाते में जाता है — नियम portal पर देखें)",en:"Women of Delhi get ₹2,500 assistance every month (some part goes to deposit account — see rules on portal)"},
+ rules:{states:["DL"],gender:"f",age:[21,60],incomeMax:2.5,noTaxGovt:true},
+ selfCheck:{hi:["परिवार की सबसे बड़ी महिला, दिल्ली voter और 10 साल का दिल्ली निवास चाहिए","बिजली खपत और बच्चों की संख्या जैसी शर्तें हैं — dly.delhi.gov.in पर confirm करें"],en:["Eldest woman of family, Delhi voter and 10 years Delhi residence needed","Conditions like electricity consumption and number of children apply — confirm on dly.delhi.gov.in"]},
+ docs:["aadhaar","bank","voter","residence","income","photo"],
+ where:{hi:"dly.delhi.gov.in पर online",en:"Online at dly.delhi.gov.in"},
+ steps:{hi:["dly.delhi.gov.in पर जाकर पात्रता और आवेदन की तारीख़ देखें","Voter ID, Aadhaar और bank जानकारी तैयार रखें","आवेदन सिर्फ़ official portal पर करें, किसी को पैसे न दें"],en:["Go to dly.delhi.gov.in and see eligibility and application date","Keep Voter ID, Aadhaar and bank details ready","Apply only on official portal; do not pay anyone"]},
+ mistake:{hi:"पुराने 'महिला सम्मान ₹2,100' वाले form नकली बताए गए थे — सिर्फ़ official portal dly.delhi.gov.in का इस्तेमाल करें।",en:"Old 'Mahila Samman ₹2,100' forms were stated as fake — use only official portal dly.delhi.gov.in."},
+ status:{hi:"योजना Aug 2026 से; भुगतान के नियम portal पर confirm करें (16 Dec 2026)।",en:"Scheme from Aug 2026; confirm payment rules on portal (16 Dec 2026)."},
+ url:"https://dly.delhi.gov.in"},
+{id:"lado-lakshmi-hr",cat:"mahila",annual:25200,monthly:2100,route:"online",type:"cash",
+ name:{hi:"दीन दयाल लाड़ो लक्ष्मी योजना (हरियाणा)",en:"Deen Dayal Lado Lakshmi Yojana (Haryana)"},
+ benefit:{hi:"हरियाणा की महिलाओं को हर महीने ₹2,100 — ₹1,100 bank account में और ₹1,000 सरकारी जमा (RD) में",en:"Women of Haryana get ₹2,100 every month — ₹1,100 in bank account and ₹1,000 in government deposit (RD)"},
+ rules:{states:["HR"],gender:"f",age:[23,60],incomeMax:1.8},
+ selfCheck:{hi:["हरियाणा में 15 साल का निवास और Family ID में आय सही दर्ज होना चाहिए","आय सीमा चरण के हिसाब से ₹1 लाख / ₹1.80 लाख है — app में confirm करें"],en:["15 years residence in Haryana and correct income in Family ID are needed","Income limit is ₹1 lakh / ₹1.80 lakh by phase — confirm in app"]},
+ docs:["aadhaar","bank","residence","income","photo"],
+ where:{hi:"Lado Lakshmi mobile app से आवेदन",en:"Apply through Lado Lakshmi mobile app"},
+ steps:{hi:["Play Store/App Store से official Lado Lakshmi app install करें","Family ID की जानकारी से आवेदन करें — website form नहीं है","मंज़ूरी के बाद हर महीने ₹2,100 मिलेगा"],en:["Install official Lado Lakshmi app from Play Store/App Store","Apply with Family ID details — there is no website form","After approval, ₹2,100 every month"]},
+ mistake:{hi:"किसी website/link पर form न भरें — आवेदन सिर्फ़ official app से होता है।",en:"Do not fill form on any website/link — application is only through official app."},
+ status:{hi:"13वीं किस्त Nov 2026 में आई; आय सीमा का ताज़ा नियम app में देखें (16 Dec 2026)।",en:"13th instalment came in Nov 2026; see latest income limit rule in app (16 Dec 2026)."},
+ url:"https://socialjusticehry.gov.in"}
 );
 
 /* Route / helpline / status / common-mistake metadata (Dec 2026 research).
@@ -3239,8 +3447,10 @@ function checkScam(raw){
     flag(3,"Link official .gov.in website का नहीं है — नकली website हो सकती है।","Link is not of an official .gov.in website — it can be a fake website.");
   if(/(bit\.ly|tinyurl|cutt\.ly|rb\.gy|shorturl)/.test(low))
     flag(3,"छोटा (short) link है जिसमें असली website छिपी है।","Short link hides the real website.");
-  if(/(turant|abhi ke abhi|account band|account block|kyc (update|expire|band)|24 ghante|aaj hi|last date aaj|turant karein|immediately|urgent)/.test(low))
+  if(/(turant|abhi ke abhi|account band|account block|blocked|suspend|deactivat|band ho jayega|kyc (update|expire|band)|24 ghante|aaj hi|last date aaj|turant karein|immediately|urgent)/.test(low))
     flag(2,"जल्दी मचाई जा रही है (तुरंत/account बंद) — धोखाधड़ी वाले ऐसे ही डराते हैं।","Urgency is being created (immediately/account closed) — fraudsters scare like this.");
+  if(/(click (here|this|the|on|link)|link par click|click karo|tap here)/.test(low))
+    flag(2,"Link पर click करने को कहा गया है — अनजान link पर click करने से phone/account hack हो सकता है।","You are asked to click a link — clicking an unknown link can hack your phone/account.");
   if(/(lottery|inaam|inam jeeta|prize|lucky draw|crore jeet|muft iphone|free gift|reward point)/.test(low))
     flag(3,"Lottery/इनाम का लालच दिया जा रहा है — सरकार lottery से पैसा नहीं देती।","Lottery/prize bait — government does not give money by lottery.");
   if(/(kyc|e-?kyc)[^।.\n]{0,40}(link|click|update karo)/.test(low) && hasBadLink)
@@ -3326,7 +3536,13 @@ var SYNONYMS = {
  ["vidhwa",["up-widow-pension"]],["budhapa",["up-oldage-pension"]],["divyang",["up-divyang-pension"]],
  ["namo",["namo-shetkari-mh"]],["shetkari",["namo-shetkari-mh"]],["kisan",["namo-shetkari-mh","rythu-bima-ts"]],
  ["rythu",["rythu-bima-ts","rythu-bharosa-ts"]],["bima",["rythu-bima-ts"]],
- ["swasthya",["swasthya-sathi-wb"]],["sathi",["swasthya-sathi-wb"]],["ilaaj",["swasthya-sathi-wb"]]
+ ["swasthya",["swasthya-sathi-wb","kasp-kl"]],["sathi",["swasthya-sathi-wb"]],["ilaaj",["swasthya-sathi-wb","kasp-kl","nikshay-poshan","jssk"]],
+ ["tb",["nikshay-poshan"]],["tapedik",["nikshay-poshan"]],["delivery",["jssk","janani"]],["udid",["udid-card"]],
+ ["safai",["namaste"]],["apprenticeship",["naps-apprenticeship"]],["stipend",["naps-apprenticeship"]],
+ ["scooter",["pm-edrive"]],["electric",["pm-edrive","suryaghar"]],["tanaav",["tele-manas"]],["manas",["tele-manas"]],
+ ["janman",["pm-janman"]],["pvtg",["pm-janman"]],["godam",["agri-infra-fund"]],["cold",["agri-infra-fund"]],
+ ["mahila",["pyari-behna-hp","griha-aadhar-ga","delhi-lakshmi","lado-lakshmi-hr","mmua-as"]],
+ ["beti",["nanda-gaura-uk","ladli-beti-jk"]],["kisan",["cm-kisan-od"]],["bujhurg",["scss"]],["bujurg",["scss"]]
 ].forEach(function(pair){
   SYNONYMS[pair[0]] = (SYNONYMS[pair[0]]||[]).concat(pair[1]);
 });
@@ -3349,6 +3565,7 @@ function memberAnswers(m){
   a.age = m.age; a.gender = m.gender; a.occ = m.occ; a.category = m.category;
   a.married = m.married; a.widow = m.widow; a.disability = m.disability;
   a.pregnant = "no"; a.existing = ["none"];
+  if(m.age==="u18"){ delete a.land; a.businessIntent = "no"; a.married = "no"; a.widow = "no"; }
   if(m.occ!=="kisan") delete a.land;
   if(m.occ!=="student") delete a.level;
   return a;
@@ -3386,9 +3603,9 @@ function familyHTML(){
   var html = '<div class="family"><h3>👨‍👩‍👧 '+esc(t(UI.familyTitle))+'</h3><p class="sub">'+esc(t(UI.familySub))+'</p>'+
     '<div class="family-form">'+
     '<label>'+esc(t(UI.familyRelation))+'<select id="famRel">'+relOpts.map(function(o){ return '<option value="'+o[0]+'">'+esc(o[1])+'</option>'; }).join("")+'</select></label>'+
-    '<label>'+esc(t(UI.familyAge))+'<select id="famAge">'+ageOpts.map(function(o){ return '<option value="'+o[0]+'">'+esc(o[1])+'</option>'; }).join("")+'</select></label>'+
+     '<label>'+esc(t(UI.familyAge))+'<select id="famAge">'+ageOpts.map(function(o){ return '<option value="'+o[0]+'"'+(o[0]==="26-40"?' selected':'')+'>'+esc(o[1])+'</option>'; }).join("")+'</select></label>'+
     '<label>'+esc(t(UI.familyGender))+'<select id="famGender"><option value="f">'+esc(LANG==="hi"?"महिला":"Woman")+'</option><option value="m">'+esc(LANG==="hi"?"पुरुष":"Man")+'</option><option value="o">'+esc(LANG==="hi"?"अन्य":"Other")+'</option></select></label>'+
-    '<label>'+esc(t(UI.familyOcc))+'<select id="famOcc">'+Object.keys(OCC).map(function(k){ return '<option value="'+k+'">'+esc(t(OCC[k]))+'</option>'; }).join("")+'</select></label>'+
+    '<label>'+esc(t(UI.familyOcc))+'<select id="famOcc">'+Object.keys(OCC).map(function(k){ return '<option value="'+k+'"'+(k==="grihini"?' selected':'')+'>'+esc(t(OCC[k]))+'</option>'; }).join("")+'</select></label>'+
     '<label>'+esc(t(UI.familyCat))+'<select id="famCat"><option value="general">General</option><option value="obc">OBC</option><option value="sc">SC</option><option value="st">ST</option><option value="ews">EWS</option><option value="na">'+esc(LANG==="hi"?"पता नहीं":"Don't know")+'</option></select></label>'+
     '<label class="fam-check"><input type="checkbox" id="famMarried" /> '+esc(t(UI.familyMarried))+'</label>'+
     '<label class="fam-check"><input type="checkbox" id="famWidow" /> '+esc(t(UI.familyWidow))+'</label>'+
@@ -3539,6 +3756,11 @@ function initPWA(){
 
 /* ---------- Language & wiring ---------- */
 function setLang(l){
+  var scamSave = {};
+  ["scamHome","scamRes"].forEach(function(px){
+    var tx = $(px+"Text"), out = $(px+"Out");
+    if(tx) scamSave[px] = {text:tx.value, out:out?out.innerHTML:""};
+  });
   LANG = l;
   document.documentElement.lang = l==="hi" ? "hi" : "en";
   $("langHi").setAttribute("aria-pressed", l==="hi");
@@ -3547,6 +3769,11 @@ function setLang(l){
   if(currentView==="wizard") renderQuestion();
   if(currentView==="results") renderResults();
   if(currentView==="browse") renderBrowse();
+  Object.keys(scamSave).forEach(function(px){
+    var tx = $(px+"Text"), out = $(px+"Out");
+    if(tx && scamSave[px].text) tx.value = scamSave[px].text;
+    if(out && scamSave[px].out) out.innerHTML = scamSave[px].out;
+  });
 }
 $("langHi").addEventListener("click", function(){ setLang("hi"); });
 $("langEn").addEventListener("click", function(){ setLang("en"); });
