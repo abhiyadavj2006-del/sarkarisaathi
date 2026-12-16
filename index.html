@@ -39,7 +39,7 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:"Noto Sans Devanagari",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  font-size:17px;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  font-size:calc(17px * var(--fs));line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
 h1,h2,h3{font-family:"Baloo 2","Noto Sans Devanagari",system-ui,sans-serif;line-height:1.25;margin:0}
 button{font:inherit;cursor:pointer}
 a{color:var(--green)}
@@ -49,7 +49,7 @@ a{color:var(--green)}
 /* top bar */
 .topbar{position:sticky;top:0;z-index:40;background:var(--card);border-bottom:1px solid var(--line)}
 .topbar-in{max-width:1060px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
-.logo{display:flex;align-items:center;gap:10px;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:22px;color:var(--green2);text-decoration:none}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:calc(22px * var(--fs));color:var(--green2);text-decoration:none}
 @media (prefers-color-scheme:dark){.logo{color:var(--ink)}}
 .logo-mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(180deg,#f59a3c 0 33%,#fff 33% 66%,#1e7a3c 66% 100%);border:1px solid var(--line);display:grid;place-items:center;flex:none}
 .logo-mark span{width:14px;height:14px;border:2.5px solid #1b3a8f;border-radius:50%;background:transparent}
@@ -64,24 +64,24 @@ a{color:var(--green)}
 /* hero */
 .hero{margin-top:18px;border-radius:24px;padding:34px 26px;color:#fff;position:relative;overflow:hidden;
   background:radial-gradient(circle at 88% -10%,rgba(245,154,60,.55),transparent 46%),linear-gradient(135deg,#0d4a22,#14632f 58%,#1e7a3c)}
-.hero h1{font-size:clamp(28px,5.4vw,44px);font-weight:800;max-width:640px}
-.hero p{font-size:clamp(17px,2.6vw,20px);max-width:620px;margin:12px 0 22px;color:#eaf5ea}
+.hero h1{font-size:calc(clamp(28px,5.4vw,44px) * var(--fs));font-weight:800;max-width:640px}
+.hero p{font-size:calc(clamp(17px,2.6vw,20px) * var(--fs));max-width:620px;margin:12px 0 22px;color:#eaf5ea}
 .hero .stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .hero .stat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:10px 16px}
-.hero .stat b{font-size:24px;display:block;line-height:1.1}
-.hero .stat small{font-size:14px;color:#dcecdc}
+.hero .stat b{font-size:calc(24px * var(--fs));display:block;line-height:1.1}
+.hero .stat small{font-size:calc(14px * var(--fs));color:#dcecdc}
 .bigbtn{display:inline-flex;align-items:center;gap:10px;background:var(--saffron-fill);color:#fff;border:0;border-radius:16px;
-  padding:18px 28px;font-size:20px;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.25);min-height:64px;text-align:left}
+  padding:18px 28px;font-size:calc(20px * var(--fs));font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.25);min-height:64px;text-align:left}
 .bigbtn:hover{filter:brightness(1.06)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:13px 20px;
-  font-weight:700;font-size:16.5px;min-height:52px;border:1.5px solid var(--green);background:var(--card);color:var(--green);text-decoration:none}
+  font-weight:700;font-size:calc(16.5px * var(--fs));min-height:52px;border:1.5px solid var(--green);background:var(--card);color:var(--green);text-decoration:none}
 .btn.primary{background:var(--green-fill);border-color:var(--green-fill);color:#fff}
 .btn.saffron{background:var(--saffron-fill);border-color:var(--saffron-fill);color:#fff}
 .btn.wa{background:var(--wa-fill);border-color:var(--wa-fill);color:#fff}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 
 section.block{margin-top:34px}
-section.block>h2{font-size:26px;margin-bottom:6px}
+section.block>h2{font-size:calc(26px * var(--fs));margin-bottom:6px}
 section.block>.sub{color:var(--muted);margin:0 0 16px}
 
 /* personas */
@@ -89,89 +89,89 @@ section.block>.sub{color:var(--muted);margin:0 0 16px}
 .persona{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-align:left;
   box-shadow:var(--shadow);color:var(--ink);display:flex;flex-direction:column;gap:6px;min-height:44px}
 .persona:hover{border-color:var(--green)}
-.persona .face{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-weight:800;color:#fff;font-family:"Baloo 2",sans-serif}
-.persona h3{font-size:20px}
-.persona p{margin:0;color:var(--muted);font-size:15.5px}
+.persona .face{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:calc(28px * var(--fs));font-weight:800;color:#fff;font-family:"Baloo 2",sans-serif}
+.persona h3{font-size:calc(20px * var(--fs))}
+.persona p{margin:0;color:var(--muted);font-size:calc(15.5px * var(--fs))}
 .persona .go{margin-top:auto;color:var(--green);font-weight:700;padding-top:8px}
 
 /* how it works */
 .steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .stepcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
 .stepcard .num{width:40px;height:40px;border-radius:50%;background:var(--saffron-soft);color:var(--saffron);
-  display:grid;place-items:center;font-weight:800;font-size:19px;margin-bottom:10px}
-.stepcard h3{font-size:19px;margin-bottom:4px}
-.stepcard p{margin:0;color:var(--muted);font-size:15.5px}
+  display:grid;place-items:center;font-weight:800;font-size:calc(19px * var(--fs));margin-bottom:10px}
+.stepcard h3{font-size:calc(19px * var(--fs));margin-bottom:4px}
+.stepcard p{margin:0;color:var(--muted);font-size:calc(15.5px * var(--fs))}
 
 /* wizard */
 .wiz{max-width:720px;margin:22px auto 0}
 .progress{height:12px;background:var(--green-soft);border-radius:999px;overflow:hidden;margin:14px 0 6px}
 .progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--saffron),var(--green));border-radius:999px;transition:width .35s ease}
-.wiz-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:15px;font-weight:600}
+.wiz-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:calc(15px * var(--fs));font-weight:600}
 .qcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 22px;box-shadow:var(--shadow);margin-top:14px}
-.qcard h2{font-size:clamp(23px,4.5vw,30px);margin-bottom:4px}
+.qcard h2{font-size:calc(clamp(23px,4.5vw,30px) * var(--fs));margin-bottom:4px}
 .qcard .hint{color:var(--muted);margin:0 0 18px}
-.whyline{color:var(--muted);font-size:15px;margin:-10px 0 16px}
+.whyline{color:var(--muted);font-size:calc(15px * var(--fs));margin:-10px 0 16px}
 .whyline b{color:var(--green)}
 .matchbar{margin-top:12px;background:var(--green-soft);border-radius:12px;padding:10px 14px;font-weight:700;color:var(--green)}
-.matchsub{font-weight:500;color:var(--muted);font-size:14.5px}
+.matchsub{font-weight:500;color:var(--muted);font-size:calc(14.5px * var(--fs))}
 .postguide{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:14px;box-shadow:var(--shadow)}
-.postguide h3{margin:0 0 6px;font-size:19px}
+.postguide h3{margin:0 0 6px;font-size:calc(19px * var(--fs))}
 .postguide ol{margin:0;padding-left:20px}
 .postguide li{margin:4px 0}
-.erasebtn{min-height:44px;padding:8px 16px;margin-top:10px;font-size:15px}
+.erasebtn{min-height:44px;padding:8px 16px;margin-top:10px;font-size:calc(15px * var(--fs))}
 .erasebox{display:inline-block;margin-left:8px;vertical-align:top}
 .eraseask{font-weight:600;color:var(--ink)}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .opts.one{grid-template-columns:1fr}
 .opt{background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:16px;text-align:left;color:var(--ink);
-  font-weight:600;font-size:17.5px;min-height:64px;display:flex;align-items:center;gap:12px;width:100%}
-.opt small{display:block;font-weight:400;color:var(--muted);font-size:14.5px}
+  font-weight:600;font-size:calc(17.5px * var(--fs));min-height:64px;display:flex;align-items:center;gap:12px;width:100%}
+.opt small{display:block;font-weight:400;color:var(--muted);font-size:calc(14.5px * var(--fs))}
 .opt[aria-pressed="true"]{border-color:var(--green);background:var(--green-soft)}
-.opt .tick{margin-left:auto;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;color:#fff;font-size:15px}
+.opt .tick{margin-left:auto;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;color:#fff;font-size:calc(15px * var(--fs))}
 .opt[aria-pressed="true"] .tick{background:var(--green-fill);border-color:var(--green-fill)}
-select.bigsel{width:100%;font:inherit;font-size:18px;padding:16px;border:2px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);min-height:64px}
+select.bigsel{width:100%;font:inherit;font-size:calc(18px * var(--fs));padding:16px;border:2px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);min-height:64px}
 .wiz-nav{display:flex;gap:12px;margin-top:20px}
 .wiz-nav .btn{flex:1}
 .wiz-nav .btn.next{flex:2}
 
 /* results */
 .result-head{background:linear-gradient(135deg,#0d4a22,#1e7a3c);color:#fff;border-radius:22px;padding:26px;margin-top:22px}
-.result-head h2{font-size:clamp(24px,4.6vw,34px)}
-.result-head p{margin:8px 0 0;color:#e3f2e3;font-size:17.5px}
-.result-head .total{font-size:clamp(20px,4vw,27px);font-weight:800;color:#ffd9a8;margin-top:12px}
+.result-head h2{font-size:calc(clamp(24px,4.6vw,34px) * var(--fs))}
+.result-head p{margin:8px 0 0;color:#e3f2e3;font-size:calc(17.5px * var(--fs))}
+.result-head .total{font-size:calc(clamp(20px,4vw,27px) * var(--fs));font-weight:800;color:#ffd9a8;margin-top:12px}
 .result-actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 4px}
 .scheme{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);margin-top:16px}
 .scheme-top{display:flex;gap:14px;align-items:flex-start}
 .caticon{width:52px;height:52px;border-radius:15px;flex:none;display:grid;place-items:center}
 .caticon svg{width:28px;height:28px}
-.scheme h3{font-size:22px}
-.scheme .en-name{color:var(--muted);font-size:15px;font-weight:600}
-.benefit{font-size:clamp(19px,3.6vw,24px);font-weight:800;color:var(--green2);margin:12px 0 2px;line-height:1.35}
+.scheme h3{font-size:calc(22px * var(--fs))}
+.scheme .en-name{color:var(--muted);font-size:calc(15px * var(--fs));font-weight:600}
+.benefit{font-size:calc(clamp(19px,3.6vw,24px) * var(--fs));font-weight:800;color:var(--green2);margin:12px 0 2px;line-height:1.35}
 @media (prefers-color-scheme:dark){.benefit{color:#7fd79b}}
 .why{background:var(--green-soft);border-radius:14px;padding:13px 16px;margin:14px 0}
 .why b{display:block;margin-bottom:4px}
 .why ul{margin:0;padding-left:20px}
 .caution{background:var(--amber-soft);color:var(--amber);border-radius:12px;padding:10px 14px;font-weight:600;margin:10px 0}
-.scheme h4{margin:18px 0 8px;font-size:17.5px}
+.scheme h4{margin:18px 0 8px;font-size:calc(17.5px * var(--fs))}
 .doclist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .doclist label{display:flex;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);
   border-radius:12px;padding:12px 14px;cursor:pointer;min-height:52px;font-weight:500}
 .doclist input{width:24px;height:24px;accent-color:var(--green);flex:none}
 .doclist .done span{text-decoration:line-through;color:var(--muted)}
-.doclist .count{margin-left:auto;color:var(--muted);font-size:14px;white-space:nowrap}
+.doclist .count{margin-left:auto;color:var(--muted);font-size:calc(14px * var(--fs));white-space:nowrap}
 ol.applysteps{margin:0;padding-left:24px;display:grid;gap:6px}
 .where{color:var(--muted);margin:10px 0 0}
 .where b{color:var(--ink)}
 .scheme-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .already{background:var(--saffron-soft);border-radius:var(--radius);padding:18px 22px;margin-top:16px}
-.already h3{font-size:19px;margin-bottom:6px}
+.already h3{font-size:calc(19px * var(--fs));margin-bottom:6px}
 .already p{margin:0;color:var(--muted)}
 .docprep{background:var(--card);border:2px dashed var(--green);border-radius:var(--radius);padding:22px;margin-top:22px}
-.docprep h3{font-size:22px;margin-bottom:4px}
+.docprep h3{font-size:calc(22px * var(--fs));margin-bottom:4px}
 .docprep .sub{color:var(--muted);margin:0 0 14px}
 
 /* browse */
-.searchbox{width:100%;font:inherit;font-size:18px;padding:16px 18px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);min-height:60px;margin-top:18px}
+.searchbox{width:100%;font:inherit;font-size:calc(18px * var(--fs));padding:16px 18px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);min-height:60px;margin-top:18px}
 .chips{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 6px}
 .chip{border:1.5px solid var(--green);background:var(--card);color:var(--green);border-radius:999px;padding:11px 18px;font-weight:700;min-height:48px}
 .chip[aria-pressed="true"]{background:var(--green-fill);color:#fff}
@@ -179,9 +179,9 @@ ol.applysteps{margin:0;padding-left:24px;display:grid;gap:6px}
 .mini{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-align:left;color:var(--ink);
   box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;min-height:44px;width:100%}
 .mini:hover{border-color:var(--green)}
-.mini h3{font-size:19px}
-.mini .benefit{font-size:17.5px;margin:0}
-.mini .tag{align-self:flex-start;background:var(--green-soft);color:var(--green2);font-size:13.5px;font-weight:700;border-radius:999px;padding:3px 11px}
+.mini h3{font-size:calc(19px * var(--fs))}
+.mini .benefit{font-size:calc(17.5px * var(--fs));margin:0}
+.mini .tag{align-self:flex-start;background:var(--green-soft);color:var(--green2);font-size:calc(13.5px * var(--fs));font-weight:700;border-radius:999px;padding:3px 11px}
 @media (prefers-color-scheme:dark){.mini .tag{color:#9fe0b2}}
 .mini .more{margin-top:auto;color:var(--green);font-weight:700}
 
@@ -191,10 +191,10 @@ ol.applysteps{margin:0;padding-left:24px;display:grid;gap:6px}
 .sheet{background:var(--bg);width:min(760px,100%);max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:10px 16px 34px}
 .sheet .scheme{margin-top:10px}
 .sheet-close{position:sticky;top:0;display:flex;justify-content:flex-end;padding:8px 0;background:var(--bg);z-index:2}
-.sheet-close button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px}
+.sheet-close button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:calc(20px * var(--fs))}
 
 .disclaimer{background:var(--amber-soft);border-radius:14px;padding:16px 18px;margin-top:28px;font-weight:600;color:var(--ink)}
-footer{margin-top:26px;padding:22px 0 8px;border-top:1px solid var(--line);color:var(--muted);text-align:center;font-size:15.5px}
+footer{margin-top:26px;padding:22px 0 8px;border-top:1px solid var(--line);color:var(--muted);text-align:center;font-size:calc(15.5px * var(--fs))}
 footer b{color:var(--ink)}
 .hidden{display:none!important}
 .empty{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;text-align:center;margin-top:16px}
@@ -207,12 +207,12 @@ footer b{color:var(--ink)}
 .trust b{color:var(--amber)}
 .whystrip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
 .why-stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
-.why-stat b{font-size:26px;color:var(--green2);display:block;line-height:1.15}
+.why-stat b{font-size:calc(26px * var(--fs));color:var(--green2);display:block;line-height:1.15}
 @media (prefers-color-scheme:dark){.why-stat b{color:#7fd79b}}
-.why-stat p{margin:6px 0 4px;color:var(--muted);font-size:15.5px}
-.why-stat small{color:var(--muted);font-size:13.5px;font-weight:600}
+.why-stat p{margin:6px 0 4px;color:var(--muted);font-size:calc(15.5px * var(--fs))}
+.why-stat small{color:var(--muted);font-size:calc(13.5px * var(--fs));font-weight:600}
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 2px}
-.badge{background:var(--saffron-soft);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:14.5px;font-weight:700;text-decoration:none}
+.badge{background:var(--saffron-soft);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:calc(14.5px * var(--fs));font-weight:700;text-decoration:none}
 .badge.route{background:var(--green-soft)}
 .badge.checked{background:none;color:var(--muted);font-weight:600}
 .statusnote{background:var(--amber-soft);border-radius:12px;padding:11px 15px;margin:12px 0;font-weight:600}
@@ -220,20 +220,20 @@ footer b{color:var(--ink)}
 .mistake b{display:block;margin-bottom:3px}
 .mistake p{margin:0;color:var(--muted)}
 .guide details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 18px;margin-top:10px;box-shadow:var(--shadow)}
-.guide summary{font-weight:700;font-size:17.5px;padding:14px 0;cursor:pointer;min-height:44px}
+.guide summary{font-weight:700;font-size:calc(17.5px * var(--fs));padding:14px 0;cursor:pointer;min-height:44px}
 .guide details p{margin:0 0 14px;color:var(--muted)}
 .nearmiss{background:var(--card);border:2px dashed var(--saffron);border-radius:var(--radius);padding:20px 22px;margin-top:20px}
-.nearmiss h3{font-size:21px;margin-bottom:4px}
+.nearmiss h3{font-size:calc(21px * var(--fs));margin-bottom:4px}
 .nearmiss .sub{color:var(--muted);margin:0 0 8px}
 .nearmiss .fix{background:var(--saffron-soft);border-radius:12px;padding:11px 15px;font-weight:700;margin-top:12px}
-.mini .meta{color:var(--muted);font-size:14px;font-weight:600}
+.mini .meta{color:var(--muted);font-size:calc(14px * var(--fs));font-weight:600}
 .cscguide{background:var(--green-soft);border-radius:14px;padding:14px 16px;margin-top:16px}
 .cscguide b{display:block;margin-bottom:4px}
 .cscguide ul{margin:0;padding-left:20px}
 @media (max-width:820px){ .whystrip{grid-template-columns:1fr} }
 @media (max-width:820px){ .grid{grid-template-columns:1fr 1fr} .personas,.steps3{grid-template-columns:1fr} }
 @media (max-width:560px){
-  body{font-size:16.5px}
+  body{font-size:calc(16.5px * var(--fs))}
   .grid{grid-template-columns:1fr}
   .opts{grid-template-columns:1fr}
   .hero{padding:26px 20px}
@@ -241,7 +241,7 @@ footer b{color:var(--ink)}
   .topbar nav{margin-left:0;width:100%;justify-content:space-between}
   .topbar nav .navbtn{padding:10px 10px}
   .langtoggle button{padding:10px 12px}
-  .logo{font-size:20px}
+  .logo{font-size:calc(20px * var(--fs))}
   .scheme-actions .btn{flex:1}
 }
 body.printing .topbar,body.printing .result-actions,body.printing .scheme-actions{display:none!important}
@@ -257,14 +257,14 @@ body{font-size:calc(17px * var(--fs))}
 .fonttoggle button{background:none;border:0;padding:10px 11px;font-weight:800;color:var(--ink);min-height:48px;min-width:44px}
 .fonttoggle button[aria-pressed="true"]{background:var(--green-soft);color:var(--green2)}
 .btn{min-height:52px}
-.btn.small{min-height:48px;padding:8px 14px;font-size:15px}
+.btn.small{min-height:48px;padding:8px 14px;font-size:calc(15px * var(--fs))}
 .btn.suno{background:var(--saffron-soft);border-color:var(--saffron);color:var(--ink)}
 .q-tools{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
 .micbox{margin-top:14px}
 .mic-status{background:var(--green-soft);border-radius:12px;padding:12px 15px;font-weight:600}
 .mic-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
-.mic-note{color:var(--muted);font-size:14.5px;margin:8px 0 0}
-.verdict{display:inline-block;border-radius:999px;padding:5px 14px;font-weight:800;font-size:14.5px;margin:10px 0 2px}
+.mic-note{color:var(--muted);font-size:calc(14.5px * var(--fs));margin:8px 0 0}
+.verdict{display:inline-block;border-radius:999px;padding:5px 14px;font-weight:800;font-size:calc(14.5px * var(--fs));margin:10px 0 2px}
 .verdict.pakka{background:var(--green-fill);color:#fff}
 .verdict.shayad{background:var(--amber-soft);color:var(--amber);border:1.5px solid var(--amber)}
 .selfcheck{background:var(--amber-soft);border-radius:14px;padding:12px 16px;margin:12px 0}
@@ -274,26 +274,26 @@ body{font-size:calc(17px * var(--fs))}
 @media (prefers-color-scheme:dark){.docready{color:#7fd79b}}
 .summarygrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
 .sumcard{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:14px 16px}
-.sumcard b{font-size:clamp(19px,3.6vw,25px);display:block;line-height:1.25;color:#ffd9a8}
-.sumcard span{color:#e3f2e3;font-size:15px}
-.sumcard ul{margin:6px 0 0;padding-left:18px;color:#e3f2e3;font-size:15px}
+.sumcard b{font-size:calc(clamp(19px,3.6vw,25px) * var(--fs));display:block;line-height:1.25;color:#ffd9a8}
+.sumcard span{color:#e3f2e3;font-size:calc(15px * var(--fs))}
+.sumcard ul{margin:6px 0 0;padding-left:18px;color:#e3f2e3;font-size:calc(15px * var(--fs))}
 @media (max-width:560px){.summarygrid{grid-template-columns:1fr}}
 .calendar{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-top:20px;box-shadow:var(--shadow)}
-.calendar h3{font-size:21px;margin-bottom:4px}
+.calendar h3{font-size:calc(21px * var(--fs));margin-bottom:4px}
 .calendar .sub{color:var(--muted);margin:0 0 12px}
 .cal-row{margin-top:14px}
 .cal-row b{display:block;margin-bottom:6px}
 .cal-months{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
-.cal-months span{text-align:center;font-size:12.5px;font-weight:700;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 0}
+.cal-months span{text-align:center;font-size:calc(12.5px * var(--fs));font-weight:700;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 0}
 .cal-months span.on{background:var(--green-fill);color:#fff;border-color:var(--green-fill)}
-.cal-note{color:var(--muted);font-size:15px;margin-top:5px}
+.cal-note{color:var(--muted);font-size:calc(15px * var(--fs));margin-top:5px}
 .conflict{background:var(--amber-soft);border:1.5px solid var(--amber);border-radius:14px;padding:13px 16px;margin-top:14px;font-weight:600}
 .docunlock{background:var(--saffron-soft);border-radius:14px;padding:13px 16px;margin:14px 0;font-weight:600}
 .scam{background:var(--card);border:2px solid var(--amber);border-radius:var(--radius);padding:22px;margin-top:20px;box-shadow:var(--shadow)}
-.scam h3{font-size:22px}
+.scam h3{font-size:calc(22px * var(--fs))}
 .scam .sub{color:var(--muted);margin:4px 0 12px}
-.scam textarea{width:100%;font:inherit;font-size:16.5px;padding:14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);min-height:110px}
-.scam-note{color:var(--muted);font-size:14.5px;margin:10px 0 0}
+.scam textarea{width:100%;font:inherit;font-size:calc(16.5px * var(--fs));padding:14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);min-height:110px}
+.scam-note{color:var(--muted);font-size:calc(14.5px * var(--fs));margin:10px 0 0}
 .scam-verdict{border-radius:14px;padding:15px 18px;margin-top:14px;font-weight:600}
 .scam-verdict.high{background:#fdecea;border:2px solid var(--red);color:#7a1610}
 .scam-verdict.warn{background:var(--amber-soft);border:2px solid var(--amber);color:var(--ink)}
@@ -301,11 +301,11 @@ body{font-size:calc(17px * var(--fs))}
 @media (prefers-color-scheme:dark){.scam-verdict.high{background:#3a1714;color:#ffb4ab}}
 .scam-verdict ul{margin:8px 0;padding-left:20px}
 .family{background:var(--card);border:2px dashed var(--green);border-radius:var(--radius);padding:22px;margin-top:22px}
-.family h3{font-size:22px}
+.family h3{font-size:calc(22px * var(--fs))}
 .family .sub{color:var(--muted);margin:4px 0 14px}
 .family-form{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.family-form label{font-weight:700;font-size:15.5px;display:flex;flex-direction:column;gap:6px}
-.family-form select{font:inherit;font-size:16.5px;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:52px;width:100%}
+.family-form label{font-weight:700;font-size:calc(15.5px * var(--fs));display:flex;flex-direction:column;gap:6px}
+.family-form select{font:inherit;font-size:calc(16.5px * var(--fs));padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:52px;width:100%}
 .family-form label.fam-check{flex-direction:row;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:52px}
 .family-form input[type="checkbox"]{width:24px;height:24px;accent-color:var(--green)}
 @media (max-width:820px){.family-form{grid-template-columns:1fr 1fr}}
@@ -316,26 +316,26 @@ body{font-size:calc(17px * var(--fs))}
 .emi{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:16px}
 .emi label{display:block;font-weight:700;margin-top:12px}
 .emi input[type="range"]{width:100%;min-height:48px;accent-color:var(--green)}
-.emi-out{font-size:21px;font-weight:800;color:var(--green2);margin:8px 0 0}
+.emi-out{font-size:calc(21px * var(--fs));font-weight:800;color:var(--green2);margin:8px 0 0}
 @media (prefers-color-scheme:dark){.emi-out{color:#7fd79b}}
 #printSheet{display:none}
 body.printing-sheet .wrap,body.printing-sheet .disclaimer{display:none!important}
 body.printing-sheet #printSheet{display:block;max-width:900px;margin:0 auto;padding:24px 16px 60px}
 .csc-sheet{background:#fff;color:#111;border:2px solid #14632f;border-radius:16px;padding:26px}
 .csc-sheet h2{color:#0d4a22}
-.csc-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+.csc-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:calc(15px * var(--fs))}
 .csc-table th,.csc-table td{border:1px solid #bbb;padding:9px 10px;text-align:left;vertical-align:top}
 .csc-table th{background:#e4f0e2}
 .csc-docs{columns:2;padding-left:20px}
-@media (max-width:640px){.csc-docs{columns:1}.csc-table{font-size:13.5px}}
+@media (max-width:640px){.csc-docs{columns:1}.csc-table{font-size:calc(13.5px * var(--fs))}}
 .csc-foot{display:flex;gap:22px;flex-wrap:wrap;margin-top:20px;border-top:1px solid #ccc;padding-top:18px}
 .poster{background:#fff;color:#111;border:4px solid #14632f;border-radius:20px;padding:36px 26px;text-align:center}
-.poster h2{font-size:clamp(28px,6vw,44px);color:#0d4a22}
-.poster-sub{font-size:clamp(18px,3.6vw,24px);font-weight:700}
+.poster h2{font-size:calc(clamp(28px,6vw,44px) * var(--fs));color:#0d4a22}
+.poster-sub{font-size:calc(clamp(18px,3.6vw,24px) * var(--fs));font-weight:700}
 .poster-qr{display:flex;justify-content:center;margin:20px 0}
 .poster-qr svg{max-width:82vw;height:auto}
-.poster-url{font-size:clamp(15px,3.4vw,20px);font-weight:800;word-break:break-all}
-.poster-points{font-size:clamp(17px,3.6vw,22px);font-weight:700}
+.poster-url{font-size:calc(clamp(15px,3.4vw,20px) * var(--fs));font-weight:800;word-break:break-all}
+.poster-points{font-size:calc(clamp(17px,3.6vw,22px) * var(--fs));font-weight:700}
 .poster-warn{background:#fdf3dd;border:2px solid #9a6206;border-radius:14px;padding:14px;font-weight:800}
 .home-tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 @media print{
@@ -344,15 +344,15 @@ body.printing-sheet #printSheet{display:block;max-width:900px;margin:0 auto;padd
   .csc-sheet,.poster{border-width:2px}
 }
 .sabke{background:var(--card);border:2px dashed var(--green);border-radius:var(--radius);padding:20px 22px;margin-top:20px}
-.sabke h3{font-size:21px;margin-bottom:4px}
+.sabke h3{font-size:calc(21px * var(--fs));margin-bottom:4px}
 .sabke .sub{color:var(--muted);margin:0 0 6px}
 .sabke-item{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:15px 18px;margin-top:14px}
 .sabke-item p{margin:6px 0 0}
-.totalpolicy{color:#e3f2e3;font-size:14.5px;margin:14px 0 0}
+.totalpolicy{color:#e3f2e3;font-size:calc(14.5px * var(--fs));margin:14px 0 0}
 @media (prefers-reduced-motion:reduce){ *{transition:none!important;scroll-behavior:auto!important} }
 @media print{
   .topbar,.result-actions,.scheme-actions,.overlay,.toast,footer .noprint{display:none!important}
-  body{background:#fff;color:#000;font-size:14px}
+  body{background:#fff;color:#000;font-size:calc(14px * var(--fs))}
   .scheme,.docprep{box-shadow:none;break-inside:avoid;border:1px solid #bbb}
   .result-head{background:#fff;color:#000;border:2px solid #14632f}
   .result-head p{color:#333}.result-head .total{color:#14632f}
@@ -377,6 +377,36 @@ html{scroll-padding-top:136px}
   .scheme{padding:18px 16px}
   .wrap{padding:0 12px 48px}
 }
+
+/* ---- semi-final refinement (16 Dec 2026) ---- */
+.semibadge{display:inline-block;background:rgba(255,255,255,.16);border:1.5px solid #ffd9a8;color:#ffe9c9;border-radius:999px;padding:7px 16px;font-weight:800;font-size:calc(15px * var(--fs));margin-bottom:16px}
+.prefill{background:var(--card);border:2px solid var(--green);border-radius:var(--radius);padding:22px;margin-top:20px;box-shadow:var(--shadow)}
+.prefill h2{font-size:calc(24px * var(--fs));margin-bottom:4px}
+.prefill .sub{color:var(--muted);margin:0 0 12px}
+.prefill textarea{width:100%;font:inherit;font-size:calc(17px * var(--fs));padding:14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);min-height:96px}
+.prefill .examples{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
+.prefill .examples button{border:1.5px dashed var(--green);background:var(--green-soft);color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:700;min-height:48px;text-align:left}
+.confirmbox{margin-top:16px;background:var(--green-soft);border-radius:14px;padding:16px}
+.confirmbox h3{font-size:calc(20px * var(--fs));margin-bottom:4px}
+.confirmrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;margin-top:10px}
+.confirmrow label{font-weight:700}
+.confirmrow select{font:inherit;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:52px;width:100%}
+@media (max-width:560px){.confirmrow{grid-template-columns:1fr}}
+.quotechip{background:var(--bg);border-left:5px solid var(--green);border-radius:0 14px 14px 0;padding:13px 16px;margin:14px 0}
+.quotechip b{display:block;margin-bottom:4px}
+.quotechip blockquote{margin:0;font-size:calc(16.5px * var(--fs))}
+.quotechip small{display:block;margin-top:7px;color:var(--muted);font-weight:700}
+.whatsnew{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-top:20px;box-shadow:var(--shadow)}
+.whatsnew h2{font-size:calc(24px * var(--fs));margin-bottom:6px}
+.whatsnew ul{margin:0;padding-left:22px;display:grid;gap:7px}
+
+/* ---- parser/UX fix pass (16 Dec 2026) ---- */
+.confirmchecks{display:grid;gap:8px}
+.confirmcheck{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;min-height:52px;font-weight:700;cursor:pointer}
+.confirmcheck input[type="checkbox"]{width:24px;height:24px;flex:none;accent-color:var(--green)}
+.cal-months{grid-template-columns:repeat(12,minmax(0,1fr))}
+img,svg{max-width:100%}
+.scheme-actions{flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -404,12 +434,14 @@ html{scroll-padding-top:136px}
   <!-- HOME -->
   <div id="view-home">
     <div class="hero">
+      <span class="semibadge" id="semiBadge"></span>
       <h1 id="heroTitle"></h1>
       <p id="heroSub"></p>
       <button class="bigbtn" id="startBtn"></button>
       <div class="stats" id="heroStats"></div>
     </div>
 
+    <div id="prefillBox"></div>
     <div class="trust" id="trustStrip"></div>
     <div class="home-tools">
       <button class="btn saffron hidden" id="installBtn"></button>
@@ -434,6 +466,8 @@ html{scroll-padding-top:136px}
       <p class="sub" id="guideSub"></p>
       <div id="guideBox"></div>
     </section>
+
+    <section class="whatsnew" id="whatsNewBox"></section>
 
     <section class="block">
       <h2 id="browseTeaserTitle"></h2>
@@ -461,7 +495,7 @@ html{scroll-padding-top:136px}
 
   <!-- BROWSE -->
   <div id="view-browse" class="hidden">
-    <h2 id="browseTitle" style="font-size:28px;margin-top:22px"></h2>
+    <h2 id="browseTitle" style="font-size:calc(28px * var(--fs));margin-top:22px"></h2>
     <p class="sub" id="browseSub" style="color:var(--muted);margin:6px 0 0"></p>
     <input class="searchbox" id="searchBox" type="search" autocomplete="off" />
     <div class="chips" id="chipRow" role="group" aria-label="Category"></div>
@@ -501,7 +535,7 @@ var UI = {
   heroSub:{hi:"कुछ आसान सवालों के जवाब दीजिए। हम बताएंगे कि आपको कौन-सी योजनाएँ मिल सकती हैं, कितना फायदा होगा, कौन-से documents लगेंगे और apply कहाँ करना है।",
            en:"Answer a few simple questions. We will tell you which schemes you may get, how much benefit, which documents you need and where to apply."},
   start:{hi:"मेरी schemes check करो →",en:"Check my schemes →"},
-  statSchemes:{hi:"योजनाएँ database में",en:"schemes in database"},
+  statSchemes:{hi:"योजनाएँ — official sources से checked, हर card पर last-checked date",en:"schemes — checked against official sources, last-checked date on every card"},
   statQ:{hi:"आसान सवाल",en:"simple questions"},
   statFree:{hi:"बिल्कुल मुफ़्त, कोई login नहीं",en:"completely free, no login"},
   personaTitle:{hi:"Example देखो — एक tap में result",en:"See an example — result in one tap"},
@@ -618,7 +652,7 @@ var UI = {
   ],
   routeLabel:{hi:"Apply कहाँ करें",en:"Apply at"},
   helplineLabel:{hi:"Helpline",en:"Helpline"},
-  checkedLabel:{hi:"जानकारी last checked: Dec 2026",en:"Information last checked: Dec 2026"},
+  checkedLabel:{hi:"जानकारी last checked: 16 Dec 2026",en:"Information last checked: 16 Dec 2026"},
   statusLabel:{hi:"स्थिति (Dec 2026)",en:"Status (Dec 2026)"},
   mistakeLabel:{hi:"आम गलती — इससे बचें",en:"Common mistake — avoid this"},
   nearTitle:{hi:"थोड़ा-सा रह गया — ये योजनाएँ भी मिल सकती हैं",en:"Almost there — these schemes may also be yours"},
@@ -629,7 +663,7 @@ var UI = {
   shareDocs:{hi:"Documents list WhatsApp पर भेजो",en:"Send documents list on WhatsApp"},
   shareDocsIntro:{hi:"SarkariSaathi — मेरी योजनाओं के लिए ये documents तैयार रखने हैं:",en:"SarkariSaathi — documents to keep ready for my schemes:"},
   personaMatch:function(n){ return LANG==="hi" ? (n+" योजनाएँ match हुईं — result देखो →") : (n+" schemes matched — see result →"); },
-  footerCount:function(n){ return LANG==="hi" ? ("कुल "+n+" योजनाएँ • जानकारी Dec 2026 तक checked") : ("Total "+n+" schemes • information checked till Dec 2026"); },
+  footerCount:function(n){ return LANG==="hi" ? ("कुल "+n+" योजनाएँ — official sources से checked, हर card पर last-checked date (16 Dec 2026)") : ("Total "+n+" schemes — checked against official sources, last-checked date on every card (16 Dec 2026)"); },
   copied:{hi:"Copy हो गया",en:"Copied"},
   trustPlain:{hi:"यह सरकारी website नहीं है। हम OTP, PIN या पैसा कभी नहीं माँगते। Fraud हो तो 1930 पर call करें। सिर्फ़ .gov.in वाली official website ही असली है।",
               en:"This is not a government website. We never ask for OTP, PIN or money. If fraud happens, call 1930. Only official .gov.in websites are real."},
@@ -637,8 +671,8 @@ var UI = {
   sunoNoVoice:{hi:"इस phone में Hindi आवाज़ उपलब्ध नहीं है — कृपया पढ़कर देखें या phone की भाषा settings में Hindi voice जोड़ें।",
                en:"Hindi voice is not available on this phone — please read, or add Hindi voice in phone language settings."},
   micBtn:{hi:"बोलकर जवाब दो",en:"Answer by speaking"},
-  micNote:{hi:"आवाज़ आपके browser के through जाती है — SarkariSaathi आपकी आवाज़ store नहीं करता।",
-           en:"Voice goes through your browser — SarkariSaathi does not store your voice."},
+  micNote:{hi:"बोलकर जवाब देने पर आवाज़ आपके browser की speech service से जाती है — SarkariSaathi आपकी आवाज़ store नहीं करता। Tap/type करके दिए जवाब phone पर ही रहते हैं।",
+           en:"When you answer by speaking, voice goes through your browser speech service — SarkariSaathi does not store your voice. Answers given by tap/type stay on the phone."},
   micListening:{hi:"सुन रहे हैं… बोलिए",en:"Listening… please speak"},
   micHeard:function(x){ return LANG==="hi" ? ("आपने कहा: \u201C"+x+"\u201D") : ("You said: \u201C"+x+"\u201D"); },
   micMatched:{hi:"समझा गया जवाब:",en:"Understood answer:"},
@@ -724,8 +758,39 @@ var UI = {
   oneTimeLabel:{hi:"एक-बार की सहायता (साल के कुल में नहीं)",en:"One-time assistance (not in yearly total)"},
   oneTimeAmt:function(a){ return LANG==="hi" ? ("₹"+a+" तक, किस्तों/एक बार में") : ("up to ₹"+a+", in instalments/one time"); },
   totalPolicy:{hi:"साल का कुल कैसे गिना: सिर्फ़ हर साल मिलने वाली नकद सहायता। Pension में से सबसे बड़ी एक, scholarship में से सबसे बड़ी एक गिनी गई है। एक-बार की रकम, loan, subsidy और प्रति-एकड़ सहायता कुल में नहीं जोड़ी गई — वे अलग दिखाई गई हैं। जिन योजनाओं की रकम course/श्रेणी से बदलती है, वे भी कुल में नहीं जोड़ी गईं।",
-               en:"How the yearly total is counted: only cash support received every year. Only the biggest one pension and biggest one scholarship are counted. One-time amounts, loans, subsidies and per-acre assistance are not added to the total — they are shown separately. Schemes whose amount varies by course/category are also not added."}
-
+               en:"How the yearly total is counted: only cash support received every year. Only the biggest one pension and biggest one scholarship are counted. One-time amounts, loans, subsidies and per-acre assistance are not added to the total — they are shown separately. Schemes whose amount varies by course/category are also not added."},
+  semiBadge:{hi:"🏆 Rack It Up 2026 Semi-finalist — Top 10, AI for Everyday India",en:"🏆 Rack It Up 2026 Semi-finalist — Top 10, AI for Everyday India"},
+  prefillTitle:{hi:"अपनी बात अपने शब्दों में लिखो",en:"Tell us about yourself in your own words"},
+  prefillSub:{hi:"जैसे आप किसी को बताते हैं, वैसे ही लिखो — Hindi, Hinglish या English, जैसे मन करे। हम समझकर जवाब भर देंगे, फिर आप check करके confirm करोगे। लिखा हुआ text इस phone से बाहर नहीं जाता।",
+              en:"Write the way you would tell someone — Hindi, Hinglish or English. We will understand and fill answers, then you check and confirm. Typed text does not leave this phone."},
+  prefillPh:{hi:"उदाहरण: main UP ke gaon me rehne wala 45 saal ka kisan hu, 2 acre zameen hai, beti 8 saal ki hai, ration card hai",
+             en:"Example: I am a 45 year old farmer from a village in UP, I have 2 acres land, daughter is 8, I have a ration card"},
+  prefillBtn:{hi:"समझकर जवाब भरो →",en:"Understand and fill answers →"},
+  prefillExamples:{hi:["45 saal ka kisan, UP ke gaon me, zameen hai, beti 8 saal ki, ration card hai",
+                        "32 saal ki grihini, MP me rehti hu, shadishuda, beti 3 saal ki, antyodaya ration card",
+                        "19 saal ki student ladki, UP ke shahar me college padhti hu, SC category"],
+                  en:["45 year old farmer, village in UP, have land, daughter 8 years, ration card",
+                      "32 year old homemaker, live in MP, married, daughter 3 years, Antyodaya ration card",
+                      "19 year old student girl, studying in college in a UP city, SC category"]},
+  prefillNone:{hi:"इसमें से कुछ समझ नहीं आया — थोड़ा और लिखो, जैसे उम्र, काम, राज्य, गाँव/शहर। या ऊपर वाले button से सवालों के जवाब दो।",
+               en:"Could not understand anything from this — write a little more, like age, work, state, village/city. Or answer questions with the button above."},
+  confirmTitle:{hi:"हमने ये समझा — check कर लो",en:"This is what we understood — please check"},
+  confirmSub:{hi:"जो ग़लत हो, उसे बदल दो या हटा दो। Confirm करने के बाद सिर्फ़ बचे हुए सवाल पूछे जाएँगे।",
+              en:"Change or remove anything wrong. After confirming, only the remaining questions will be asked."},
+  confirmRemove:{hi:"— हटाओ / पता नहीं —",en:"— Remove / don't know —"},
+  confirmBtn:{hi:"सही है, आगे बढ़ो ✓",en:"Correct, continue ✓"},
+  confirmBack:{hi:"फिर से लिखो",en:"Write again"},
+  quoteTitle:{hi:"Official website पर लिखा है:",en:"Written on the official website:"},
+  quoteSource:{hi:"स्रोत",en:"Source"},
+  whatsNewTitle:{hi:"Semi-final में क्या नया है? (16 Dec 2026)",en:"What is new in the semi-final version? (16 Dec 2026)"},
+  whatsNew:{hi:["नया: \u201Cअपनी बात अपने शब्दों में लिखो\u201D — Hinglish/Hindi में लिखो, app जवाब समझकर भरेगा, आप confirm करोगे, फिर सिर्फ़ बचे सवाल पूछे जाएँगे।",
+                "नया: बड़ी योजनाओं पर official website की असली line (quote) और उसका source link — ताकि आप खुद check कर सको कि जानकारी कहाँ से आई।",
+                "सुधार: जानकारी फिर से official sources से check की गई; जो verify नहीं हुआ, वह \u201Cलगभग — official portal पर confirm करें\u201D ही रहेगा।",
+                "वही पुराना भरोसा: कोई login नहीं, tap/type करके दिए जवाब phone पर ही रहते हैं (बोलकर जवाब देने पर आवाज़ browser की speech service से जाती है), बिना internet भी चलता है, OTP/PIN/पैसा कभी नहीं माँगते।"],
+            en:["New: \u201CTell us in your own words\u201D — write in Hinglish/Hindi/English, the app understands and fills answers, you confirm, then only remaining questions are asked.",
+                "New: real lines (quotes) from official websites on major schemes, with source links — so you can check where information came from.",
+                "Improved: information re-checked against official sources; anything unverified stays marked \u201Capprox. — confirm on official portal\u201D.",
+                "Same old trust: no login, tap/type answers stay on the phone (voice answers use the browser speech service), works offline, never asks OTP/PIN/money."]}
 };
 
 var CATS = {
@@ -864,11 +929,11 @@ var SCHEMES = [
  url:"https://www.indiapost.gov.in"},
 {id:"vishwakarma",cat:"rozgar",annual:0,
  name:{hi:"PM विश्वकर्मा योजना",en:"PM Vishwakarma Yojana"},
- benefit:{hi:"कारीगरों को ₹15,000 का toolkit, training के दौरान ₹500 रोज़ भत्ता, और ₹1 लाख + ₹2 लाख तक loan सिर्फ़ 5% ब्याज पर",en:"Artisans get ₹15,000 toolkit, ₹500/day stipend during training, and loans of ₹1 lakh + ₹2 lakh at only 5% interest"},
+ benefit:{hi:"कारीगरों को ₹15,000 तक का toolkit (e-voucher से), training के दौरान ₹500 रोज़ भत्ता, और ₹1 लाख + ₹2 लाख तक loan सिर्फ़ 5% ब्याज पर",en:"Artisans get toolkit up to ₹15,000 (through e-vouchers), ₹500/day stipend during training, and loans of ₹1 lakh + ₹2 lakh at only 5% interest"},
  rules:{occ:["karigar"],age:[18,100]},
  docs:["aadhaar","bank","photo","mobile","ration"],
  where:{hi:"CSC centre या pmvishwakarma.gov.in",en:"CSC centre or pmvishwakarma.gov.in"},
- steps:{hi:["CSC centre पर अपने काम (कारीगरी) के साथ registration करें","पहले training होगी, फिर toolkit के ₹15,000 मिलेंगे","बाद में 5% ब्याज पर loan भी मिलेगा"],en:["Register at CSC centre with your artisan trade","First training, then ₹15,000 for toolkit","Later you also get a loan at 5% interest"]},
+ steps:{hi:["CSC centre पर अपने काम (कारीगरी) के साथ registration करें","पहले training होगी, फिर toolkit के लिए ₹15,000 तक का e-voucher मिलेगा","बाद में 5% ब्याज पर loan भी मिलेगा"],en:["Register at CSC centre with your artisan trade","First training, then e-voucher up to ₹15,000 for toolkit","Later you also get a loan at 5% interest"]},
  url:"https://pmvishwakarma.gov.in"},
 {id:"svanidhi",cat:"rozgar",annual:0,
  name:{hi:"PM SVANidhi — रेहड़ी-पटरी loan",en:"PM SVANidhi — Street Vendor Loan"},
@@ -888,11 +953,11 @@ var SCHEMES = [
  url:"https://www.mudra.org.in"},
 {id:"fasal",cat:"kisan",annual:0,
  name:{hi:"PM फसल बीमा योजना",en:"PM Fasal Bima Yojana"},
- benefit:{hi:"फसल खराब होने पर बीमा का पैसा — किसान को सिर्फ़ 1.5%–2% premium देना होता है",en:"Insurance money if crop is damaged — farmer pays only 1.5%–2% premium"},
+ benefit:{hi:"फसल खराब होने पर बीमा का पैसा — किसान premium: खरीफ 2%, रबी 1.5%, व्यावसायिक/बागवानी फसल 5% तक",en:"Insurance money if crop is damaged — farmer premium: kharif 2%, rabi 1.5%, commercial/horticultural crops up to 5%"},
  rules:{occ:["kisan"],land:true},
  docs:["aadhaar","bank","land"],
  where:{hi:"Bank, CSC centre या pmfby.gov.in",en:"Bank, CSC centre or pmfby.gov.in"},
- steps:{hi:["बुवाई के समय bank/CSC पर फसल का बीमा कराएँ — रबी season का नामांकन 31 Dec 2026 तक है","खरीफ पर 2%, रबी पर 1.5% premium लगता है","फसल खराब हो तो 72 घंटे के अंदर सूचना दें और दावा (claim) करें, पैसा account में आएगा — मदद के लिए helpline 14447"],en:["Insure your crop at bank/CSC at sowing time — rabi season enrolment is open till 31 Dec 2026","Premium is 2% for kharif, 1.5% for rabi","If crop is damaged, inform within 72 hours and file a claim — money comes to your account; helpline 14447 for help"]},
+ steps:{hi:["बुवाई के समय bank/CSC पर फसल का बीमा कराएँ — ज़्यादातर राज्यों में रबी नामांकन 31 Dec 2026 तक है, पर Maharashtra/Odisha/Himachal/West Bengal में 15 Dec 2026 को बंद हो चुका है और Bihar में 15 Jan 2027 तक है — अपने राज्य/फसल की तारीख़ confirm करें","खरीफ पर 2%, रबी पर 1.5% premium लगता है","फसल खराब हो तो 72 घंटे के अंदर सूचना दें और दावा (claim) करें, पैसा account में आएगा — मदद के लिए helpline 14447"],en:["Insure your crop at bank/CSC at sowing time — rabi enrolment is till 31 Dec 2026 in most states, but closed on 15 Dec 2026 in Maharashtra/Odisha/Himachal/West Bengal and open till 15 Jan 2027 in Bihar — confirm your state/crop date","Premium is 2% for kharif, 1.5% for rabi","If crop is damaged, inform within 72 hours and file a claim — money comes to your account; helpline 14447 for help"]},
  url:"https://pmfby.gov.in"},
 {id:"mgnrega",cat:"rozgar",annual:0,
  name:{hi:"VB-G RAM G — ग्रामीण रोज़गार (पुराना मनरेगा)",en:"VB-G RAM G — Rural Employment (earlier MGNREGA)"},
@@ -951,10 +1016,10 @@ SCHEMES.push(
 {id:"ladli-behna",cat:"mahila",annual:18000,
  name:{hi:"मुख्यमंत्री लाड़ली बहना योजना (MP)",en:"Mukhyamantri Ladli Behna Yojana (MP)"},
  benefit:{hi:"हर महीने ₹1,500 सीधे महिला के bank account में",en:"₹1,500 every month directly in the woman's bank account"},
- rules:{states:["MP"],gender:"f",age:[21,60],married:true,incomeMax:2.5},
+ rules:{states:["MP"],gender:"f",age:[21,59],married:true,incomeMax:2.5},
  docs:["aadhaar","bank","income","residence","photo"],
  where:{hi:"आँगनवाड़ी / ग्राम पंचायत / नगर पालिका या cmladlibahna.mp.gov.in",en:"Anganwadi / Panchayat / Municipality or cmladlibahna.mp.gov.in"},
- steps:{hi:["Samagra ID और Aadhaar से e-KYC कराएँ","Bank account Aadhaar से जुड़ा (DBT) होना चाहिए","आवेदन आँगनवाड़ी या पंचायत में जमा करें"],en:["Do e-KYC with Samagra ID and Aadhaar","Bank account must be Aadhaar-linked (DBT)","Submit application at Anganwadi or Panchayat"]},
+ steps:{hi:["नए आवेदन अभी बंद हैं — पहले से पंजीकृत हैं तो status/e-KYC check करें; नया आवेदन खुलने की घोषणा portal पर देखें","Samagra ID और Aadhaar से e-KYC कराएँ","Bank account Aadhaar से जुड़ा (DBT) होना चाहिए"],en:["New applications are closed right now — if already registered, check status/e-KYC; watch the portal for a fresh application announcement","Do e-KYC with Samagra ID and Aadhaar","Bank account must be Aadhaar-linked (DBT)"]},
  url:"https://cmladlibahna.mp.gov.in"},
 {id:"ladli-laxmi",cat:"mahila",annual:0,oneTime:143000,
  name:{hi:"लाड़ली लक्ष्मी योजना (MP)",en:"Ladli Laxmi Yojana (MP)"},
@@ -1033,7 +1098,7 @@ SCHEMES.push(
  url:"https://nfsa.gov.in"},
 {id:"pmsby",cat:"bachat",annual:0,
  name:{hi:"PM सुरक्षा बीमा योजना",en:"PM Suraksha Bima Yojana"},
- benefit:{hi:"सिर्फ़ ₹20 सालाना में ₹2 लाख का दुर्घटना बीमा",en:"Accident insurance of ₹2 lakh for only ₹20 per year"},
+ benefit:{hi:"सिर्फ़ ₹20 सालाना में दुर्घटना बीमा — मृत्यु/पूर्ण दिव्यांगता पर ₹2 लाख, आंशिक दिव्यांगता पर ₹1 लाख",en:"Accident insurance for only ₹20 per year — ₹2 lakh on death/permanent total disability, ₹1 lakh on permanent partial disability"},
  rules:{age:[18,70],bank:true},
  docs:["aadhaar","bank"],
  where:{hi:"अपना bank",en:"Your bank"},
@@ -1128,11 +1193,11 @@ SCHEMES.push(
  url:"https://mmmsy.jharkhand.gov.in"},
 {id:"pm-internship",cat:"rozgar",annual:0,
  name:{hi:"PM Internship Scheme",en:"PM Internship Scheme"},
- benefit:{hi:"बड़ी कंपनियों में 6 या 9 महीने की internship — हर महीने ₹9,000 stipend",en:"6 or 9 month internship in big companies — ₹9,000/month stipend"},
+ benefit:{hi:"बड़ी कंपनियों में 6 या 9 महीने की internship — हर महीने ₹9,000 stipend + ₹6,000 एक-बार की सहायता (grant)",en:"6 or 9 month internship in big companies — ₹9,000/month stipend + ₹6,000 one-time grant"},
  rules:{occ:["berozgar"],age:[18,25],incomeMax:8},
  docs:["aadhaar","bank","school","photo","mobile"],
  where:{hi:"pminternship.mca.gov.in पर online",en:"Online at pminternship.mca.gov.in"},
- steps:{hi:["उम्र 18–25 साल हो, पढ़ाई पूरी हो और नौकरी न हो तो portal पर registration करें","अपनी पसंद की internship चुनकर apply करें","चयन होने पर कंपनी में training के साथ हर महीने ₹9,000 stipend मिलेगा"],en:["If age is 18–25, studies complete and no job, register on the portal","Choose internships of your choice and apply","On selection, training in company with ₹9,000/month stipend"]},
+ steps:{hi:["उम्र 18–25 साल हो और नौकरी न हो तो portal पर registration करें — पढ़ाई पूरी हो, या final-year student हों तो संस्थान (institution) से NOC लेकर apply करें (Apr 2026 से final-year students भी पात्र हैं)","अपनी पसंद की internship चुनकर apply करें","चयन होने पर कंपनी में training के साथ हर महीने ₹9,000 stipend और ₹6,000 एक-बार की सहायता (grant) मिलेगी"],en:["If age is 18–25 and you have no job, register on the portal — studies complete, or if you are a final-year student, apply with an NOC from your institution (final-year students are eligible since Apr 2026)","Choose internships of your choice and apply","On selection, training in company with ₹9,000/month stipend and a ₹6,000 one-time grant"]},
  url:"https://pminternship.mca.gov.in"},
 {id:"pragati",cat:"student",annual:50000,
  name:{hi:"AICTE प्रगति scholarship (लड़कियों के लिए)",en:"AICTE Pragati Scholarship (for girls)"},
@@ -1780,7 +1845,7 @@ var META = {
  "vishwakarma":M("csc","Registration में अपने असली काम (कारीगरी) का सही चुनाव करें — बाद में बदलना मुश्किल होता है।","Choose your actual trade correctly in registration — changing later is difficult."),
  "svanidhi":M("bank","नगर पालिका का vendor certificate न हो तो loan अटक जाता है।","Without municipality vendor certificate, loan gets stuck."),
  "mudra":M("bank","बिना business plan के bank जाने से loan मंज़ूर नहीं होता — छोटा-सा plan लिखकर ले जाएँ।","Going to bank without a business plan gets loan rejected — carry a small written plan."),
- "fasal":M("bank","फसल खराब होने पर 72 घंटे के अंदर सूचना न दी तो claim नहीं मिलता।","If crop damage is not reported within 72 hours, claim is not given.","रबी season का नामांकन 31 Dec 2026 तक है — समय पर बीमा कराएँ। बिहार भी योजना में शामिल हो गया है (Dec 2026)।","Rabi season enrolment is open till 31 Dec 2026 — insure in time. Bihar has also joined the scheme (Dec 2026).","14447"),
+ "fasal":M("bank","फसल खराब होने पर 72 घंटे के अंदर सूचना न दी तो claim नहीं मिलता।","If crop damage is not reported within 72 hours, claim is not given.","ज़्यादातर राज्यों में रबी नामांकन 31 Dec 2026 तक है — अपने राज्य/फसल की तारीख़ confirm करें। Maharashtra/Odisha/Himachal/West Bengal में 15 Dec 2026 को बंद हो चुका है; Bihar में 15 Jan 2027 तक है (16 Dec 2026)।","Rabi enrolment is till 31 Dec 2026 in most states — confirm your state/crop date. It closed on 15 Dec 2026 in Maharashtra/Odisha/Himachal/West Bengal; Bihar is open till 15 Jan 2027 (16 Dec 2026).","14447"),
  "mgnrega":M("panchayat","e-KYC और Aadhaar seeding अधूरा हो तो मज़दूरी अटक जाती है।","If e-KYC and Aadhaar seeding are incomplete, wages get stuck.","मनरेगा से VB-G RAM G का बदलाव 31 Dec 2026 तक पूरा होगा — 125 दिन काम। तब तक पुराना job card चलेगा; नए card बनने तक काम और मज़दूरी उसी से मिलेगी। अपने राज्य की मज़दूरी दर पंचायत से confirm करें।","Transition from MGNREGA to VB-G RAM G completes by 31 Dec 2026 — 125 days work. Till then the old job card works; work and wages continue on it until new cards are made. Confirm your state's wage rate from Panchayat."),
  "nsp":M("online","Form भरकर छोड़ देने से नहीं होता — school/college से verify कराना सबसे ज़रूरी कदम है।","Just filling the form is not enough — verification by school/college is the most important step."),
  "pmkvy":M("camp","Training मुफ़्त है, लेकिन course के बाद नौकरी की guarantee नहीं होती — certificate ज़रूर लें।","Training is free, but job after course is not guaranteed — do take the certificate."),
@@ -1806,9 +1871,9 @@ var META = {
  "kcc":M("bank","4% ब्याज सिर्फ़ ₹3 लाख तक के फसल loan पर और समय पर चुकाने पर है — ₹5 लाख पूरी limit पर नहीं।","4% interest is only on crop loan up to ₹3 lakh and on timely repayment — not on full ₹5 lakh limit."),
  "kisan-maandhan":M("csc","PM-KISAN की किस्त से भी अंशदान कट सकता है — CSC पर सही option चुनें।","Contribution can also be deducted from PM-KISAN instalment — choose correct option at CSC."),
  "shram-maandhan":M("csc","PF/ESI कटता हो या income-tax देते हों तो पात्र नहीं हैं।","If PF/ESI is deducted or you pay income-tax, you are not eligible."),
- "ladki-bahin":M("online","e-KYC छूट गया तो payment रुक गई है — अभी नई e-KYC खिड़की नहीं खुली है, किसी को पैसे देकर e-KYC कराने का झाँसा न खाएँ।","If e-KYC was missed, payment has stopped — no fresh e-KYC window is open yet; do not fall for anyone offering e-KYC for money.","नए आवेदन और e-KYC दोनों बंद हैं — 11 Dec 2026 तक नई खिड़की नहीं आई। Portal पर status check करें; घोषणा हो तो वहीं से पता चलेगा।","New applications and e-KYC are both closed — no fresh window as of 11 Dec 2026. Check status on the portal; any announcement will appear there."),
+ "ladki-bahin":M("online","e-KYC छूट गया तो payment रुक गई है — अभी नई e-KYC खिड़की नहीं खुली है, किसी को पैसे देकर e-KYC कराने का झाँसा न खाएँ।","If e-KYC was missed, payment has stopped — no fresh e-KYC window is open yet; do not fall for anyone offering e-KYC for money.","नए आवेदन और e-KYC दोनों बंद हैं — 16 Dec 2026 तक नई खिड़की नहीं आई। किस्त देर से आ रही है: Oct की किस्त Dec में आनी शुरू हुई, Nov की किस्त की घोषणा बाकी है। Portal पर status check करें; घोषणा हो तो वहीं से पता चलेगा।","New applications and e-KYC are both closed — no fresh window as of 16 Dec 2026. Instalments are delayed: the Oct instalment started coming in Dec, the Nov instalment announcement is still pending. Check status on the portal; any announcement will appear there."),
  "maiya-samman":M("anganwadi","Bank account सिर्फ़ महिला के अपने नाम का होना चाहिए — joint account से पैसा अटकता है।","Bank account must be only in woman's own name — joint account stalls money.","राशि और नियम mmmsy.jharkhand.gov.in पर confirm करें (Dec 2026)।","Confirm amount and rules on mmmsy.jharkhand.gov.in (Dec 2026)."),
- "pm-internship":M("online","पूरे समय की पढ़ाई या नौकरी चल रही हो तो पात्र नहीं हैं।","If full-time study or job is going on, you are not eligible.","यह pilot Dec 2026 तक है; stipend ₹9,000/माह, उम्र 18–25 साल। आवेदन round के हिसाब से खुलता है — portal पर ताज़ा round देखें (Dec 2026)।","This pilot runs till Dec 2026; stipend ₹9,000/month, age 18–25 years. Applications open round-wise — see latest round on portal (Dec 2026)."),
+ "pm-internship":M("online","Final-year student हैं तो संस्थान (institution) से NOC ज़रूरी है — बिना NOC आवेदन अटकेगा। नौकरी चल रही हो तो पात्र नहीं हैं।","If you are a final-year student, an NOC from your institution is compulsory — without it the application will stall. Not eligible if a job is going on.","Apr 2026 से final-year students भी पात्र हैं (institution NOC के साथ)। Stipend ₹9,000/माह + ₹6,000 एक-बार की सहायता, उम्र 18–25 साल। आवेदन round के हिसाब से खुलता है — portal पर ताज़ा round देखें (16 Dec 2026)।","Final-year students are also eligible since Apr 2026 (with institution NOC). Stipend ₹9,000/month + ₹6,000 one-time grant, age 18–25 years. Applications open round-wise — see latest round on portal (16 Dec 2026)."),
  "pragati":M("college","एक परिवार से ज़्यादा से ज़्यादा 2 लड़कियों को ही मिलती है।","Maximum 2 girls from one family get it."),
  "saksham":M("college","UDID card और दिव्यांग प्रमाण पत्र दोनों तैयार रखें।","Keep both UDID card and disability certificate ready."),
  "yasasvi":M("online","जाति प्रमाण पत्र में category सही लिखी होनी चाहिए, वरना form reject होता है।","Category must be correct in caste certificate, else form is rejected."),
@@ -2356,6 +2421,7 @@ function toast(msg){
 function renderHome(){
   $("navHome").textContent = t(UI.navHome);
   $("navBrowse").textContent = t(UI.navBrowse);
+  $("semiBadge").textContent = t(UI.semiBadge);
   $("heroTitle").textContent = t(UI.heroTitle);
   $("heroSub").textContent = t(UI.heroSub);
   $("startBtn").textContent = t(UI.start);
@@ -2365,6 +2431,7 @@ function renderHome(){
     '<div class="stat"><b>₹0</b><small>'+esc(t(UI.statFree))+'</small></div>';
   $("personaTitle").textContent = t(UI.personaTitle);
   $("personaSub").textContent = t(UI.personaSub);
+  renderPrefill();
   $("trustStrip").innerHTML = t(UI.trust);
   $("whyStrip").innerHTML = UI.whyStats.map(function(w){
     return '<div class="why-stat"><b>'+esc(t(w.n))+'</b><p>'+esc(t(w.d))+'</p><small>'+esc(t(w.src))+'</small></div>';
@@ -2391,6 +2458,8 @@ function renderHome(){
   $("posterBtn").textContent = t(UI.posterBtn);
   $("scamHome").innerHTML = scamHTML("scamHome");
   bindScam("scamHome");
+  $("whatsNewBox").innerHTML = '<h2>'+esc(t(UI.whatsNewTitle))+'</h2><ul>'+
+    (UI.whatsNew[LANG]||UI.whatsNew.hi).map(function(x){ return '<li>'+esc(x)+'</li>'; }).join("")+'</ul>';
   $("browseTeaserTitle").textContent = t(UI.browseTeaserTitle);
   $("browseTeaserSub").textContent = t(UI.browseTeaserSub);
   $("browseTeaserBtn").textContent = t(UI.browseTeaserBtn);
@@ -2411,7 +2480,8 @@ function docGuideHTML(){
 function activeQuestions(){
   return QUESTIONS.filter(function(q){ return !q.showIf || q.showIf(answers); });
 }
-function startWizard(){ answers = {}; wizIndex = 0; showView("wizard"); renderQuestion(); }
+var PREFILLED = {};
+function startWizard(){ answers = {}; PREFILLED = {}; wizIndex = 0; showView("wizard"); renderQuestion(); }
 function updateMatchBar(){
   var el = $("matchBar"); if(!el) return;
   el.innerHTML = esc(UI.liveMatch(possibleCount(answers))) + ' <span class="matchsub">' + esc(t(UI.liveMatchSub)) + '</span>';
@@ -2427,8 +2497,8 @@ function renderQuestion(){
   $("wizProgress").setAttribute("aria-valuenow", pct);
   updateMatchBar();
   $("wizBack").textContent = t(UI.back);
-  $("wizBack").disabled = wizIndex===0;
-  var isLast = wizIndex===qs.length-1;
+  $("wizBack").disabled = !qs.slice(0,wizIndex).some(function(x){ return !PREFILLED[x.id]; });
+  var isLast = !qs.slice(wizIndex+1).some(function(x){ return !PREFILLED[x.id]; });
   $("wizNext").textContent = isLast ? t(UI.seeResult) : t(UI.next);
   var hint = q.hint ? t(q.hint) : (q.type==="multi" ? t(UI.pickMany) : t(UI.pickOne));
   var speakQ = t(q.q) + " " + hint + (q.options ? " " + q.options.map(function(o){ return t(o.label); }).join(". ") : "");
@@ -2488,10 +2558,17 @@ function updateNextState(q){
 }
 function wizNext(){
   var qs = activeQuestions();
-  if(wizIndex >= qs.length-1){ showResults(); return; }
-  wizIndex++; renderQuestion();
+  var i = wizIndex + 1;
+  while(i < qs.length && PREFILLED[qs[i].id]) i++;
+  if(i >= qs.length){ showResults(); return; }
+  wizIndex = i; renderQuestion();
 }
-function wizBack(){ if(wizIndex>0){ wizIndex--; renderQuestion(); } }
+function wizBack(){
+  var qs = activeQuestions();
+  var i = wizIndex - 1;
+  while(i >= 0 && PREFILLED[qs[i].id]) i--;
+  if(i >= 0){ wizIndex = i; renderQuestion(); }
+}
 
 /* ---------- Scheme card ---------- */
 function docListHTML(s, counts){
@@ -2512,7 +2589,8 @@ function schemeCardHTML(m, opts){
       (s.helpline ? '<a class="badge" href="tel:'+esc(s.helpline)+'">'+esc(t(UI.helplineLabel))+': '+esc(s.helpline)+'</a>' : '')+
       '<span class="badge checked">'+esc(t(UI.checkedLabel))+'</span>'+
     '</div>'+
-    (s.status ? '<div class="statusnote"><b>'+esc(t(UI.statusLabel))+':</b> '+esc(t(s.status))+'</div>' : '');
+    (s.status ? '<div class="statusnote"><b>'+esc(t(UI.statusLabel))+':</b> '+esc(t(s.status))+'</div>' : '')+
+    quoteHTML(s);
   if(m.reasons && m.reasons.length){
     html += '<div class="why"><b>'+esc(t(UI.whyTitle))+'</b><ul>'+
       m.reasons.map(function(r){ return '<li>'+esc(t(r))+'</li>'; }).join("")+'</ul></div>';
@@ -2803,6 +2881,7 @@ var SCHEME_EXTRA = {
   "pmayu":{type:"subsidy",household:true,selfCheck:{hi:["परिवार में पहले से पक्का घर नहीं होना चाहिए — नगर पालिका से confirm करें"],en:["Family should not already own a pucca house — confirm from municipality"]}},
   "kanya-sumangala":{type:"cash",household:true,selfCheck:{hi:["हर stage पर अलग आवेदन होता है; पहले के stages में registration हुआ था तो अगली किस्त के लिए आवेदन करें — mksy.up.gov.in पर status check करें"],en:["Separate application at each stage; if registered in earlier stages, apply for the next instalment — check status on mksy.up.gov.in"]}},
   "matru-vandana":{type:"cash",selfCheck:{hi:["यह सहायता पहले बच्चे पर है (दूसरी बेटी पर ₹6,000) — आँगनवाड़ी से अपनी स्थिति confirm करें"],en:["This assistance is for first child (₹6,000 for second girl) — confirm your situation at Anganwadi"]}},
+  "pm-internship":{type:"seva",selfCheck:{hi:["Final-year student हैं तो संस्थान (institution) से NOC तैयार रखें — बिना NOC आवेदन पूरा नहीं होगा"],en:["If you are a final-year student, keep an NOC from your institution ready — the application will not complete without it"]}},
   "ladli-behna":{type:"cash",monthly:1500,selfCheck:{hi:["नए registration अभी बंद हैं — अगर पहले से पंजीकृत हैं तभी किस्त आएगी, status check करें"],en:["New registration is closed — instalment only if already registered, check status"]}},
   "ladki-bahin":{type:"cash",monthly:1500,selfCheck:{hi:["नए आवेदन बंद हैं — पहले से पंजीकृत हैं तो e-KYC पूरा करें"],en:["New applications closed — if already registered, complete e-KYC"]}},
   "maiya-samman":{type:"cash",monthly:2500},
@@ -3513,6 +3592,526 @@ $("eraseBtn").addEventListener("click", function(){
   $("eraseYes").addEventListener("click", eraseMyData);
   $("eraseNo").addEventListener("click", function(){ $("eraseBox").innerHTML = ""; });
 });
+
+/* ================= Semi-final refinement: official quotes + Hinglish prefill ================= */
+/* Verbatim lines from official portals, verified 16 Dec 2026. Only verified quotes go here. */
+var OFFICIAL_QUOTES = {
+  "pmkisan": {"quote": "Under the scheme an income support of 6,000/- per year in three equal installments will be provided to all land holding farmer families.", "source": "PM-KISAN portal", "url": "https://pmkisan.gov.in/", "checked": "16 Dec 2026"},
+  "pmjay": {"quote": "...provides health cover of ₹5 lakhs per family per year for secondary and tertiary care hospitalization to more than 12 crore families...", "source": "PIB", "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2296131&lang=1&reg=22", "checked": "16 Dec 2026"},
+  "pmayg": {"quote": "...the beneficiaries are provided financial assistance of ₹1.20 lakh in plain areas and ₹1.30 lakh in the North-Eastern Region States...", "source": "PIB, Rajya Sabha written reply summary", "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2292531&lang=1&reg=3", "checked": "16 Dec 2026"},
+  "ujjwala": {"quote": "A PMUY beneficiary receives Security deposit free LPG Connection with no installation charges…", "source": "PMUY portal FAQ", "url": "https://www.pmuy.gov.in/faq.html", "checked": "16 Dec 2026"},
+  "pmjjby": {"quote": "...offering coverage of Rs. Two lakh for death due to any reason at a premium of Rs. 436/- per annum...", "source": "PIB, Lok Sabha written reply summary", "url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2112321&reg=3&lang=2", "checked": "16 Dec 2026"},
+  "pmsby": {"quote": "...offering coverage of Rs. 2 lakh for death or permanent total disability and Rs. 1 lakh for permanent partial disability...", "source": "PIB, Lok Sabha written reply summary", "url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2112321&reg=3&lang=2", "checked": "16 Dec 2026"},
+  "atal": {"quote": "...a guaranteed monthly pension ranging from ₹1,000 to ₹5,000 for subscribers after attaining 60 years of age...", "source": "PIB", "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2254487", "checked": "16 Dec 2026"},
+  "sukanya": {"quote": "...account may be opened by one of the guardian in the name of a girl child, who has not attained the age of ten years...", "source": "India Post", "url": "https://www.indiapost.gov.in/documents/offerings/schemesandservices/posb/SukanyaSamriddhiAccountScheme2019English.pdf", "checked": "16 Dec 2026"},
+  "matru-vandana": {"quote": "...eligible beneficiaries receive ₹5,000 in two instalments for the first living child and ₹6,000 for the second child (if the child is a girl).", "source": "PIB", "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2270668&reg=20&lang=1", "checked": "16 Dec 2026"},
+  "vishwakarma": {"quote": "A toolkit incentive of up to Rs. 15,000 through e-vouchers.", "source": "PIB", "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2057040&reg=3&lang=2", "checked": "16 Dec 2026"},
+  "mudra": {"quote": "Under PMMY collateral free loans up to Rs. 20 Lakh are extended by Member Lending Institutions (MLIs)", "source": "PIB", "url": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2069170&reg=3&lang=1", "checked": "16 Dec 2026"},
+  "svanidhi": {"quote": "Street vendors receive collateral-free working capital loans of ₹15,000, ₹25,000 and ₹50,000 through progressive loan tranches.", "source": "PIB", "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2267102&reg=3&lang=2", "checked": "16 Dec 2026"},
+  "ladli-behna": {"quote": "महिला का स्वयं का बैंक खाता होना अनिवार्य है | संयुक्त खाता मान्य नहीं होगा", "source": "Official MP Ladli Behna portal homepage", "url": "https://cmladlibahna.mp.gov.in", "checked": "16 Dec 2026"},
+  "widow-pension": {"quote": "The widow pension becomes the Pradhan Mantri Vidhawa Pension Yojana.", "source": "PIB backgrounder on 14 Oct 2026 Cabinet approval renaming NSAP to Pradhan Mantri Samajik Sahayata Yojana", "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2326529&reg=3&lang=1", "checked": "16 Dec 2026"},
+  "oldage-pension": {"quote": "The old age pension becomes the Pradhan Mantri Vridhavastha Pension Yojana.", "source": "PIB backgrounder on 14 Oct 2026 renaming", "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2326529&reg=3&lang=1", "checked": "16 Dec 2026"},
+  "gkay": {"quote": "...35 kg of foodgrains per month per Antyodaya Anna Yojana (AAY) household and 5 kg of foodgrains per person per month...", "source": "PIB, Lok Sabha written reply", "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2198686&reg=3&lang=1", "checked": "16 Dec 2026"},
+  "fasal": {"quote": "Farmers pay a maximum premium of 2% for Kharif and 1.5% for Rabi foodgrain and oilseed crops.", "source": "PIB factsheet on PMFBY, 29 Aug 2026", "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/aug/doc_9735_20260829_18493301.pdf", "checked": "16 Dec 2026"}
+};
+function quoteHTML(s){
+  var q = OFFICIAL_QUOTES[s.id];
+  if(!q) return "";
+  var qlang = /[\u0900-\u097F]/.test(q.quote) ? "hi" : "en";
+  return '<div class="quotechip"><b>'+esc(t(UI.quoteTitle))+'</b>'+
+    '<blockquote lang="'+qlang+'">“'+esc(q.quote)+'”</blockquote>'+
+    '<small>'+esc(t(UI.quoteSource))+': <a href="'+esc(q.url)+'" target="_blank" rel="noopener">'+esc(q.source)+' ↗</a> • '+esc(q.checked)+'</small></div>';
+}
+
+function ageBand(n){
+  if(n<18) return "u18"; if(n<=25) return "18-25"; if(n<=40) return "26-40";
+  if(n<=50) return "41-50"; if(n<=59) return "51-59"; if(n<=69) return "60-69";
+  if(n<=79) return "70-79"; return "80plus";
+}
+function incomeBand(lakh){
+  if(lakh===null || lakh===undefined || isNaN(lakh) || !isFinite(lakh)) return null;
+  if(lakh<1) return "u1"; if(lakh<=2.5) return "1-2.5"; if(lakh<=5) return "2.5-5";
+  if(lakh<=8) return "5-8"; return "8plus";
+}
+var STATE_ALIASES = [
+  ["Uttar Pradesh",/(uttar pradesh|\bup\b|उत्तर प्रदेश)/g],["Madhya Pradesh",/(madhya pradesh|\bmp\b|मध्य प्रदेश)/g],
+  ["Bihar",/(bihar|बिहार)/g],["Rajasthan",/(rajasthan|राजस्थान)/g],["Maharashtra",/(maharashtra|महाराष्ट्र)/g],
+  ["West Bengal",/(west bengal|bengal|पश्चिम बंगाल)/g],["Gujarat",/(gujarat|गुजरात)/g],
+  ["Karnataka",/(karnataka|कर्नाटक)/g],["Tamil Nadu",/(tamil nadu|तमिलनाडु)/g],["Delhi",/(delhi|दिल्ली)/g],
+  ["Jharkhand",/(jharkhand|झारखंड)/g],["Chhattisgarh",/(chhattisgarh|छत्तीसगढ़)/g],
+  ["Haryana",/(haryana|हरियाणा)/g],["Punjab",/(punjab|पंजाब)/g],["Uttarakhand",/(uttarakhand|उत्तराखंड)/g],
+  ["Odisha",/(odisha|orissa|ओडिशा)/g],["Assam",/(assam|असम)/g],["Kerala",/(kerala|केरल)/g],
+  ["Andhra Pradesh",/(andhra pradesh|andhra|\bap\b|आंध्र)/g],["Telangana",/(telangana|तेलंगाना)/g],
+  ["Himachal Pradesh",/(himachal|हिमाचल)/g],["Jammu and Kashmir",/(jammu|kashmir|जम्मू|कश्मीर)/g],
+  ["Goa",/(\bgoa\b|गोवा)/g],["Tripura",/(tripura|त्रिपुरा)/g],["Arunachal Pradesh",/(arunachal|अरुणाचल)/g],
+  ["Manipur",/(manipur|मणिपुर)/g],["Meghalaya",/(meghalaya|मेघालय)/g],["Mizoram",/(mizoram|मिज़ोरम|मिजोरम)/g],
+  ["Nagaland",/(nagaland|नागालैंड)/g],["Sikkim",/(sikkim|सिक्किम)/g],["Ladakh",/(ladakh|लद्दाख)/g],
+  ["Puducherry",/(puducherry|pondicherry|पुदुचेरी)/g],["Chandigarh",/(chandigarh|चंडीगढ़)/g]
+];
+var CITY_ALIASES = [
+  ["Uttar Pradesh",/(lucknow|kanpur|varanasi|banaras|agra|prayagraj|allahabad|gorakhpur|meerut|लखनऊ|कानपुर|वाराणसी|आगरा|प्रयागराज|गोरखपुर|मेरठ)/g],
+  ["Madhya Pradesh",/(indore|bhopal|jabalpur|gwalior|इंदौर|भोपाल|जबलपुर|ग्वालियर)/g],
+  ["Bihar",/(patna|gaya|muzaffarpur|bhagalpur|पटना|गया|मुज़फ़्फ़रपुर)/g],
+  ["Rajasthan",/(jaipur|jodhpur|udaipur|kota|जयपुर|जोधपुर|उदयपुर|कोटा)/g],
+  ["Maharashtra",/(mumbai|pune|nagpur|nashik|मुंबई|पुणे|नागपुर|नाशिक)/g],
+  ["West Bengal",/(kolkata|calcutta|howrah|कोलकाता|हावड़ा)/g],
+  ["Gujarat",/(ahmedabad|surat|vadodara|rajkot|अहमदाबाद|सूरत|वडोदरा)/g],
+  ["Karnataka",/(bengaluru|bangalore|mysuru|mysore|बेंगलुरु|बैंगलोर)/g],
+  ["Tamil Nadu",/(chennai|coimbatore|madurai|चेन्नई)/g],
+  ["Telangana",/(hyderabad|हैदराबाद)/g],
+  ["Jharkhand",/(ranchi|jamshedpur|dhanbad|रांची|राँची)/g],
+  ["Chhattisgarh",/(raipur|bhilai|रायपुर)/g],
+  ["Haryana",/(gurugram|gurgaon|faridabad|गुरुग्राम|फरीदाबाद)/g],
+  ["Punjab",/(ludhiana|amritsar|लुधियाना|अमृतसर)/g],
+  ["Uttarakhand",/(dehradun|haridwar|देहरादून|हरिद्वार)/g],
+  ["Odisha",/(bhubaneswar|cuttack|भुवनेश्वर)/g],
+  ["Assam",/(guwahati|गुवाहाटी)/g],
+  ["Kerala",/(kochi|cochin|thiruvananthapuram|कोच्चि)/g],
+  ["Andhra Pradesh",/(vijayawada|visakhapatnam|vizag|विजयवाड़ा)/g],
+  ["Himachal Pradesh",/(shimla|शिमला)/g]
+];
+function parseProfile(raw){
+  var text = " " + String(raw||"").toLowerCase()
+    .replace(/[०-९]/g, function(d){ return "०१२३४५६७८९".indexOf(d); })
+    .replace(/(\d),(?=\d)/g, "$1")
+    .replace(/(\d)\.(\d)/g, "$1\u0001$2")
+    .replace(/[-–—/]/g, " ")
+    .replace(/[,;।]/g, " | ")
+    .replace(/[.?!()\[\]{}"':₹]/g, " ")
+    .replace(/\u0001/g, ".") + " ";
+  var a = {};
+  var tokens = [], tm;
+  var tokRe = /\S+/g;
+  while((tm = tokRe.exec(text)) !== null)
+    tokens.push({w:tm[0], start:tm.index, end:tm.index + tm[0].length});
+  function wordAt(pos){
+    for(var i=0;i<tokens.length;i++) if(pos < tokens[i].end) return i;
+    return tokens.length - 1;
+  }
+  function clauseOf(wi){
+    var lo = wi, hi = wi;
+    while(lo > 0 && tokens[lo-1].w !== "|") lo--;
+    while(hi < tokens.length-1 && tokens[hi+1].w !== "|") hi++;
+    return [lo, hi];
+  }
+  var REL = /^(maa|mata|mother|papa|pita|father|pati|patni|biwi|wife|husband|beta|beti|son|daughter|bhai|behen|bahan|brother|sister|dada|dadi|nana|nani|sasur|saas|bahu|damad|bachcha|baccha|bachchi|child|माँ|मां|माता|पिता|पति|पत्नी|बीवी|बेटा|बेटी|भाई|बहन|दादा|दादी|नाना|नानी|ससुर|सास|बहू|बच्चा|बच्ची)$/;
+  var SELF = /^(main|mein|mai|i|myself|मैं|मै)$/;
+  /* Fact belongs to a relative if a relative word is close in the same clause,
+     unless a self marker (main/mein/I) sits between the relative and the fact. */
+  function relativeOwned(start, end){
+    if(!tokens.length) return false;
+    var wi = wordAt(start), wj = wordAt(Math.max(start, end-1));
+    var cl = clauseOf(wi);
+    for(var k=cl[0]; k<=cl[1]; k++){
+      if(k>=wi && k<=wj) continue;
+      if(!REL.test(tokens[k].w)) continue;
+      var before = wi - k, after = k - wj, lo, hi, selfBetween = false;
+      if(before >= 1 && before <= 4){ lo = k; hi = wi; }
+      else if(after >= 1 && after <= 2){ lo = wj; hi = k; }
+      else continue;
+      for(var j=lo+1; j<hi; j++) if(SELF.test(tokens[j].w)) selfBetween = true;
+      if(!selfBetween) return true;
+    }
+    return false;
+  }
+  /* Hindi negation follows the fact (widow nahi hu); English no/not precedes it. */
+  function negated(start, end){
+    if(!tokens.length) return false;
+    var wi = wordAt(start), wj = wordAt(Math.max(start, end-1));
+    var cl = clauseOf(wi);
+    for(var k=cl[0]; k<=cl[1]; k++){
+      var w = tokens[k].w;
+      if(k > wj && k - wj <= 3 && /^(nahi|nahin|नहीं|नही|not|no)$/.test(w)) return true;
+      if(k < wi && wi - k <= 2 && /^(no|not|never)$/.test(w)) return true;
+      if(k < wi && wi - k === 1 && /^(nahi|nahin|नहीं|नही)$/.test(w)) return true;
+    }
+    return false;
+  }
+  function matches(re){
+    var out = [], m;
+    re.lastIndex = 0;
+    while((m = re.exec(text)) !== null){
+      out.push({m:m, start:m.index, end:m.index + m[0].length,
+                owned:relativeOwned(m.index, m.index + m[0].length),
+                neg:negated(m.index, m.index + m[0].length)});
+      if(m[0].length === 0) re.lastIndex++;
+    }
+    return out;
+  }
+  function firstClean(re, ignoreRelative){
+    var ms = matches(re);
+    for(var i=0;i<ms.length;i++)
+      if(!ms[i].neg && (ignoreRelative || !ms[i].owned)) return ms[i];
+    return null;
+  }
+  function anyNegated(re, ignoreRelative){
+    var ms = matches(re);
+    for(var i=0;i<ms.length;i++)
+      if(ms[i].neg && (ignoreRelative || !ms[i].owned)) return ms[i];
+    return null;
+  }
+  function hasClean(re, ignoreRelative){ return !!firstClean(re, ignoreRelative); }
+
+  /* --- daughter (girl) first: her age must never become the user's age --- */
+  if(hasClean(/(beti|daughter|बेटी)\s+(nahi|nahin|नहीं|नही)/g) ||
+     hasClean(/\bno\s+daughter\b/g))
+    a.girl = "no";
+  else {
+    var girlMs = matches(/(beti|daughter|बेटी)[^0-9|]{0,24}?(\d{1,2})\s*(saal|sal|years?|yrs?|साल)/g)
+      .concat(matches(/(\d{1,2})\s*(saal|sal|years?|yrs?|साल)\s*(ki|ka|old|की|का)?\s*(beti|daughter|बेटी)/g));
+    girlMs.sort(function(x,y){ return x.start - y.start; });
+    for(var gi=0; gi<girlMs.length; gi++){
+      var gm = girlMs[gi].m, ga = parseInt(/^\d+$/.test(gm[1]) ? gm[1] : gm[2], 10);
+      if(!isNaN(ga) && ga <= 18){
+        a.girl = ga<1 ? "0-1" : ga<=5 ? "1-5" : ga<=10 ? "6-10" : "11-18";
+        break;
+      }
+    }
+    /* "beti hai" without an age: leave unset, do not invent an age band. */
+  }
+
+  /* --- own age: every "N saal" candidate, relative-owned ones skipped --- */
+  var ageCands = [];
+  matches(/(meri umar|my age|umar|age|उम्र)[^0-9|]{0,12}?(\d{1,3})/g).forEach(function(x){
+    if(!x.owned) ageCands.push({n:parseInt(x.m[2],10), start:x.start, pri:0});
+  });
+  matches(/(\d{1,3})\s*(saal|sal|years?|yrs?|साल)(\s+old)?/g).forEach(function(x){
+    if(x.owned) return;
+    var after = text.slice(x.end, x.end + 14);
+    if(/^\s*(se|from|since|से)\b/.test(after)) return; /* duration, not age */
+    ageCands.push({n:parseInt(x.m[1],10), start:x.start, pri:1});
+  });
+  if(!ageCands.length)
+    matches(/\b(main|mein|i am|मैं)\b[^0-9|]{0,10}?(\d{1,3})\b/g).forEach(function(x){
+      if(!x.owned) ageCands.push({n:parseInt(x.m[2],10), start:x.start, pri:2});
+    });
+  ageCands = ageCands.filter(function(c){ return !isNaN(c.n) && c.n>=5 && c.n<=110; });
+  ageCands.sort(function(x,y){ return x.pri - y.pri || x.start - y.start; });
+  if(ageCands.length) a.age = ageBand(ageCands[0].n);
+
+  /* --- widow / pregnant / homemaker (relative + negation aware) --- */
+  var widowRe = /(vidhwa|widow|विधवा)/g;
+  if(hasClean(widowRe)){ a.gender = "f"; a.widow = "yes"; }
+  else if(anyNegated(widowRe)) a.widow = "no";
+  var pregRe = /(garbhvati|pregnant|गर्भवती)/g;
+  if(hasClean(pregRe)){ a.gender = "f"; a.pregnant = "yes"; }
+  else if(anyNegated(pregRe)) a.pregnant = "no";
+  var grihini = hasClean(/(grihini|housewife|homemaker|गृहिणी)/g);
+  if(grihini){ a.gender = "f"; a.occ = "grihini"; }
+
+  /* --- gender: earliest clean explicit mention --- */
+  if(!a.gender){
+    var fM = firstClean(/\b(mahila|aurat|ladki|woman|female)\b|(महिला|औरत|लड़की)/g);
+    var mM = firstClean(/\b(ladka|purush|aadmi|admi|man|male)\b|(लड़का|पुरुष|आदमी)/g);
+    if(fM && (!mM || fM.start <= mM.start)) a.gender = "f";
+    else if(mM) a.gender = "m";
+  }
+
+  /* Hindi grammar gender: "45 saal ka kisan / karta hu" vs "32 saal ki / karti hu".
+     Relative-owned phrases ("8 saal ki beti") are skipped by firstClean. */
+  if(!a.gender){
+    var gM = firstClean(/\d+\s*(saal|sal|साल)\s+(ka|का)|\b(karta|rehta|padhta|kamata|chahta)\s+(hu|hoon)\b|(करता|रहता|पढ़ता|कमाता)\s+(हूँ|हूं)|rehne\s+wala/g);
+    var gF = firstClean(/\d+\s*(saal|sal|साल)\s+(ki|की)|\b(karti|rehti|padhti|kamati|chahti)\s+(hu|hoon)\b|(करती|रहती|पढ़ती|कमाती)\s+(हूँ|हूं)|rehne\s+wali/g);
+    if(gM && (!gF || gM.start <= gF.start)) a.gender = "m";
+    else if(gF) a.gender = "f";
+  }
+
+  /* --- state: explicit state first (rehta/se-near wins, else last), then city --- */
+  function pickPlace(aliases){
+    var best = null;
+    aliases.forEach(function(pair){
+      matches(pair[1]).forEach(function(x){
+        var wi = wordAt(x.start);
+        var prev = wi > 0 ? tokens[wi-1].w : "";
+        var next = wi < tokens.length-1 ? tokens[wi+1].w : "";
+        if(x.m[0].trim() === "up" && (prev === "sign" || /^(karna|karo|kar|hai|ho|gaya|gayi)$/.test(next))) return;
+        var score = 0;
+        for(var k=Math.max(0,wi-3); k<=Math.min(tokens.length-1,wi+3); k++)
+          if(/^(rehta|rehti|rehte|rehti|live|lives|from|se|me|में|से|रहता|रहती)$/.test(tokens[k].w)) score = 3;
+        if(!best || score > best.score || (score === best.score && x.start > best.start))
+          best = {name:pair[0], score:score, start:x.start};
+      });
+    });
+    return best;
+  }
+  var place = pickPlace(STATE_ALIASES);
+  var cityPlace = place ? null : pickPlace(CITY_ALIASES);
+  if(place) a.state = place.name;
+  else if(cityPlace) a.state = cityPlace.name;
+
+  /* --- area: negated village + positive city (and vice versa) --- */
+  var gaonM = firstClean(/\b(gaon|village)\b|(गाँव|गांव)/g);
+  var shaharM = firstClean(/\b(shahar|sheher|kasba|city|town)\b|(शहर|कस्बा)/g);
+  if(gaonM && shaharM) a.area = gaonM.start > shaharM.start ? "gaon" : "shahar";
+  else if(gaonM) a.area = "gaon";
+  else if(shaharM) a.area = "shahar";
+  else if(cityPlace) a.area = "shahar";
+
+  /* --- occupation: earliest clean mention; teacher is not a student --- */
+  if(!a.occ){
+    var occPatterns = [
+      ["other", /\b(teacher|adhyapak)\b|(शिक्षक|अध्यापक)/g],
+      ["kisan", /\b(kisan|farmer)\b|किसान|kheti\s+(karta|karti)|खेती\s+(करता|करती)/g],
+      ["mazdoor", /\b(mazdoor|majdoor|labourer|labour|worker)\b|(मज़दूर|मजदूर)/g],
+      ["student", /\b(student|padhti|padhta)\b|(छात्र|छात्रा|विद्यार्थी|पढ़ती|पढ़ता)|padh\s+(rahi|raha)/g],
+      ["dukaan", /\b(dukaandar|dukandar|thela|rehdi|shopkeeper|vendor)\b|(दुकानदार|ठेला|रेहड़ी)|dukaan\s+(hai|chalata|chalati)/g],
+      ["karigar", /\b(karigar|badhai|lohar|darzi|artisan)\b|(कारीगर|बढ़ई|लोहार|दर्ज़ी)/g],
+      ["machli", /\b(machli|machhua|fisher)\b|(मछली|मछुआरा)/g],
+      ["berozgar", /\b(berozgar|unemployed)\b|(बेरोज़गार|बेरोजगार)|naukri\s+(dhund|dhundh|chahiye)|job\s+dhund/g],
+      ["naukri", /naukri\s+(karta|karti|hai|करता|करती)|job\s+(karta|karti|hai)|service\s+(karta|karti)|नौकरी\s+(करता|करती|है)/g],
+      ["bujurg", /\b(bujurg|buzurg|retired)\b|(बुज़ुर्ग|बुजुर्ग)/g]
+    ];
+    var occBest = null;
+    occPatterns.forEach(function(pair, idx){
+      var x = firstClean(pair[1]);
+      if(x && (!occBest || x.start < occBest.start ||
+               (x.start === occBest.start && idx < occBest.idx)))
+        occBest = {occ:pair[0], start:x.start, idx:idx};
+    });
+    if(occBest) a.occ = occBest.occ;
+  }
+
+  /* --- disability --- */
+  var disRe = /(divyang|viklang|disability|disabled|दिव्यांग|विकलांग)/g;
+  if(hasClean(disRe)) a.disability = "yes";
+  else if(anyNegated(disRe)) a.disability = "no";
+
+  /* --- income: lakh / hazaar / monthly / annual, word numbers --- */
+  (function(){
+    var WORDNUM = {ek:1, do:2, teen:3, tin:3, char:4, chaar:4, paanch:5, panch:5,
+                   chhe:6, saat:7, aath:8, nau:9, das:10, dedh:1.5, dhai:2.5,
+                   sava:1.25, aadha:0.5, adha:0.5,
+                   "एक":1, "दो":2, "तीन":3, "चार":4, "पाँच":5, "डेढ़":1.5, "ढाई":2.5};
+    var INC_CTX = /(kamata|kamati|kamai|kamaai|aay|income|salana|saalana|annual|per year|mahina|mahine|monthly|per month|tankhwah|salary|vetan|कमाता|कमाती|आय|सालाना|महीने|महीना|तनख्वाह|वेतन)/;
+    var MONTHLY = /(mahina|mahine|monthly|per month|tankhwah|salary|vetan|महीने|महीना|तनख्वाह|वेतन)/;
+    var ANNUAL = /(salana|saalana|annual|per year|saal ke|saal ki|सालाना|साल के)/;
+    function clauseText(start){
+      var wi = wordAt(start), cl = clauseOf(wi), words = [];
+      for(var k=cl[0]; k<=cl[1]; k++) words.push(tokens[k].w);
+      return " " + words.join(" ") + " ";
+    }
+    function setIncome(annualLakh){
+      var band = incomeBand(annualLakh);
+      if(band) a.income = band;
+    }
+    var m;
+    /* word-number lakh/hazaar: dedh lakh, do lakh kamata hu */
+    m = text.match(/\b(ek|do|teen|tin|char|chaar|paanch|panch|chhe|saat|aath|nau|das|dedh|dhai|sava|aadha|adha|एक|दो|तीन|चार|पाँच|डेढ़|ढाई)\s+(lakh|lac|hazaar|hazar|लाख|हज़ार|हजार)\b/);
+    if(m && INC_CTX.test(clauseText(m.index)) && !/\b(loan|karz|udhaar|उधार|कर्ज़)\b/.test(clauseText(m.index))){
+      var wv = WORDNUM[m[1]];
+      var wl = /lakh|lac|लाख/.test(m[2]) ? wv : wv / 100;
+      if(MONTHLY.test(clauseText(m.index)) && !ANNUAL.test(clauseText(m.index))) wl *= 12;
+      setIncome(wl);
+      return;
+    }
+    /* numeric lakh: 2 lakh kamata hu salana / salana aay 2 lakh / mahine ke 1 lakh */
+    m = text.match(/(\d+(?:\.\d+)?)\s*(lakh|lac|लाख)\b/);
+    if(m && INC_CTX.test(clauseText(m.index)) && !/\b(loan|karz|udhaar|उधार|कर्ज़)\b/.test(clauseText(m.index))){
+      var lv = parseFloat(m[1]);
+      if(MONTHLY.test(clauseText(m.index)) && !ANNUAL.test(clauseText(m.index))) lv *= 12;
+      setIncome(lv);
+      return;
+    }
+    /* numeric hazaar with explicit period: 80 hazaar salana / mahine ke 80 hazaar */
+    m = text.match(/(\d+(?:\.\d+)?)\s*(hazaar|hazar|हज़ार|हजार)\b/);
+    if(m && (MONTHLY.test(clauseText(m.index)) || ANNUAL.test(clauseText(m.index)))){
+      var hv = parseFloat(m[1]) / 100;
+      if(MONTHLY.test(clauseText(m.index)) && !ANNUAL.test(clauseText(m.index))) hv *= 12;
+      setIncome(hv);
+      return;
+    }
+    /* bare amount with period/salary context: mahine ke 15000, 15000 mahina,
+       1,20,000 salana (commas already normalised), salary 25000 */
+    var amtRe = /(\d{4,7})\b/g, am;
+    while((am = amtRe.exec(text)) !== null){
+      var ctx = clauseText(am.index);
+      if(!INC_CTX.test(ctx)) continue;
+      if(/\b(loan|karz|udhaar|उधार|कर्ज़)\b/.test(ctx)) continue;
+      var rupees = parseFloat(am[1]);
+      if(isNaN(rupees) || rupees < 1000) continue;
+      var annual = (MONTHLY.test(ctx) && !ANNUAL.test(ctx)) ? rupees * 12 : rupees;
+      setIncome(annual / 100000);
+      return;
+    }
+  })();
+
+  /* --- category (family-wide: relative mention still counts) --- */
+  var catPatterns = [["obc",/\bobc\b/g],["sc",/\bsc\b|scheduled caste/g],
+                     ["st",/\bst\b|scheduled tribe/g],["ews",/\bews\b/g],
+                     ["general",/general\s+(category|hu|hoon|हूँ)/g]];
+  for(var ci=0; ci<catPatterns.length; ci++)
+    if(hasClean(catPatterns[ci][1], true)){ a.category = catPatterns[ci][0]; break; }
+
+  /* --- land: papa ke naam = not own --- */
+  if(hasClean(/(batai|बटाई)/g) || hasClean(/lease\s+par\s+kheti|kiraye\s+par\s+kheti/g))
+    a.land = "lease";
+  else if(hasClean(/(zameen|jamin|ज़मीन|जमीन)\s+(papa|pita|father|maa|mata|mother|पिता|माता)\s+(ke|ki|के|की)\s+(naam|नाम)/g) ||
+          hasClean(/(papa|pita|father|maa|mata|mother|पिता|माता)\s+(ke|ki|के|की)\s+(naam|नाम)\s+(zameen|jamin|ज़मीन|जमीन)/g) ||
+          hasClean(/(papa|pita|father|maa|mata|mother)\s+(ki|ke)\s+(zameen|jamin)/g))
+    a.land = "none";
+  else if(hasClean(/(zameen|jamin|ज़मीन|जमीन)\s+(nahi|nahin|नहीं)/g) ||
+          hasClean(/\bno\s+land\b/g) || anyNegated(/(zameen|jamin|ज़मीन|जमीन)/g))
+    a.land = "none";
+  else {
+    var landM = firstClean(/(zameen|jamin|ज़मीन|जमीन)\s+(hai|है)|apni\s+(zameen|jamin)|mere\s+naam\s+(zameen|jamin)|\d+\s*(acre|hectare|एकड़|हेक्टेयर)|khet\s+hai/g);
+    if(landM) a.land = landM.owned ? "none" : "own";
+  }
+
+  /* --- ration: bare "ration card" alone is not a yes --- */
+  var aayM = firstClean(/(antyodaya|aay\s+ration|aay\s+card|अंत्योदय)/g, true);
+  if(aayM) a.ration = "aay";
+  else if(hasClean(/ration\s+card\s+(banwana|banvana|chahiye|nahi|nahin|नहीं)/g, true) ||
+          hasClean(/ration\s+(nahi|nahin|नहीं)\s+hai/g, true) ||
+          hasClean(/\bno\s+ration\b/g, true) ||
+          anyNegated(/ration\s+card/g, true))
+    a.ration = "none";
+  else if(hasClean(/\bphh\b/g, true) ||
+          hasClean(/ration\s+card\s+(hai|है)/g, true) ||
+          hasClean(/ration\s+(milta|milti|मिलता)/g, true))
+    a.ration = "phh";
+
+  /* --- bank: bare "bank account" alone is not a yes --- */
+  if(hasClean(/(bank\s+account|bank\s+khata|account|खाता)\s+(bhi\s+)?(nahi|nahin|नहीं)/g, true) ||
+     hasClean(/\bno\s+bank\b/g, true) ||
+     hasClean(/(bank\s+account|account)\s+(banwana|banvana|chahiye)/g, true) ||
+     anyNegated(/bank\s+(account|khata)/g, true))
+    a.bank = "no";
+  else if(hasClean(/bank\s+(account|khata)[^|]{0,24}?\b(hai|है)\b/g, true) ||
+          hasClean(/\baccount\s+(hai|है)\b/g, true))
+    a.bank = "yes";
+
+  /* --- house --- */
+  if(hasClean(/(kiraye\s+par|kiraya|rented|rent\s+par|किराए)/g)) a.house = "rent";
+  else if(anyNegated(/(apna\s+ghar|apna\s+makan|अपना\s+घर)/g)) a.house = "rent";
+  else if(hasClean(/(apna\s+ghar|apna\s+makan|own\s+house|अपना\s+घर)/g)) a.house = "own";
+
+  /* --- married --- */
+  var marriedRe = /(shadishuda|shaadishuda|shadi\s+ho\s+gayi|shaadi\s+ho\s+gayi|married|शादीशुदा|शादी\s+हो\s+गई)/g;
+  if(hasClean(marriedRe)) a.married = "yes";
+  else if(hasClean(/(shadi|shaadi|शादी)\s+(nahi|nahin|नहीं)/g) ||
+          hasClean(/\bunmarried\b/g) || anyNegated(marriedRe))
+    a.married = "no";
+  else if(hasClean(/\b(wife|patni|biwi|pati|husband|पत्नी|पति)\b[^|]{0,12}?\b(hai|है)\b/g, true))
+    a.married = "yes";
+
+  /* --- business intent --- */
+  var bizRe = /(dukaan\s+kholna|dukan\s+kholna|business\s+(shuru|start|karna)|apna\s+kaam\s+shuru|apna\s+kam\s+shuru|दुकान\s+खोलना|व्यापार\s+शुरू)/g;
+  if(hasClean(bizRe)) a.businessIntent = "yes";
+  else if(anyNegated(bizRe)) a.businessIntent = "no";
+
+  /* --- toilet --- */
+  if(hasClean(/(shauchalay|toilet|शौचालय)\s+(nahi|nahin|नहीं)/g, true) ||
+     anyNegated(/(shauchalay|toilet|शौचालय)/g, true))
+    a.toilet = "no";
+  else if(hasClean(/(shauchalay|toilet|शौचालय)\s+(hai|है)/g, true))
+    a.toilet = "yes";
+
+  /* --- study level --- */
+  if(a.occ === "student"){
+    if(hasClean(/\b(btech|iti|polytechnic|technical)\b/g, true)) a.level = "technical";
+    else if(hasClean(/\b(college|bsc|bcom|graduation)\b|कॉलेज|\bba\s+(kar|me)\b/g, true)) a.level = "college";
+    else if(hasClean(/\bclass\s*(9|10|11|12)\b|\b(9th|10th|11th|12th)\b/g, true)) a.level = "school912";
+  }
+
+  /* --- already receiving (negated mentions do not count) --- */
+  var existing = [];
+  if(hasClean(/(pm\s+kisan\s+milta|pm\s+kisan\s+ki\s+kist|kisan\s+ki\s+kist\s+aati)/g, true)) existing.push("pmkisan");
+  if(hasClean(/ayushman\s+card\s+(hai|ban\s+gaya)/g, true)) existing.push("pmjay");
+  if(hasClean(/ujjwala\s+(connection|gas)\s+hai/g, true)) existing.push("ujjwala");
+  if(hasClean(/(muft\s+ration\s+milta|muft\s+anaj\s+milta|मुफ़्त\s+राशन\s+मिलता)/g, true)) existing.push("gkay");
+  if(hasClean(/(ladli\s+behna\s+milta|ladli\s+behna\s+ke\s+paise\s+aate)/g, true)) existing.push("ladli-behna");
+  if(existing.length) a.existing = existing;
+  return a;
+}
+var prefillParsed = null;
+function questionById(id){ return QUESTIONS.filter(function(q){ return q.id===id; })[0]; }
+function renderPrefill(){
+  var box = $("prefillBox"); if(!box) return;
+  var keep = ($("prefillText") && $("prefillText").value) || "";
+  box.innerHTML = '<section class="prefill"><h2>'+esc(t(UI.prefillTitle))+'</h2><p class="sub">'+esc(t(UI.prefillSub))+'</p>'+
+    '<label class="sr-only" for="prefillText">'+esc(t(UI.prefillTitle))+'</label>'+
+    '<textarea id="prefillText" placeholder="'+esc(t(UI.prefillPh))+'"></textarea>'+
+    '<div class="examples">'+(UI.prefillExamples[LANG]||UI.prefillExamples.hi).map(function(x,i){
+      return '<button type="button" data-prefill-ex="'+i+'">'+esc(x)+'</button>'; }).join("")+'</div>'+
+    '<button class="btn primary" id="prefillBtn" type="button">'+esc(t(UI.prefillBtn))+'</button>'+
+    '<div id="prefillResult" aria-live="polite"></div></section>';
+  $("prefillText").value = keep;
+  Array.prototype.forEach.call(box.querySelectorAll("[data-prefill-ex]"), function(b){
+    b.addEventListener("click", function(){
+      $("prefillText").value = (UI.prefillExamples[LANG]||UI.prefillExamples.hi)[+b.getAttribute("data-prefill-ex")];
+      runPrefill();
+    });
+  });
+  $("prefillBtn").addEventListener("click", runPrefill);
+  if(prefillParsed) showPrefillConfirm();
+}
+function runPrefill(){
+  prefillParsed = parseProfile($("prefillText").value);
+  showPrefillConfirm();
+}
+function showPrefillConfirm(){
+  var out = $("prefillResult"); if(!out) return;
+  var keys = Object.keys(prefillParsed||{});
+  if(!keys.length){
+    out.innerHTML = '<p class="caution">'+esc(t(UI.prefillNone))+'</p>'; return;
+  }
+  var rows = keys.map(function(id){
+    var q = questionById(id); if(!q) return "";
+    var val = prefillParsed[id];
+    var opts;
+    if(q.type==="select"){
+      opts = STATES.map(function(st){ return '<option value="'+esc(st)+'"'+(val===st?" selected":"")+'>'+esc(st)+'</option>'; }).join("");
+    } else if(q.type==="multi"){
+      var checks = q.options.map(function(o){
+        return '<label class="confirmcheck"><input type="checkbox" data-confirm-multi="'+id+'" value="'+esc(o.v)+'"'+
+          (val.indexOf(o.v)>=0 ? " checked" : "")+' /><span>'+esc(t(o.label))+'</span></label>';
+      }).join("");
+      return '<div class="confirmrow"><label>'+esc(t(q.q))+'</label><div class="confirmchecks">'+checks+'</div></div>';
+    } else {
+      opts = q.options.map(function(o){ return '<option value="'+esc(o.v)+'"'+(val===o.v?" selected":"")+'>'+esc(t(o.label))+'</option>'; }).join("");
+    }
+    return '<div class="confirmrow"><label for="confirm-'+id+'">'+esc(t(q.q))+'</label>'+
+      '<select id="confirm-'+id+'" data-confirm="'+id+'"><option value="">'+esc(t(UI.confirmRemove))+'</option>'+opts+'</select></div>';
+  }).join("");
+  out.innerHTML = '<div class="confirmbox"><h3>'+esc(t(UI.confirmTitle))+'</h3><p class="sub">'+esc(t(UI.confirmSub))+'</p>'+rows+
+    '<div class="scheme-actions"><button class="btn primary" id="prefillConfirmBtn" type="button">'+esc(t(UI.confirmBtn))+'</button>'+
+    '<button class="btn" id="prefillBackBtn" type="button">'+esc(t(UI.confirmBack))+'</button></div></div>';
+  Array.prototype.forEach.call(out.querySelectorAll("[data-confirm-multi]"), function(cb){
+    cb.addEventListener("change", function(){
+      var group = out.querySelectorAll('[data-confirm-multi="'+cb.getAttribute("data-confirm-multi")+'"]');
+      Array.prototype.forEach.call(group, function(other){
+        if(cb.checked && cb.value === "none" && other.value !== "none") other.checked = false;
+        if(cb.checked && cb.value !== "none" && other.value === "none") other.checked = false;
+      });
+    });
+  });
+  $("prefillConfirmBtn").addEventListener("click", function(){
+    var finalA = {};
+    Array.prototype.forEach.call(out.querySelectorAll("[data-confirm]"), function(sel){
+      var id = sel.getAttribute("data-confirm");
+      if(sel.value) finalA[id] = sel.value;
+    });
+    var multiVals = {};
+    Array.prototype.forEach.call(out.querySelectorAll("[data-confirm-multi]:checked"), function(cb){
+      var mid = cb.getAttribute("data-confirm-multi");
+      if(!multiVals[mid]) multiVals[mid] = [];
+      multiVals[mid].push(cb.value);
+    });
+    Object.keys(multiVals).forEach(function(mid){ finalA[mid] = multiVals[mid]; });
+    answers = finalA; PREFILLED = {};
+    Object.keys(finalA).forEach(function(k){ PREFILLED[k] = true; });
+    prefillParsed = null;
+    var qs = activeQuestions();
+    var i = 0; while(i < qs.length && PREFILLED[qs[i].id]) i++;
+    if(i >= qs.length){ showResults(); return; }
+    wizIndex = i; showView("wizard"); renderQuestion();
+  });
+  $("prefillBackBtn").addEventListener("click", function(){
+    prefillParsed = null; out.innerHTML = ""; $("prefillText").focus();
+  });
+  out.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+
 initFont();
 initPWA();
 renderHome();
